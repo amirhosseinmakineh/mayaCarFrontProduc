@@ -3,6 +3,7 @@ import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
+import { ModelImagePickerComponent } from '../model-image-picker/model-image-picker.component';
 import { environment } from '../../../../environments/environment';
 
 interface ModelImage { id: number; name: string; imageName: string | null; }
@@ -33,7 +34,7 @@ interface CatalogResponse {
 @Component({
   selector: 'app-admin-catalog',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ModelImagePickerComponent],
   template: `
     <section class="catalog" dir="rtl">
       <header class="hero">
@@ -46,10 +47,8 @@ interface CatalogResponse {
       <div class="panel" style="margin-top:18px">
         <h2>مدیریت گروهی تصاویر خودرو</h2>
         <p>مدل را انتخاب کنید تا تمام خودروهای آن مدل نمایش داده شوند. عکس اختصاصی هر خودرو را جداگانه یا یک عکس مشترک برای مدل ثبت کنید.</p>
-        <select name="selectedModel" [(ngModel)]="selectedModelId" (ngModelChange)="loadModelCars()" aria-label="انتخاب مدل خودرو">
-          <option [ngValue]="0">انتخاب مدل خودرو</option>
-          <option *ngFor="let model of models" [ngValue]="model.id">{{ model.name }}</option>
-        </select>
+        <app-model-image-picker [models]="models" [selectedModelId]="selectedModelId"
+          (selectedModelIdChange)="selectModel($event)" />
         <div *ngIf="selectedModelId" style="margin:14px 0">
           <p>عکس مشترک مدل:</p>
           <img *ngIf="selectedModelImage" [src]="imageUrl(selectedModelImage)" alt="عکس مدل" style="max-width:160px;max-height:120px;object-fit:contain">
@@ -194,6 +193,11 @@ export class CatalogComponent implements OnInit {
       next: models => { this.models = models; this.changeDetector.markForCheck(); },
       error: () => { this.imageMessage = 'دریافت مدل‌ها ناموفق بود.'; this.changeDetector.markForCheck(); }
     });
+  }
+
+  selectModel(id: number): void {
+    this.selectedModelId = id;
+    this.loadModelCars();
   }
 
   loadModelCars(): void {

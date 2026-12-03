@@ -1,13 +1,7 @@
 <section class="grid-wrapper" style="margin-bottom:24px">
   <div class="grid-header"><h2>مدیریت تصاویر گروهی مدل خودرو</h2></div>
   <p>یک تصویر برای تمام تیپ‌های یک مدل انتخاب کنید. تصویر برای خودروهای مرجع بدون تصویر اختصاصی اعمال می‌شود.</p>
-  <div class="form-group">
-    <label for="modelImageSelect">مدل خودرو</label>
-    <select id="modelImageSelect" name="modelImageSelect" [(ngModel)]="selectedModelId">
-      <option [ngValue]="0">انتخاب مدل</option>
-      <option *ngFor="let model of modelImages()" [ngValue]="model.id">{{ model.name }}</option>
-    </select>
-  </div>
+  <app-model-image-picker [models]="modelImages()" [(selectedModelId)]="selectedModelId" />
   <div *ngIf="selectedModelId" style="margin:12px 0">
     <ng-container *ngFor="let model of modelImages()">
       <img *ngIf="model.id === selectedModelId && model.imageName"
