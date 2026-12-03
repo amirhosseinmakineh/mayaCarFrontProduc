@@ -79,7 +79,7 @@ export class AdminService {
   getCars(search = '', pageNumber = 0, pageSize = 20): Observable<AdminCarPage> {
     let params = new HttpParams().set('pageNumber', pageNumber).set('pageSize', pageSize);
     if (search.trim()) params = params.set('search', search.trim());
-    return this.client.get<AdminCarPage>(`${this.baseUrl}/admin/catalog`, { params });
+    return this.client.get<AdminCarPage>(`${environment.adminCatalogApiUrl}/admin/catalog`, { params });
   }
 
   // ✔ باز کردن امضا برای قبول کردن FormData
