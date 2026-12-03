@@ -307,7 +307,7 @@ export class CatalogComponent implements OnInit {
       .set('pageNumber', this.page)
       .set('pageSize', this.pageSize)
       .set('search', this.search.trim());
-    this.pending = this.http.get<CatalogResponse>(`${environment.apiUrl}/admin/catalog`, { params }).subscribe({
+    this.pending = this.http.get<CatalogResponse>(`${environment.adminCatalogApiUrl}/admin/catalog`, { params }).subscribe({
       next: result => {
         if (sequence !== this.requestSequence) return;
         if (this.page >= Math.max(1, Math.ceil(result.filteredCount / this.pageSize))) {

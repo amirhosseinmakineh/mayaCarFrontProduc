@@ -19,8 +19,10 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
     request.method === 'PATCH' && request.url === `${uploadBaseUrl}/car`;
   const reportUrl = environment.telegramReportApiUrl.replace(/\/$/, '') + '/admin/telegram/results';
   const isTelegramReport = request.method === 'GET' && request.url === reportUrl;
+  const catalogUrl = environment.adminCatalogApiUrl.replace(/\/$/, '') + '/admin/catalog';
+  const isAdminCatalog = request.method === 'GET' && request.url === catalogUrl;
   const isApiRequest =
-    request.url === baseUrl || request.url.startsWith(`${baseUrl}/`) || isCatalogImageUpload || isCarImageUpdate || isTelegramReport;
+    request.url === baseUrl || request.url.startsWith(`${baseUrl}/`) || isCatalogImageUpload || isCarImageUpdate || isTelegramReport || isAdminCatalog;
   const token = isApiRequest ? auth.getToken() : null;
   const authenticatedRequest = token
     ? request.clone({ setHeaders: { Authorization: `Bearer ${token}` } })

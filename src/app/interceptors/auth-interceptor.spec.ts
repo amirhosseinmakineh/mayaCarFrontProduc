@@ -55,6 +55,24 @@ describe('authInterceptor HTTP behavior', () => {
     request.flush({});
   });
 
+  it('loads admin catalog pages directly and sends credentials only to the configured catalog API', () => {
+    const admin = TestBed.inject(AdminService);
+    admin.getCars('تارا', 1, 50).subscribe();
+    const direct = requests.expectOne(request => request.url === `${environment.adminCatalogApiUrl}/admin/catalog`);
+    expect(direct.request.method).toBe('GET');
+    expect(direct.request.params.get('pageNumber')).toBe('1');
+    expect(direct.request.params.get('pageSize')).toBe('50');
+    expect(direct.request.params.get('search')).toBe('تارا');
+    expect(direct.request.headers.get('Authorization')).toBe(`Bearer ${token}`);
+    direct.flush({});
+
+    const external = 'https://external.example/api/admin/catalog';
+    http.get(external).subscribe();
+    const request = requests.expectOne(external);
+    expect(request.request.headers.has('Authorization')).toBeFalse();
+    request.flush({});
+  });
+
   it('authenticates direct catalog uploads and preserves multipart headers', () => {
     const base = environment.catalogImageUploadApiUrl;
     for (const suffix of ['72373', 'cars/78639']) {

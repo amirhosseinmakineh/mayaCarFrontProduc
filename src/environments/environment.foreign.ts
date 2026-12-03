@@ -8,6 +8,7 @@ export const environment = {
   production: true,
   apiUrl,
   publicCatalogApiUrl: 'https://api.mayakhodro.com/api',
+  adminCatalogApiUrl: 'https://api.mayakhodro.com/api',
   telegramReportApiUrl: 'https://api.mayakhodro.com/api',
   catalogImageUploadApiUrl: 'https://api.mayakhodro.com/api',
 };
