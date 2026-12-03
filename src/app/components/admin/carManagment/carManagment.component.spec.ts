@@ -4,6 +4,7 @@ import { ToastrService } from 'ngx-toastr';
 import { of, throwError } from 'rxjs';
 import { AdminService, AdminCarPage } from '../../../services/admin/admin.service';
 import { CarManagmentComponent } from './carManagment.component';
+import { ModelImagePickerComponent } from '../model-image-picker/model-image-picker.component';
 
 describe('CarManagmentComponent car edits', () => {
   const page: AdminCarPage = {
@@ -110,5 +111,35 @@ describe('CarManagmentComponent car edits', () => {
     const body = admin.updateCar.calls.mostRecent().args[0] as FormData;
     expect(body.has('Image')).toBeFalse();
     expect(body.has('ImageName')).toBeFalse();
+  });
+});
+
+describe('ModelImagePickerComponent', () => {
+  it('sorts Persian model names and keeps the selected model while filtering', async () => {
+    const fixture = TestBed.createComponent(ModelImagePickerComponent);
+    fixture.componentRef.setInput('models', [
+      { id: 1, name: 'گک' },
+      { id: 2, name: 'کوییک ۲۰۷' },
+      { id: 3, name: 'تارا' },
+      { id: 4, name: 'پژو' },
+    ]);
+    fixture.componentRef.setInput('selectedModelId', 1);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const labels = () => Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll('option'),
+      option => option.textContent?.trim(),
+    );
+    expect(labels().slice(1)).toEqual(['پژو', 'تارا', 'کوییک ۲۰۷', 'گک']);
+
+    const search = (fixture.nativeElement as HTMLElement).querySelector('input')!;
+    search.value = 'كوييك 207';
+    search.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(labels().slice(1)).toEqual(['گک (انتخاب فعلی)', 'کوییک ۲۰۷']);
+    expect(fixture.componentInstance.selectedModelId()).toBe(1);
   });
 });

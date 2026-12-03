@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 
 import { CommonModule } from '@angular/common';
+import { ModelImagePickerComponent } from '../model-image-picker/model-image-picker.component';
 import { ToastrService } from 'ngx-toastr';
 import { FormsModule } from '@angular/forms';
 
@@ -48,7 +49,8 @@ type ModalMode =
   imports: [
     CommonModule,
     FormsModule,
-    ThousandSeparatorPipe
+    ThousandSeparatorPipe,
+    ModelImagePickerComponent
   ],
   templateUrl: './carManagment.component.html',
   styleUrls: ['./carManagment.component.css']
