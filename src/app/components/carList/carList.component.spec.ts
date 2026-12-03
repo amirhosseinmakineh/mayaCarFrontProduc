@@ -18,7 +18,7 @@ describe('CarListComponent vehicle images', () => {
           provide: CarService,
           useValue: {
             getAllCarsWithFilter: () => of({ items: [{ id: 1, name: 'پژو ۲۰۷', imageName: photoPath }] }),
-            getAllCompanies: () => of([]),
+            getReferenceFilters: () => of({ companies: [], models: [] }),
           },
         },
       ],
