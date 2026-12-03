@@ -168,7 +168,7 @@ export class CatalogComponent implements OnInit {
   error = '';
   search = '';
   page = 0;
-  readonly pageSize = 20;
+  readonly pageSize = 10;
   private pending?: Subscription;
   private requestSequence = 0;
 
