@@ -57,12 +57,13 @@ describe('authInterceptor HTTP behavior', () => {
 
   it('loads admin catalog pages directly and sends credentials only to the configured catalog API', () => {
     const admin = TestBed.inject(AdminService);
-    admin.getCars('تارا', 1, 50).subscribe();
+    admin.getCars('تارا', 1, 50, true).subscribe();
     const direct = requests.expectOne(request => request.url === `${environment.adminCatalogApiUrl}/admin/catalog`);
     expect(direct.request.method).toBe('GET');
     expect(direct.request.params.get('pageNumber')).toBe('1');
     expect(direct.request.params.get('pageSize')).toBe('50');
     expect(direct.request.params.get('search')).toBe('تارا');
+    expect(direct.request.params.get('referenceOnly')).toBe('true');
     expect(direct.request.headers.get('Authorization')).toBe(`Bearer ${token}`);
     direct.flush({});
 

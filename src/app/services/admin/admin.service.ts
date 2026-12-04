@@ -76,8 +76,9 @@ export class AdminService {
     return this.client.get<Role[]>(`${this.baseUrl}/role`);
   }
 
-  getCars(search = '', pageNumber = 0, pageSize = 20): Observable<AdminCarPage> {
+  getCars(search = '', pageNumber = 0, pageSize = 20, referenceOnly = false): Observable<AdminCarPage> {
     let params = new HttpParams().set('pageNumber', pageNumber).set('pageSize', pageSize);
+    if (referenceOnly) params = params.set('referenceOnly', true);
     if (search.trim()) params = params.set('search', search.trim());
     return this.client.get<AdminCarPage>(`${environment.adminCatalogApiUrl}/admin/catalog`, { params });
   }
