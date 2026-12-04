@@ -17,6 +17,7 @@ describe('AuthService session validity', () => {
 
   beforeEach(() => {
     localStorage.removeItem('token');
+    localStorage.removeItem('authClockOffsetMs');
     TestBed.configureTestingModule({
       providers: [
         provideZonelessChangeDetection(),
@@ -29,6 +30,7 @@ describe('AuthService session validity', () => {
 
   afterEach(() => {
     localStorage.removeItem('token');
+    localStorage.removeItem('authClockOffsetMs');
     TestBed.inject(HttpTestingController).verify();
   });
 
@@ -59,6 +61,30 @@ describe('AuthService session validity', () => {
     );
     expect(service.getToken()).toBeNull();
     service.setToken(tokenWith({ role: 'Admin' }));
+    expect(service.getToken()).toBeNull();
+  });
+
+  it('validates a newly issued token using the login response clock', () => {
+    const serverTime = Math.floor(Date.now() / 1000) + 3600;
+    const token = tokenWith({ nbf: serverTime, exp: serverTime + 600, role: 'Admin' });
+    service.loginUser({ mobileNumber: '09123456789', password: 'example' })
+      .subscribe(response => service.setToken(response.data!.token!, response.serverDate));
+    TestBed.inject(HttpTestingController).expectOne(`${environment.apiUrl}/user/login`).flush(
+      { isSuccess: true, data: { token } },
+      { headers: { Date: new Date(serverTime * 1000).toUTCString() } },
+    );
+
+    expect(service.getToken()).toBe(token);
+    expect(service.hasRole('Admin')).toBeTrue();
+    const restored = TestBed.runInInjectionContext(() => new AuthService());
+    expect(restored.getToken()).toBe(token);
+    service.logout();
+    expect(localStorage.getItem('authClockOffsetMs')).toBeNull();
+  });
+
+  it('rejects a token already expired according to server time', () => {
+    const serverTime = Math.floor(Date.now() / 1000) + 3600;
+    service.setToken(tokenWith({ exp: serverTime - 10 }), new Date(serverTime * 1000).toUTCString());
     expect(service.getToken()).toBeNull();
   });
 

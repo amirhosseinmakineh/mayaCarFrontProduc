@@ -71,7 +71,7 @@ export class LoginComponent implements OnInit {
           return;
         }
 
-        this.api.setToken(token);
+        this.api.setToken(token, response.serverDate);
 
         if (!this.api.getToken()) {
           this.api.logout();

@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
-import { Observable, timeout } from 'rxjs';
+import { map, Observable, timeout } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { LoginDto } from '../../models/user/loginDto';
 import { RegisterDto } from '../../models/user/registerDto';
@@ -25,8 +25,10 @@ interface SessionClaims {
 export class AuthService {
   private readonly baseUrl = environment.apiUrl;
   private readonly tokenKey = 'token';
+  private readonly clockOffsetKey = 'authClockOffsetMs';
   private readonly http = inject(HttpClient);
   private readonly tokenState = signal(this.readStoredToken());
+  private clockOffsetMs = this.readClockOffset();
 
   registerUser(dto: RegisterDto): Observable<AuthResponse<unknown>> {
     return this.http.post<AuthResponse<unknown>>(`${this.baseUrl}/user`, {
@@ -34,12 +36,24 @@ export class AuthService {
     }).pipe(timeout(20000));
   }
 
-  loginUser(dto: LoginDto): Observable<AuthResponse<{ token?: string }>> {
-    return this.http.post<AuthResponse<{ token?: string }>>(`${this.baseUrl}/user/login`, dto).pipe(timeout(20000));
+  loginUser(dto: LoginDto): Observable<AuthResponse<{ token?: string }> & { serverDate: string | null }> {
+    return this.http.post<AuthResponse<{ token?: string }>>(
+      `${this.baseUrl}/user/login`, dto, { observe: 'response' },
+    ).pipe(
+      timeout(20000),
+      map(response => ({
+        ...(response.body ?? { isSuccess: false }),
+        serverDate: response.headers.get('Date'),
+      })),
+    );
   }
 
-  setToken(token: string): void {
+  setToken(token: string, serverDate: string | null = null): void {
+    // HTTP Date is UTC. Keep the offset across reloads for this session.
+    const serverTime = serverDate ? Date.parse(serverDate) : NaN;
+    this.clockOffsetMs = Number.isFinite(serverTime) ? serverTime - Date.now() : 0;
     if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(this.clockOffsetKey, String(this.clockOffsetMs));
       localStorage.setItem(this.tokenKey, token);
     }
 
@@ -76,8 +90,10 @@ export class AuthService {
   logout(): void {
     if (typeof localStorage !== 'undefined') {
       localStorage.removeItem(this.tokenKey);
+      localStorage.removeItem(this.clockOffsetKey);
     }
 
+    this.clockOffsetMs = 0;
     this.tokenState.set(null);
   }
 
@@ -85,6 +101,12 @@ export class AuthService {
     return typeof localStorage === 'undefined'
       ? null
       : localStorage.getItem(this.tokenKey);
+  }
+
+  private readClockOffset(): number {
+    if (!this.tokenState() || typeof localStorage === 'undefined') return 0;
+    const offset = Number(localStorage.getItem(this.clockOffsetKey));
+    return Number.isFinite(offset) ? offset : 0;
   }
 
   private parseClaims(token: string): SessionClaims | null {
@@ -101,7 +123,7 @@ export class AuthService {
       const claims = JSON.parse(
         new TextDecoder().decode(bytes),
       ) as SessionClaims;
-      const now = Date.now() / 1000;
+      const now = (Date.now() + this.clockOffsetMs) / 1000;
       if (!Number.isFinite(claims.exp) || claims.exp <= now) {
         return null;
       }
