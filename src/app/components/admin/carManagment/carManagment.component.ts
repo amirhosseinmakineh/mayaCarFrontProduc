@@ -75,6 +75,7 @@ implements OnInit {
   private searchTimer?: ReturnType<typeof setTimeout>;
   deleting = false;
   totalCars = 0;
+  referenceOnly = true;
   loadingCars = false;
 
   // ======================
@@ -196,10 +197,16 @@ implements OnInit {
   // LOAD DATA
   // ======================
 
+  changeReferenceFilter(referenceOnly: boolean): void {
+    this.referenceOnly = referenceOnly;
+    this.page = 0;
+    this.loadCars();
+  }
+
   loadCars(): void {
     this.carsRequest?.unsubscribe();
     this.loadingCars = true;
-    this.carsRequest = this.adminService.getCars(this.search, this.page, this.pageSize)
+    this.carsRequest = this.adminService.getCars(this.search, this.page, this.pageSize, this.referenceOnly)
       .pipe(finalize(() => this.loadingCars = false))
       .subscribe({
         next: res => {

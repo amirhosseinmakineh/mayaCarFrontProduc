@@ -43,6 +43,13 @@
   </div>
 
   <label>جست‌وجوی خودرو <input name="carSearch" [(ngModel)]="search" (ngModelChange)="onSearchChanged()" placeholder="شناسه، نام، شرکت، مدل یا تیپ"></label>
+  <label>
+    نمایش خودروها
+    <select name="referenceFilter" [ngModel]="referenceOnly" (ngModelChange)="changeReferenceFilter($event)">
+      <option [ngValue]="true">مرجع‌های فعال</option>
+      <option [ngValue]="false">همهٔ خودروها</option>
+    </select>
+  </label>
   <p>تعداد نتایج: {{ totalCars }}</p>
   <p *ngIf="loadingCars" class="pager-summary" role="status">در حال بارگذاری خودروها...</p>
   <div class="table-wrapper">
