@@ -101,7 +101,7 @@ export class AdminService {
     return this.client.get<CatalogModelImage[]>(`${this.baseUrl}/admin/catalog/model-images`);
   }
 
-  uploadCatalogModelImage(modelId: number, file: File, requestId = crypto.randomUUID()):
+  uploadCatalogModelImage(modelId: number, file: File, requestId: string = crypto.randomUUID()):
     Observable<{ imageName: string; updatedCars: number }> {
     return this.uploadCatalogImage(modelId.toString(), file, requestId);
   }
