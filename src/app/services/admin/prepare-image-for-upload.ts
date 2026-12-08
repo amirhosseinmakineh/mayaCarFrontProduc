@@ -1,4 +1,4 @@
-export async prepareImageForUpload(file: File): Promise<File> {
+export async function prepareImageForUpload(file: File): Promise<File> {
   const bytes = await file.arrayBuffer();
   const readableFile = new File([bytes], file.name, { type: file.type });
   if (readableFile.size <= 512 * 1024) return readableFile;
