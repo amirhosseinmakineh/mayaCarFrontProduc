@@ -16,6 +16,7 @@ import { FormsModule } from '@angular/forms';
 import { AdminService, CatalogModelImage }
 from '../../../services/admin/admin.service';
 import { apiErrorMessage } from '../../../services/api-error-message';
+import { prepareImageForUpload } from '../../../services/admin/prepare-image-for-upload';
 import { environment } from '../../../../environments/environment';
 
 import { Car }
@@ -261,7 +262,7 @@ implements OnInit {
           this.loadModelImages();
           this.loadCars();
         },
-        error: () => this.toastr.error('آپلود تصویر مدل ناموفق بود.')
+        error: error => this.toastr.error(apiErrorMessage(error))
       });
   }
 
@@ -471,7 +472,7 @@ implements OnInit {
 
     let file = this.selectedFile;
     try {
-      if (mode === 'edit' && file) file = await this.prepareImageForUpload(file);
+      if (mode === 'edit' && file) file = await prepareImageForUpload(file);
     } catch {
       this.saving = false;
       this.toastr.error('خواندن فایل عکس ممکن نشد. عکس را دوباره انتخاب کنید.');
@@ -485,37 +486,6 @@ implements OnInit {
     const formData = this.buildFormData(file);
     if (mode === 'create') this.createCar(formData);
     else this.updateCar(formData);
-  }
-
-  private async prepareImageForUpload(file: File): Promise<File> {
-    const bytes = await file.arrayBuffer();
-    const readableFile = new File([bytes], file.name, { type: file.type });
-    if (readableFile.size <= 512 * 1024) return readableFile;
-
-    const url = URL.createObjectURL(readableFile);
-    try {
-      const image = new Image();
-      image.src = url;
-      await image.decode();
-
-      const scale = Math.min(1, 1440 / Math.max(image.naturalWidth, image.naturalHeight));
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
-      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
-      const context = canvas.getContext('2d');
-      if (!context) return readableFile;
-      context.fillStyle = '#fff';
-      context.fillRect(0, 0, canvas.width, canvas.height);
-      context.drawImage(image, 0, 0, canvas.width, canvas.height);
-
-      const optimized = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.88));
-      if (!optimized || optimized.type !== 'image/jpeg' || optimized.size >= readableFile.size) return readableFile;
-      return new File([optimized], `${file.name.replace(/\.[^.]+$/, '')}.jpg`, { type: optimized.type });
-    } catch {
-      return readableFile;
-    } finally {
-      URL.revokeObjectURL(url);
-    }
   }
 
   private buildFormData(file: File | null): FormData {
