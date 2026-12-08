@@ -1,6 +1,7 @@
-import { HttpClient, HttpParams } from "@angular/common/http";
+import { HttpClient, HttpErrorResponse, HttpParams } from "@angular/common/http";
 import { Injectable, inject } from "@angular/core";
-import { Observable } from "rxjs";
+import { defer, Observable, switchMap, timeout } from "rxjs";
+import { prepareImageForUpload } from "./prepare-image-for-upload";
 import { Car } from "../../models/car/car";
 import { CreateCar } from "../../models/car/createCar";
 import { UpdateCar } from "../../models/car/updateCar";
@@ -100,11 +101,33 @@ export class AdminService {
     return this.client.get<CatalogModelImage[]>(`${this.baseUrl}/admin/catalog/model-images`);
   }
 
-  uploadCatalogModelImage(modelId: number, file: File): Observable<{ imageName: string; updatedCars: number }> {
-    const data = new FormData();
-    data.append('image', file);
-    return this.client.put<{ imageName: string; updatedCars: number }>(
-      `${this.baseUrl}/admin/catalog/model-images/${modelId}`, data);
+  uploadCatalogModelImage(modelId: number, file: File, requestId: string = crypto.randomUUID()):
+    Observable<{ imageName: string; updatedCars: number }> {
+    return this.uploadCatalogImage(modelId.toString(), file, requestId);
+  }
+
+  uploadCatalogCarImage(carId: number, file: File, requestId: string): Observable<{ imageName: string }> {
+    return this.uploadCatalogImage(`cars/${carId}`, file, requestId);
+  }
+
+  private uploadCatalogImage<T>(target: string, file: File, requestId: string): Observable<T> {
+    return defer(async () => {
+      let prepared: File;
+      try {
+        prepared = await prepareImageForUpload(file);
+      } catch {
+        throw new HttpErrorResponse({
+          status: 422, error: { message: 'خواندن فایل عکس ممکن نشد. عکس را دوباره انتخاب کنید.' },
+        });
+      }
+      if (prepared.size > 8 * 1024 * 1024) throw new HttpErrorResponse({ status: 413 });
+      const data = new FormData();
+      data.append('image', prepared);
+      return data;
+    }).pipe(switchMap(data => this.client.put<T>(
+      `${environment.catalogImageUploadApiUrl}/admin/catalog/model-images/${target}`, data,
+      { headers: { 'X-Request-Id': requestId } },
+    ).pipe(timeout(60000))));
   }
 
   updateVehicleImage(id: number, file: File): Observable<{ imageName: string }> {

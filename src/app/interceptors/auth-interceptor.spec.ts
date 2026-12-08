@@ -97,6 +97,28 @@ describe('authInterceptor HTTP behavior', () => {
     request.flush({});
   });
 
+  it('copies image bytes and sends catalog model and car uploads through the same direct API', async () => {
+    const admin = TestBed.inject(AdminService);
+    const file = new File(['image'], 'photo.png', { type: 'image/png' });
+    const readFile = spyOn(file, 'arrayBuffer').and.resolveTo(new Uint8Array([1, 2, 3]).buffer);
+    admin.uploadCatalogModelImage(72373, file, 'model-request').subscribe();
+    admin.uploadCatalogCarImage(78639, file, 'car-request').subscribe();
+    await new Promise<void>(resolve => setTimeout(resolve, 0));
+
+    for (const [path, requestId] of [['72373', 'model-request'], ['cars/78639', 'car-request']]) {
+      const request = requests.expectOne(`${environment.catalogImageUploadApiUrl}/admin/catalog/model-images/${path}`);
+      expect(request.request.method).toBe('PUT');
+      expect(request.request.headers.get('Authorization')).toBe(`Bearer ${token}`);
+      expect(request.request.headers.get('X-Request-Id')).toBe(requestId);
+      expect(request.request.headers.has('Content-Type')).toBeFalse();
+      const image = (request.request.body as FormData).get('image') as File;
+      expect(image.name).toBe('photo.png');
+      expect(image.size).toBe(3);
+      request.flush({ imageName: '/images/cars/photo.png' });
+    }
+    expect(readFile).toHaveBeenCalledTimes(2);
+  });
+
   it('sends image edits to the direct car API and keeps detail-only edits on the proxy', () => {
     const admin = TestBed.inject(AdminService);
     const body = new FormData();
