@@ -91,7 +91,7 @@ describe('CarManagmentComponent car edits', () => {
     const image = body.get('Image') as File;
     expect(image.name).toBe('camera.jpg');
     expect(image.type).toBe('image/jpeg');
-    expect(image.size).toBeLessThan(png!.size);
+    expect(image.size).toBeLessThanOrEqual(160 * 1024);
     expect(body.get('Id')).toBe('42');
   });
 
