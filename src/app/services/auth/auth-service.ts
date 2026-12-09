@@ -37,19 +37,19 @@ export class AuthService {
   }
 
   loginUser(dto: LoginDto): Observable<AuthResponse<{ token?: string }> & { serverDate: string | null }> {
-    return this.http.post<AuthResponse<{ token?: string }>>(
+    return this.http.post<AuthResponse<{ token?: string; serverTimeUtc?: string }>>(
       `${this.baseUrl}/user/login`, dto, { observe: 'response' },
     ).pipe(
       timeout(20000),
       map(response => ({
         ...(response.body ?? { isSuccess: false }),
-        serverDate: response.headers.get('Date'),
+        serverDate: response.body?.data?.serverTimeUtc ?? response.headers.get('Date'),
       })),
     );
   }
 
   setToken(token: string, serverDate: string | null = null): void {
-    // HTTP Date is UTC. Keep the offset across reloads for this session.
+    // Use the issuer clock across reloads, independent of the device time zone.
     const serverTime = serverDate ? Date.parse(serverDate) : NaN;
     this.clockOffsetMs = Number.isFinite(serverTime) ? serverTime - Date.now() : 0;
     if (typeof localStorage !== 'undefined') {
