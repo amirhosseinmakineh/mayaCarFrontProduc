@@ -43,7 +43,7 @@ interface CatalogResponse {
         <div><small>مدیریت داده‌های پایه</small><h1>کاتالوگ خودروها</h1>
           <p>خودروهای موجود در دیتابیس؛ مستقل از اینکه در اسکن تلگرام قیمت مرجع دریافت کرده باشند.</p>
         </div>
-        <button type="button" (click)="load()" [disabled]="loading">↻ بروزرسانی</button>
+        <button type="button" (click)="load(); loadModels()" [disabled]="loading">↻ بروزرسانی</button>
       </header>
 
       <div class="panel" style="margin-top:18px">
@@ -192,7 +192,7 @@ export class CatalogComponent implements OnInit {
   ngOnInit(): void { this.load(); this.loadModels(); }
 
   loadModels(): void {
-    this.http.get<ModelImage[]>(`${environment.apiUrl}/admin/catalog/model-images`).subscribe({
+    this.http.get<ModelImage[]>(`${environment.adminCatalogApiUrl}/admin/catalog/model-images`).subscribe({
       next: models => { this.models = models; this.changeDetector.markForCheck(); },
       error: () => { this.imageMessage = 'دریافت مدل‌ها ناموفق بود.'; this.changeDetector.markForCheck(); }
     });
@@ -207,7 +207,7 @@ export class CatalogComponent implements OnInit {
     this.modelCars = [];
     if (!this.selectedModelId) return;
     const modelId = this.selectedModelId;
-    this.http.get<ModelCar[]>(`${environment.apiUrl}/admin/catalog/model-images/${modelId}/cars`).subscribe({
+    this.http.get<ModelCar[]>(`${environment.adminCatalogApiUrl}/admin/catalog/model-images/${modelId}/cars`).subscribe({
       next: cars => { if (this.selectedModelId === modelId) this.modelCars = cars; this.changeDetector.markForCheck(); },
       error: () => { this.imageMessage = 'دریافت خودروهای مدل ناموفق بود.'; this.changeDetector.markForCheck(); }
     });
