@@ -82,6 +82,19 @@ describe('AuthService session validity', () => {
     expect(localStorage.getItem('authClockOffsetMs')).toBeNull();
   });
 
+  it('uses the issuer timestamp when the proxy clock differs by three and a half hours', () => {
+    const deviceTime = Math.floor(Date.now() / 1000);
+    const issuerTime = deviceTime + 3.5 * 3600;
+    const token = tokenWith({ nbf: issuerTime, exp: issuerTime + 60 });
+    service.loginUser({ mobileNumber: '09123456789', password: 'example' })
+      .subscribe(response => service.setToken(response.data!.token!, response.serverDate));
+    TestBed.inject(HttpTestingController).expectOne(`${environment.apiUrl}/user/login`).flush(
+      { isSuccess: true, data: { token, serverTimeUtc: new Date(issuerTime * 1000).toISOString() } },
+      { headers: { Date: new Date(deviceTime * 1000).toUTCString() } },
+    );
+    expect(service.getToken()).toBe(token);
+  });
+
   it('rejects a token already expired according to server time', () => {
     const serverTime = Math.floor(Date.now() / 1000) + 3600;
     service.setToken(tokenWith({ exp: serverTime - 10 }), new Date(serverTime * 1000).toUTCString());
