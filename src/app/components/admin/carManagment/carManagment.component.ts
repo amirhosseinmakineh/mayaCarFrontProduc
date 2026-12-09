@@ -472,7 +472,7 @@ implements OnInit {
 
     let file = this.selectedFile;
     try {
-      if (mode === 'edit' && file) file = await prepareImageForUpload(file);
+      if (file) file = await prepareImageForUpload(file);
     } catch {
       this.saving = false;
       this.toastr.error('خواندن فایل عکس ممکن نشد. عکس را دوباره انتخاب کنید.');
