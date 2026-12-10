@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, effect } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../../../services/auth/auth-service';
@@ -18,6 +18,10 @@ export class MobileNavComponent implements OnInit {
   fullName: string = '';
   dashboardUrl: string = '/userPanel'; // مسیر پیش‌فرض
   showProfileMenu: boolean = false;
+
+  constructor() { effect(() => { this.authService.getClaims(); this.checkLoginStatus(); }); }
+  get inAdminDashboard(): boolean { return /^\/adminDashboard(?:\/|$)/i.test(this.router.url); }
+  get inUserDashboard(): boolean { return /^\/userPannel(?:\/|$)/i.test(this.router.url); }
 
   ngOnInit(): void {
     this.checkLoginStatus();
@@ -45,7 +49,7 @@ export class MobileNavComponent implements OnInit {
       // معمولاً نقش در فیلد role یا فیلد استاندارد مایکروسافت قرار دارد
       const userRole = payload.role || payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'];
 
-      if (userRole === 'Admin') {
+      if (this.authService.hasRole('Admin')) {
         this.dashboardUrl = '/adminDashboard'; // مسیر ادمین
       } else {
         this.dashboardUrl = '/userPannel';  // مسیر کاربر عادی
