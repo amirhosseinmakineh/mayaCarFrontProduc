@@ -101,7 +101,7 @@
           </div>
         </div>
 
-        <a *ngIf="isForeignCar(car)" class="details-link" routerLink="/contact-us">تماس جهت خرید <span aria-hidden="true">☎</span></a>
+        <a *ngIf="showPurchaseContact(car)" class="details-link" routerLink="/contact-us">تماس جهت خرید <span aria-hidden="true">☎</span></a>
         <a class="details-link" [routerLink]="['/carDetail', car.id]">
           مشاهده جزئیات کامل
           <span aria-hidden="true">←</span>

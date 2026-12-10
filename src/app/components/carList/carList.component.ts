@@ -132,9 +132,10 @@ export class CarListComponent implements OnInit, OnDestroy {
     return car.companyName || car.company || 'برند ثبت نشده';
   }
 
-  isForeignCar(car: Car): boolean {
-    const brand = this.getCompany(car).replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\s\u200c-]/g, '').toLowerCase();
-    return !!brand && !/ایرانخودرو|سایپا|پارسخودرو|بهمن|کرمانموتور|مدیرانخودرو|زامیاد|ایرانکاوه|ایران|ikco|saipa|pars khodro/.test(brand) && brand !== 'برندثبتنشده';
+  showPurchaseContact(car: Car): boolean {
+    const brand = (car.companyName || car.company || '').normalize('NFKC')
+      .replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\s\u200c\u200d-]/g, '').toLowerCase();
+    return !!brand && !['ایرانخودرو', 'سایپا', 'ikco', 'irankhodro', 'saipa', 'برندثبتنشده'].includes(brand);
   }
 
   getModel(car: Car): string {
