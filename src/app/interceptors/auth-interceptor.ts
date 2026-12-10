@@ -20,10 +20,11 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
   const reportUrl = environment.telegramReportApiUrl.replace(/\/$/, '') + '/admin/telegram/results';
   const isTelegramReport = request.method === 'GET' && request.url === reportUrl;
   const catalogUrl = environment.adminCatalogApiUrl.replace(/\/$/, '') + '/admin/catalog';
-  const isAdminCatalog = request.method === 'GET' && request.url === catalogUrl;
+  const isAdminCatalog = request.method === 'GET' && (request.url === catalogUrl || request.url.startsWith(`${catalogUrl}/model-images`));
   const isApiRequest =
     request.url === baseUrl || request.url.startsWith(`${baseUrl}/`) || isCatalogImageUpload || isCarImageUpdate || isTelegramReport || isAdminCatalog;
-  const token = isApiRequest ? auth.getToken() : null;
+  const isPublicCarRead = request.method === 'GET' && [baseUrl, environment.publicCatalogApiUrl].some(base => /^\/car\/(references|filters|GetCarDetail\/\d+)$/i.test(request.url.slice(base.length)) && request.url.startsWith(base + '/'));
+  const token = isApiRequest && !isPublicCarRead ? auth.getToken() : null;
   const authenticatedRequest = token
     ? request.clone({ setHeaders: { Authorization: `Bearer ${token}` } })
     : request;
