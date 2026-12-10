@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, effect } from '@angular/core';
 import { Router, NavigationEnd, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth/auth-service';
 import { filter } from 'rxjs/operators';
@@ -25,6 +25,7 @@ export class HeaderComponent implements OnInit {
   public showHeader: boolean = true;
 
 constructor() {
+  effect(() => { this.authService.getClaims(); this.getUserInfo(); });
   this.router.events.pipe(
     filter(event => event instanceof NavigationEnd)
   ).subscribe((event: any) => {
