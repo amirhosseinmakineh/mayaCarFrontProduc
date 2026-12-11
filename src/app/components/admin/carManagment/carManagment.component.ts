@@ -297,7 +297,6 @@ implements OnInit {
   onModelFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     this.selectedModelFile = input.files?.[0] ?? null;
-    input.value = '';
   }
 
   saveModelImage(): void {
@@ -307,7 +306,7 @@ implements OnInit {
       .pipe(finalize(() => this.savingModelImage = false))
       .subscribe({
         next: result => {
-          this.toastr.success(`تصویر مدل ذخیره شد؛ ${result.updatedCars} خودروی فاقد تصویر به‌روزرسانی شد.`);
+          this.toastr.success(`تصویر مدل ثبت یا بازیابی شد؛ ${result.updatedCars} خودروی فاقد تصویر به‌روزرسانی شد.`);
           this.selectedModelFile = null;
           this.loadModelImages();
           this.loadModelCars();
