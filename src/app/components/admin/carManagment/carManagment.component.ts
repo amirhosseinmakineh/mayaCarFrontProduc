@@ -1,4 +1,4 @@
-import { HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { finalize } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
 import {
@@ -67,6 +67,11 @@ implements OnInit {
   private adminService =
     inject(AdminService);
   private readonly toastr = inject(ToastrService);
+  private readonly http = inject(HttpClient);
+  modelCars = signal<{id: number; name: string; tip: string | null; imageName: string | null; isReferenceApproved: boolean}[]>([]);
+  loadingModelCars = signal(false);
+  modelCarsError = signal('');
+  private modelCarsRequest?: Subscription;
   saving = false;
   savingModelImage = false;
   selectedModelId = 0;
@@ -240,14 +245,52 @@ implements OnInit {
   }
 
   loadModelImages(): void {
-    this.adminService.getCatalogModelImages().subscribe({
+    this.http.get<CatalogModelImage[]>(`${environment.adminCatalogApiUrl}/admin/catalog/model-images`).subscribe({
       next: models => this.modelImages.set(models),
       error: () => this.toastr.error('دریافت تصاویر مدل‌ها ناموفق بود.')
     });
   }
 
+  selectModel(id: number): void {
+    this.selectedModelId = id;
+    this.selectedModelFile = null;
+    this.loadModelCars();
+  }
+
+  loadModelCars(): void {
+    this.modelCarsRequest?.unsubscribe();
+    this.modelCars.set([]);
+    this.modelCarsError.set('');
+    this.loadingModelCars.set(false);
+    if (!this.selectedModelId) return;
+    this.loadingModelCars.set(true);
+    this.modelCarsRequest = this.http.get<ReturnType<typeof this.modelCars>>(
+      `${environment.adminCatalogApiUrl}/admin/catalog/model-images/${this.selectedModelId}/cars`)
+      .pipe(finalize(() => this.loadingModelCars.set(false)))
+      .subscribe({
+        next: cars => this.modelCars.set(cars),
+        error: () => this.modelCarsError.set('دریافت خودروهای مدل ناموفق بود.')
+      });
+  }
+
+  uploadGroupCarImage(carId: number, event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file || this.savingModelImage) return;
+    this.savingModelImage = true;
+    this.adminService.uploadCatalogCarImage(carId, file, crypto.randomUUID())
+      .pipe(finalize(() => this.savingModelImage = false))
+      .subscribe({
+        next: () => { this.toastr.success('عکس خودرو ذخیره شد.'); this.loadModelCars(); this.loadCars(); },
+        error: error => this.toastr.error(apiErrorMessage(error))
+      });
+  }
+
   onModelFileSelected(event: Event): void {
-    this.selectedModelFile = (event.target as HTMLInputElement).files?.[0] ?? null;
+    const input = event.target as HTMLInputElement;
+    this.selectedModelFile = input.files?.[0] ?? null;
+    input.value = '';
   }
 
   saveModelImage(): void {
@@ -260,6 +303,7 @@ implements OnInit {
           this.toastr.success(`تصویر مدل ذخیره شد؛ ${result.updatedCars} خودروی مرجع به‌روزرسانی شد.`);
           this.selectedModelFile = null;
           this.loadModelImages();
+          this.loadModelCars();
           this.loadCars();
         },
         error: error => this.toastr.error(apiErrorMessage(error))
