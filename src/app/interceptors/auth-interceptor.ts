@@ -10,7 +10,7 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
   const router = inject(Router);
   const baseUrl = environment.apiUrl.replace(/\/$/, '');
   const uploadBaseUrl = environment.catalogImageUploadApiUrl.replace(/\/$/, '');
-  const uploadPath = request.url.slice(uploadBaseUrl.length);
+  const uploadPath = request.url.split('?')[0].slice(uploadBaseUrl.length);
   const isCatalogImageUpload =
     request.method === 'PUT' &&
     request.url.startsWith(uploadBaseUrl) &&
