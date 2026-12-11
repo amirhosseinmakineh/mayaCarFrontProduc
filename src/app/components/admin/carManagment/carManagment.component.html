@@ -1,7 +1,7 @@
 <section class="grid-wrapper" style="margin-bottom:24px">
   <div class="grid-header"><h2>مدیریت تصاویر گروهی مدل خودرو</h2></div>
   <p>یک تصویر برای تمام تیپ‌های یک مدل انتخاب کنید. تصویر برای خودروهای مرجع بدون تصویر اختصاصی اعمال می‌شود.</p>
-  <app-model-image-picker [models]="modelImages()" [(selectedModelId)]="selectedModelId" />
+  <app-model-image-picker [models]="modelImages()" [selectedModelId]="selectedModelId" (selectedModelIdChange)="selectModel($event)" />
   <div *ngIf="selectedModelId" style="margin:12px 0">
     <ng-container *ngFor="let model of modelImages()">
       <img *ngIf="model.id === selectedModelId && model.imageName"
@@ -11,12 +11,29 @@
   </div>
   <div class="form-group">
     <label for="modelImageFile">تصویر مدل (JPEG، PNG یا WebP؛ حداکثر ۸ مگابایت)</label>
-    <input id="modelImageFile" type="file" accept="image/jpeg,image/png,image/webp" (change)="onModelFileSelected($event)">
+    <input id="modelImageFile" type="file" accept="image/jpeg,image/png,image/webp" [disabled]="!selectedModelId || savingModelImage" (change)="onModelFileSelected($event)">
   </div>
   <button type="button" class="add-user-btn" (click)="saveModelImage()"
     [disabled]="!selectedModelId || !selectedModelFile || savingModelImage">
     {{ savingModelImage ? 'در حال ذخیره...' : 'ذخیره تصویر گروهی' }}
   </button>
+  <div *ngIf="selectedModelId" class="table-wrapper">
+    <p *ngIf="loadingModelCars()" role="status">در حال دریافت خودروهای مدل...</p>
+    <p *ngIf="modelCarsError()" role="alert">{{ modelCarsError() }} <button type="button" (click)="loadModelCars()">تلاش مجدد</button></p>
+    <table class="data-grid" *ngIf="!loadingModelCars() && !modelCarsError()">
+      <thead><tr><th>نام خودرو</th><th>تیپ</th><th>وضعیت مرجع</th><th>عکس</th><th>آپلود عکس اختصاصی</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let car of modelCars()">
+          <td data-label="نام خودرو">{{ car.name }}</td>
+          <td data-label="تیپ">{{ car.tip || '—' }}</td>
+          <td data-label="وضعیت مرجع">{{ car.isReferenceApproved ? 'مرجع شده' : 'مرجع نشده' }}</td>
+          <td data-label="عکس"><img *ngIf="car.imageName" [src]="getImageUrl(car.imageName)" (error)="recoverImage($event)" alt="عکس خودرو" style="max-width:100px;max-height:80px;object-fit:contain"></td>
+          <td data-label="آپلود عکس اختصاصی"><input type="file" accept="image/jpeg,image/png,image/webp" [disabled]="savingModelImage" (change)="uploadGroupCarImage(car.id,$event)"></td>
+        </tr>
+        <tr *ngIf="!modelCars().length"><td colspan="5">خودرویی برای این مدل یافت نشد.</td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <div class="grid-wrapper">
