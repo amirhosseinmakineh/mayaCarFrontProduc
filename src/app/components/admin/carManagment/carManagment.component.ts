@@ -1,6 +1,6 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { finalize } from 'rxjs/operators';
-import { Subscription } from 'rxjs';
+import { Subscription, forkJoin } from 'rxjs';
 import {
   Component,
   OnInit,
@@ -245,8 +245,15 @@ implements OnInit {
   }
 
   loadModelImages(): void {
-    this.http.get<CatalogModelImage[]>(`${environment.adminCatalogApiUrl}/admin/catalog/model-images`).subscribe({
-      next: models => this.modelImages.set(models),
+    forkJoin({
+      images: this.http.get<CatalogModelImage[]>(`${environment.adminCatalogApiUrl}/admin/catalog/model-images`),
+      filters: this.http.get<{ models: { id: number }[] }>(`${environment.apiUrl}/car/filters`)
+    }).subscribe({
+      next: ({ images, filters }) => {
+        const ids = new Set(filters.models.map(model => model.id));
+        this.modelImages.set(images.filter(model => ids.has(model.id)));
+        if (this.selectedModelId && !ids.has(this.selectedModelId)) this.selectModel(0);
+      },
       error: () => this.toastr.error('دریافت تصاویر مدل‌ها ناموفق بود.')
     });
   }
@@ -268,7 +275,7 @@ implements OnInit {
       `${environment.adminCatalogApiUrl}/admin/catalog/model-images/${this.selectedModelId}/cars`)
       .pipe(finalize(() => this.loadingModelCars.set(false)))
       .subscribe({
-        next: cars => this.modelCars.set(cars),
+        next: cars => this.modelCars.set(cars.filter(car => car.isReferenceApproved)),
         error: () => this.modelCarsError.set('دریافت خودروهای مدل ناموفق بود.')
       });
   }
