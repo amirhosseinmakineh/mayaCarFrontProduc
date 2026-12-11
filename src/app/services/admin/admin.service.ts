@@ -106,6 +106,10 @@ export class AdminService {
     return this.uploadCatalogImage(modelId.toString(), file, requestId);
   }
 
+  fillMissingModelImages(modelId: number, file: File): Observable<{ imageName: string; updatedCars: number }> {
+    return this.uploadCatalogImage(`${modelId}?fillMissingOnly=true`, file, crypto.randomUUID());
+  }
+
   uploadCatalogCarImage(carId: number, file: File, requestId: string): Observable<{ imageName: string }> {
     return this.uploadCatalogImage(`cars/${carId}`, file, requestId);
   }

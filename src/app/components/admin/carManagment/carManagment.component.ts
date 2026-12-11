@@ -247,7 +247,7 @@ implements OnInit {
   loadModelImages(): void {
     forkJoin({
       images: this.http.get<CatalogModelImage[]>(`${environment.adminCatalogApiUrl}/admin/catalog/model-images`),
-      filters: this.http.get<{ models: { id: number }[] }>(`${environment.apiUrl}/car/filters`)
+      filters: this.http.get<{ models: { id: number }[] }>(`${environment.publicCatalogApiUrl}/car/filters`)
     }).subscribe({
       next: ({ images, filters }) => {
         const ids = new Set(filters.models.map(model => model.id));
@@ -303,11 +303,11 @@ implements OnInit {
   saveModelImage(): void {
     if (!this.selectedModelId || !this.selectedModelFile || this.savingModelImage) return;
     this.savingModelImage = true;
-    this.adminService.uploadCatalogModelImage(this.selectedModelId, this.selectedModelFile)
+    this.adminService.fillMissingModelImages(this.selectedModelId, this.selectedModelFile)
       .pipe(finalize(() => this.savingModelImage = false))
       .subscribe({
         next: result => {
-          this.toastr.success(`تصویر مدل ذخیره شد؛ ${result.updatedCars} خودروی مرجع به‌روزرسانی شد.`);
+          this.toastr.success(`تصویر مدل ذخیره شد؛ ${result.updatedCars} خودروی فاقد تصویر به‌روزرسانی شد.`);
           this.selectedModelFile = null;
           this.loadModelImages();
           this.loadModelCars();
