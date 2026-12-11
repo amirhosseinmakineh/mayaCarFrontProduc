@@ -1,6 +1,6 @@
 <section class="grid-wrapper" style="margin-bottom:24px">
   <div class="grid-header"><h2>مدیریت تصاویر گروهی مدل خودرو</h2></div>
-  <p>یک تصویر برای تمام تیپ‌های یک مدل انتخاب کنید. تصویر برای خودروهای مرجع بدون تصویر اختصاصی اعمال می‌شود.</p>
+  <p>تصویر گروهی فقط برای خودروهای فاقد عکس ثبت می‌شود. عکس موجود کاتالوگ و عکس اختصاصی خودروها حفظ می‌شوند. اگر مدل عکس کاتالوگ داشته باشد، همان عکس استفاده می‌شود.</p>
   <app-model-image-picker [models]="modelImages()" [selectedModelId]="selectedModelId" (selectedModelIdChange)="selectModel($event)" />
   <div *ngIf="selectedModelId" style="margin:12px 0">
     <ng-container *ngFor="let model of modelImages()">
