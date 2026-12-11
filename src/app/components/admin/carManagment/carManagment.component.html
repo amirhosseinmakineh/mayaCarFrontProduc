@@ -13,6 +13,7 @@
     <label for="modelImageFile">تصویر مدل (JPEG، PNG یا WebP؛ حداکثر ۸ مگابایت)</label>
     <input id="modelImageFile" type="file" accept="image/jpeg,image/png,image/webp" [disabled]="!selectedModelId || savingModelImage" (change)="onModelFileSelected($event)">
   </div>
+  <p *ngIf="selectedModelFile">فایل انتخاب‌شده: {{ selectedModelFile.name }}</p>
   <button type="button" class="add-user-btn" (click)="saveModelImage()"
     [disabled]="!selectedModelId || !selectedModelFile || savingModelImage">
     {{ savingModelImage ? 'در حال ذخیره...' : 'ذخیره تصویر گروهی' }}
