@@ -1,4 +1,5 @@
-import { HttpErrorResponse, HttpHeaders } from '@angular/common/http';
+import { HttpErrorResponse, HttpHeaders, provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { ToastrService } from 'ngx-toastr';
 import { of, throwError } from 'rxjs';
@@ -39,6 +40,8 @@ describe('CarManagmentComponent car edits', () => {
     TestBed.configureTestingModule({
       imports: [CarManagmentComponent],
       providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
         { provide: AdminService, useValue: admin },
         { provide: ToastrService, useValue: toastr },
       ],
