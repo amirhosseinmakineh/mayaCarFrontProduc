@@ -4,10 +4,13 @@ import { Subscription, forkJoin } from 'rxjs';
 import {
   Component,
   OnInit,
+  OnDestroy,
+  DestroyRef,
   inject,
   signal
 } from '@angular/core';
 
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { ModelImagePickerComponent } from '../model-image-picker/model-image-picker.component';
 import { ToastrService } from 'ngx-toastr';
@@ -58,7 +61,7 @@ type ModalMode =
 })
 
 export class CarManagmentComponent
-implements OnInit {
+implements OnInit, OnDestroy {
 
   // ======================
   // INJECT
@@ -68,6 +71,10 @@ implements OnInit {
     inject(AdminService);
   private readonly toastr = inject(ToastrService);
   private readonly http = inject(HttpClient);
+  private readonly destroyRef = inject(DestroyRef);
+  private destroyed = false;
+  private previewReader?: FileReader;
+  private modelImagesRequest?: Subscription;
   modelCars = signal<{id: number; name: string; tip: string | null; imageName: string | null; isReferenceApproved: boolean}[]>([]);
   loadingModelCars = signal(false);
   modelCarsError = signal('');
@@ -171,6 +178,16 @@ implements OnInit {
   // INIT
   // ======================
 
+  ngOnDestroy(): void {
+    this.destroyed = true;
+    clearTimeout(this.searchTimer);
+    this.carsRequest?.unsubscribe();
+    this.modelCarsRequest?.unsubscribe();
+    this.modelImagesRequest?.unsubscribe();
+    this.resetFileState();
+    this.selectedModelFile = null;
+  }
+
   private loadInitialData(): void {
 
     this.loadCars();
@@ -210,6 +227,7 @@ implements OnInit {
   }
 
   loadCars(): void {
+    if (this.destroyed) return;
     this.carsRequest?.unsubscribe();
     this.loadingCars = true;
     this.carsRequest = this.adminService.getCars(this.search, this.page, this.pageSize, this.referenceOnly)
@@ -245,10 +263,12 @@ implements OnInit {
   }
 
   loadModelImages(): void {
-    forkJoin({
+    if (this.destroyed) return;
+    this.modelImagesRequest?.unsubscribe();
+    this.modelImagesRequest = forkJoin({
       images: this.http.get<CatalogModelImage[]>(`${environment.adminCatalogApiUrl}/admin/catalog/model-images`),
       filters: this.http.get<{ models: { id: number }[] }>(`${environment.publicCatalogApiUrl}/car/filters`)
-    }).subscribe({
+    }).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: ({ images, filters }) => {
         const ids = new Set(filters.models.map(model => model.id));
         this.modelImages.set(images.filter(model => ids.has(model.id)));
@@ -265,6 +285,7 @@ implements OnInit {
   }
 
   loadModelCars(): void {
+    if (this.destroyed) return;
     this.modelCarsRequest?.unsubscribe();
     this.modelCars.set([]);
     this.modelCarsError.set('');
@@ -319,6 +340,7 @@ implements OnInit {
   loadCarModels(): void {
 
     this.adminService.getCarModels()
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
 
         next: res => {
@@ -343,6 +365,7 @@ implements OnInit {
   loadCompanies(): void {
 
     this.adminService.getCompanyies()
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
 
         next: res => {
@@ -366,6 +389,7 @@ implements OnInit {
   loadTips(): void {
 
     this.adminService.getTipes()
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
 
         next: res => {
@@ -461,6 +485,11 @@ implements OnInit {
 
   private resetFileState(): void {
 
+    if (this.previewReader) {
+      this.previewReader.onload = null;
+      if (this.previewReader.readyState === FileReader.LOADING) this.previewReader.abort();
+      this.previewReader = undefined;
+    }
     this.selectedFile = null;
 
     this.imagePreview = null;
@@ -489,15 +518,16 @@ implements OnInit {
       input.value = '';
       return;
     }
+    this.resetFileState();
     this.selectedFile = file;
 
-    const reader =
-      new FileReader();
+    const reader = this.previewReader = new FileReader();
 
     reader.onload = () => {
 
-      this.imagePreview =
-        reader.result;
+      if (this.destroyed || this.previewReader !== reader) return;
+      this.imagePreview = reader.result;
+      this.previewReader = undefined;
 
     };
 
@@ -529,7 +559,7 @@ implements OnInit {
       return;
     }
 
-    if (this.activeModal() !== mode || this.dto() !== dto) {
+    if (this.destroyed || this.activeModal() !== mode || this.dto() !== dto) {
       this.saving = false;
       return;
     }
