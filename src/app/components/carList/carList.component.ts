@@ -35,7 +35,11 @@ export class CarListComponent implements OnInit, OnDestroy {
   missingCatalogMatches = signal(0);
   private requestId = 0;
   private carsRequest?: Subscription;
-  ngOnDestroy(): void { this.carsRequest?.unsubscribe(); }
+  private filtersRequest?: Subscription;
+  ngOnDestroy(): void {
+    this.carsRequest?.unsubscribe();
+    this.filtersRequest?.unsubscribe();
+  }
   get hasNextPage(): boolean { return this.currentPage < this.totalPages(); }
   get currentPage(): number { return (this.carFilter().pageNumber ?? 0) + 1; }
   changePage(direction: number): void {
@@ -63,7 +67,8 @@ export class CarListComponent implements OnInit, OnDestroy {
   }
 
   loadCompanies(): void {
-    this.carService.getReferenceFilters().subscribe({
+    this.filtersRequest?.unsubscribe();
+    this.filtersRequest = this.carService.getReferenceFilters().subscribe({
       next: (res) => { this.companyList.set(res.companies ?? []); this.modelList.set(res.models ?? []); },
       error: () => { this.companyList.set([]); this.modelList.set([]); }
     });

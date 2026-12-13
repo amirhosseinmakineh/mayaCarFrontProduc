@@ -19,7 +19,12 @@ app.use(createApiProxy());
 
 app.use(
   express.static(browserDistFolder, {
-    maxAge: '1y',
+    maxAge: 0,
+    setHeaders: (res, path) => {
+      if (/-[A-Z0-9]{8}\.(?:js|css)$/i.test(path)) {
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      }
+    },
     index: false,
     redirect: false,
   }),
