@@ -32,6 +32,8 @@ app.use(
     setHeaders: (res, path) => {
       if (/-[A-Z0-9]{8}\.(?:js|css)$/i.test(path)) {
         res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      } else if (/\.(?:png|jpe?g|jfif|webp|svg|avif)$/i.test(path)) {
+        res.setHeader('Cache-Control', 'public, max-age=86400');
       }
     },
     index: false,
