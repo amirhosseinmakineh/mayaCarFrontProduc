@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Subscription, EMPTY, expand, reduce, map } from 'rxjs';
+import { Subscription } from 'rxjs';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { ThousandSeparatorPipe } from '../../../../pipes/ThousandSeparatorPipe.pipe';
@@ -26,9 +26,6 @@ export class CarListComponent implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute, { optional: true });
   category: 'domestic' | 'foreign' | null = null;
   private categoryRequest?: Subscription;
-  private isDomestic(brand: string): boolean {
-    return ['ایرانخودرو','سایپا','ikco','irankhodro','saipa'].includes(brand.normalize('NFKC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\s\u200c\u200d-]/g,'').toLowerCase());
-  }
   cars = signal<Car[]>([]);
   companyList = signal<Company[]>([]);
   modelList = signal<Company[]>([]);
@@ -80,8 +77,8 @@ export class CarListComponent implements OnInit, OnDestroy {
 
   loadCompanies(): void {
     this.filtersRequest?.unsubscribe();
-    this.filtersRequest = this.carService.getReferenceFilters().subscribe({
-      next: (res) => { this.companyList.set((res.companies ?? []).filter(c => !this.category || this.isDomestic(c.name) === (this.category === 'domestic'))); this.modelList.set(res.models ?? []); },
+    this.filtersRequest = this.carService.getReferenceFilters(this.category).subscribe({
+      next: (res) => { this.companyList.set(res.companies ?? []); this.modelList.set(res.models ?? []); },
       error: () => { this.companyList.set([]); this.modelList.set([]); }
     });
   }
@@ -91,20 +88,7 @@ export class CarListComponent implements OnInit, OnDestroy {
     this.error.set('');
     this.isLoading.set(true);
     this.carsRequest?.unsubscribe();
-    const filter = this.carFilter();
-    const category = this.category;
-    const pageSize = filter.pageSize ?? 10;
-    const pageNumber = filter.pageNumber ?? 0;
-    const request = category ? this.carService.getAllCarsWithFilter({...filter,pageNumber:0}).pipe(
-      expand(page => page.pageNumber + 1 < page.totalPages
-        ? this.carService.getAllCarsWithFilter({...filter,pageNumber:page.pageNumber+1}) : EMPTY),
-      reduce((items: Car[], page) => items.concat((page.items ?? []).filter(car => {
-        const brand = car.companyName || car.company || '';
-        return !!brand && this.isDomestic(brand) === (category === 'domestic');
-      })), [] as Car[]),
-      map(items => ({items:items.slice(pageNumber*pageSize,(pageNumber+1)*pageSize),totalCount:items.length,totalPages:Math.ceil(items.length/pageSize),pageNumber,pageSize,approvedReferenceCount:items.length,missingCatalogMatches:0}))
-    ) : this.carService.getAllCarsWithFilter(filter);
-    this.carsRequest = request.subscribe({
+    this.carsRequest = this.carService.getAllCarsWithFilter(this.carFilter(), this.category).subscribe({
       next: (res) => {
         if (requestId !== this.requestId) return;
         this.cars.set(res.items ?? []);
