@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { ThousandSeparatorPipe } from '../../../../pipes/ThousandSeparatorPipe.pipe';
 import { Car } from '../../models/car/car';
@@ -23,6 +23,9 @@ const vehicleImagePlaceholder = '/assets/images/car-placeholder.svg';
 export class CarListComponent implements OnInit, OnDestroy {
   private readonly carService = inject(CarService);
 
+  private readonly route = inject(ActivatedRoute, { optional: true });
+  category: 'domestic' | 'foreign' | null = null;
+  private categoryRequest?: Subscription;
   cars = signal<Car[]>([]);
   companyList = signal<Company[]>([]);
   modelList = signal<Company[]>([]);
@@ -37,6 +40,7 @@ export class CarListComponent implements OnInit, OnDestroy {
   private carsRequest?: Subscription;
   private filtersRequest?: Subscription;
   ngOnDestroy(): void {
+    this.categoryRequest?.unsubscribe();
     this.carsRequest?.unsubscribe();
     this.filtersRequest?.unsubscribe();
   }
@@ -62,13 +66,18 @@ export class CarListComponent implements OnInit, OnDestroy {
   });
 
   ngOnInit(): void {
-    this.loadCompanies();
-    this.applyFilter();
+    if (!this.route) { this.loadCompanies(); this.applyFilter(); return; }
+    this.categoryRequest = this.route.queryParamMap.subscribe(params => {
+      const value = params.get('category');
+      this.category = value === 'domestic' || value === 'foreign' ? value : null;
+      this.loadCompanies();
+      this.resetFilter();
+    });
   }
 
   loadCompanies(): void {
     this.filtersRequest?.unsubscribe();
-    this.filtersRequest = this.carService.getReferenceFilters().subscribe({
+    this.filtersRequest = this.carService.getReferenceFilters(this.category).subscribe({
       next: (res) => { this.companyList.set(res.companies ?? []); this.modelList.set(res.models ?? []); },
       error: () => { this.companyList.set([]); this.modelList.set([]); }
     });
@@ -79,7 +88,7 @@ export class CarListComponent implements OnInit, OnDestroy {
     this.error.set('');
     this.isLoading.set(true);
     this.carsRequest?.unsubscribe();
-    this.carsRequest = this.carService.getAllCarsWithFilter(this.carFilter()).subscribe({
+    this.carsRequest = this.carService.getAllCarsWithFilter(this.carFilter(), this.category).subscribe({
       next: (res) => {
         if (requestId !== this.requestId) return;
         this.cars.set(res.items ?? []);

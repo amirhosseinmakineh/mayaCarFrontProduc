@@ -23,8 +23,8 @@ export class HomeComponent implements OnInit {
 
   ngOnInit(): void {
   }
-  goToCarList() {
-    this.router.navigate(['/carList']);
+  goToCarList(category?: 'domestic' | 'foreign') {
+    this.router.navigate(['/carList'], { queryParams: category ? { category } : {} });
   }
 
 }
