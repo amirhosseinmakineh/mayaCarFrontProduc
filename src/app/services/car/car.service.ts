@@ -27,7 +27,7 @@ export class CarService {
   private readonly baseUrl = environment.apiUrl;
   constructor() { }
 
-  getAllCarsWithFilter(filter: CarFilter): Observable<CarReferencePage> {
+  getAllCarsWithFilter(filter: CarFilter, category?: 'domestic' | 'foreign' | null): Observable<CarReferencePage> {
 
     let params = new HttpParams();
 
@@ -51,8 +51,8 @@ export class CarService {
     if (filter.pageNumber != null)
       params = params.set('pageNumber', filter.pageNumber.toString());
 
-    const proxyUrl = `${this.baseUrl}/car/references`;
-    const directUrl = `${environment.publicCatalogApiUrl}/car/references`;
+    const proxyUrl = `${this.baseUrl}/car/references${category ? '/' + category : ''}`;
+    const directUrl = `${environment.publicCatalogApiUrl}/car/references${category ? '/' + category : ''}`;
     const initialRequest = this.http.get<CarReferencePage>(directUrl, { params });
     if (directUrl === proxyUrl) return initialRequest;
 
@@ -66,8 +66,8 @@ export class CarService {
       }),
     );
   }
-getReferenceFilters(): Observable<{ companies: Company[]; models: Company[] }> {
-  return this.http.get<{ companies: Company[]; models: Company[] }>(this.baseUrl + '/car/filters');
+getReferenceFilters(category?: 'domestic' | 'foreign' | null): Observable<{ companies: Company[]; models: Company[] }> {
+  return this.http.get<{ companies: Company[]; models: Company[] }>(this.baseUrl + '/car/filters' + (category ? '/' + category : ''));
 }
 getAllCompanies(): Observable<any> {
   return this.http.get(this.baseUrl + '/Company');
