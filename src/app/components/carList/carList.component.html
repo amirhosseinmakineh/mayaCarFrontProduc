@@ -2,7 +2,7 @@
   <section class="cars-hero">
     <div>
       <span class="eyebrow">CARSHOW MARKET</span>
-      <h1>قیمت و مشخصات خودرو</h1>
+      <h1>{{ category === 'domestic' ? 'قیمت خودروهای ایرانی' : category === 'foreign' ? 'قیمت خودروهای خارجی' : 'قیمت و مشخصات خودرو' }}</h1>
       <p>خودروی موردنظرتان را پیدا کنید و جزئیات کامل، قیمت کارخانه و بازار را ببینید.</p>
     </div>
     <div class="hero-mark" aria-hidden="true">✦</div>
@@ -120,6 +120,6 @@
     <div class="empty-icon">⌕</div>
     <h3>خودرویی با این فیلتر پیدا نشد</h3>
     <p>فیلترها را تغییر دهید یا فهرست کامل خودروها را ببینید.</p>
-    <button type="button" class="reset-btn primary" (click)="resetFilter()">نمایش همه خودروها</button>
+    <button type="button" class="reset-btn primary" (click)="resetFilter()">پاک کردن فیلترها</button>
   </section>
 </main>
