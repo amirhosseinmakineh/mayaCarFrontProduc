@@ -135,9 +135,13 @@ export class AdminService {
   }
 
   updateVehicleImage(id: number, file: File): Observable<{ imageName: string }> {
-    const data = new FormData();
-    data.append('image', file);
-    return this.client.put<{ imageName: string }>(`${this.baseUrl}/car/${id}/image`, data);
+    return defer(async () => {
+      const prepared = await prepareImageForUpload(file);
+      if (prepared.size > 8 * 1024 * 1024) throw new HttpErrorResponse({ status: 413 });
+      const data = new FormData();
+      data.append('image', prepared);
+      return data;
+    }).pipe(switchMap(data => this.client.put<{ imageName: string }>(`${this.baseUrl}/car/${id}/image`, data)));
   }
 
   deleteCar(id: number): Observable<void> {
