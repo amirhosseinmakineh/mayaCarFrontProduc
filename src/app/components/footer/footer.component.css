@@ -191,3 +191,5 @@
     padding: 15px;
   }
 }
+
+:host #footer{background:#0A0A0A;min-height:0;padding-top:24px;border-top:1px solid #D4AF57}:host #footer *{color:#fff!important}:host #footer h3,:host #footer h4{color:#D4AF57!important}.footer-grid{gap:20px;padding-bottom:24px}.footer-bottom{background:#0A0A0A;border-color:#393939;padding:12px}@media(max-width:768px){.footer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:0 12px 20px;text-align:right}.footer-links ul{align-items:flex-start;gap:5px}.footer-contact p,.footer-about p,.social-text{font-size:11px;overflow-wrap:anywhere}.social-icons{align-items:flex-start}.social-icons a{align-items:flex-start}}
