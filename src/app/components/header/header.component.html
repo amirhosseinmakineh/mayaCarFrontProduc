@@ -16,11 +16,12 @@
       </div>
 
       <div class="mobile-brand">
-        <div class="mobile-brand-name">𝓶𝓪𝔂𝓪𝓴𝓱𝓸𝓭𝓻𝓸</div>
+        <div class="mobile-brand-name">MAYA KHODRO</div>
             <a routerLink="/"> <img src="/logomain.jfif" class="mobile-brand-logo" alt="logo" /></a>
       </div>
 
       <div class="nav-left-group">
+@if(!isLogin){<a class="mobile-login" routerLink="/login">ورود</a>}
         <a class="insta-link" href="https://instagram.com/maya.khodro" target="_blank">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c8a156" stroke-width="2">
             <rect x="2" y="2" width="20" height="20" rx="5"></rect>
@@ -39,7 +40,7 @@
 
         <li><a routerLink="/" (click)="menuOpen=false">خانه</a></li>
         <li><a routerLink="/about-us" (click)="menuOpen=false">درباره ما</a></li>
-        <li><a routerLink="/carList" (click)="menuOpen=false">خودروها</a></li>
+        <li><a routerLink="/carList" [queryParams]="{category:'domestic'}" (click)="menuOpen=false">خودروهای ایرانی</a></li><li><a routerLink="/carList" [queryParams]="{category:'foreign'}" (click)="menuOpen=false">خودروهای خارجی</a></li>
         <li><a routerLink="/contact-us" (click)="menuOpen=false">تماس با ما</a></li>
 
         @if(!isLogin){
