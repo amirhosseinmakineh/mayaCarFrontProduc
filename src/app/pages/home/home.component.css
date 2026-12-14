@@ -24,7 +24,7 @@
 .market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .market-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px;min-width:0;display:flex;flex-direction:column;gap:5px;text-align:right}
 .market-card a{text-decoration:none}
-.market-card img{width:100%;aspect-ratio:1.65;object-fit:contain}
+.market-card img{width:100%;height:auto;aspect-ratio:1.65;object-fit:contain}
 .market-card h3{font-size:clamp(12px,1.8vw,22px);font-weight:800;overflow-wrap:anywhere}
 .market-card p{font-size:clamp(10px,1.4vw,16px)}
 .market-card .market-price{color:#80601f;font-weight:800}
