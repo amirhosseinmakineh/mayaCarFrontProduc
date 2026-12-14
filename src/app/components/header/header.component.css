@@ -243,3 +243,5 @@
     width: 80%;
   }
 }
+
+:host .navbar{background:#0A0A0A;border-bottom:1px solid #30291a}.nav-links a,.mobile-brand-name{color:#fff!important}.nav-logo,.mobile-brand-logo{border-radius:0;object-fit:contain}.auth-btn,.mobile-login{border:1px solid #D4AF57;border-radius:8px!important;color:#F2D58A!important;background:transparent;text-decoration:none;padding:6px 12px}.mobile-login{display:none}@media(max-width:768px){.nav-container{grid-template-columns:32px 1fr 64px;min-height:60px}.mobile-brand{flex-direction:row-reverse;gap:8px}.mobile-brand-name{font-size:15px;margin:0}.mobile-brand-logo{border:0}.nav-links{background:#0A0A0A}.mobile-login{display:inline-flex}.insta-link{display:none}.nav-links .auth-btn{display:inline-block}}
