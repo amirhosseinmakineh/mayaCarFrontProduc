@@ -25,5 +25,18 @@ export class HomeComponent implements OnInit {
   image(car:Car):string {
     try {const value=car.imageName?.trim() || car.details?.imageUrl?.trim();if(!value)return '/assets/images/car-placeholder.svg';const url=new URL(value,'https://api.mayakhodro.com');return ['https:','http:'].includes(url.protocol)?url.href:'/assets/images/car-placeholder.svg';}catch{return '/assets/images/car-placeholder.svg';}
   }
-  recover(event:Event):void {const img=event.currentTarget as HTMLImageElement;if(img.getAttribute('src')!=='/assets/images/car-placeholder.svg')img.src='/assets/images/car-placeholder.svg';}
+  recover(event:Event):void {
+    const img = event.currentTarget as HTMLImageElement;
+    const source = img.getAttribute('src');
+    const placeholder = '/assets/images/car-placeholder.svg';
+    if (!source || source === placeholder) return;
+    try {
+      const url = new URL(source, 'https://api.mayakhodro.com');
+      if (url.origin === 'https://api.mayakhodro.com' && source.startsWith('https://api.mayakhodro.com/') && url.pathname.startsWith('/images/cars/')) {
+        img.src = url.pathname + url.search;
+        return;
+      }
+    } catch { /* Invalid source: use local placeholder. */ }
+    img.src = placeholder;
+  }
 }
