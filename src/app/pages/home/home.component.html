@@ -7,6 +7,23 @@
     </div>
 </section>
 
+<div class="container" id="cars">
+  <div class="category-banners" dir="rtl">
+    <a class="category-banner domestic" [routerLink]="['/carList']" [queryParams]="{ category: 'domestic' }">
+      <span class="category-kicker">MAYA KHODRO · 01</span>
+      <strong>خودروهای ایرانی</strong>
+      <span>قیمت روز خودروهای داخلی</span>
+      <span class="category-action">مشاهده خودروها ←</span>
+    </a>
+    <a class="category-banner foreign" [routerLink]="['/carList']" [queryParams]="{ category: 'foreign' }">
+      <span class="category-kicker">MAYA KHODRO · 02</span>
+      <strong>خودروهای خارجی</strong>
+      <span>قیمت روز خودروهای خارجی</span>
+      <span class="category-action">مشاهده خودروها ←</span>
+    </a>
+  </div>
+</div>
+
 <!-- About us -->
 <section id="about">
     <div class="container">
@@ -61,22 +78,7 @@
 
 <!-- Cars -->
 <!-- Cars Banner -->
-<div class="container" id="cars">
-  <div class="category-banners" dir="rtl">
-    <button type="button" class="category-banner domestic" (click)="goToCarList('domestic')">
-      <span class="category-kicker">MAYA KHODRO · 01</span>
-      <strong>خودروهای ایرانی</strong>
-      <span>قیمت روز خودروهای داخلی</span>
-      <span class="category-action">مشاهده خودروها ←</span>
-    </button>
-    <button type="button" class="category-banner foreign" (click)="goToCarList('foreign')">
-      <span class="category-kicker">MAYA KHODRO · 02</span>
-      <strong>خودروهای خارجی</strong>
-      <span>قیمت روز خودروهای خارجی</span>
-      <span class="category-action">مشاهده خودروها ←</span>
-    </button>
-  </div>
-</div>
+
 
 <section id="about-maya" class="maya-info-section">
   <div class="container">

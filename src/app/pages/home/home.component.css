@@ -798,3 +798,12 @@
 .category-banner:focus-visible { outline:3px solid var(--premium-dark); outline-offset:4px; }
 @media(max-width:768px){ .category-banners{grid-template-columns:1fr;margin:24px 12px;} .category-banner{min-height:210px;padding:24px;} }
 @media(prefers-reduced-motion:reduce){.category-banner{transition:none;}}
+
+/* Scoped overrides for the legacy global gold theme. */
+:host .category-banners { margin:20px 0 28px; gap:16px; }
+:host a.category-banner { position:relative; isolation:isolate; overflow:hidden; min-height:220px; border-radius:16px !important; padding:24px; text-decoration:none !important; color:#fff !important; box-shadow:none !important; background:linear-gradient(90deg,rgba(10,10,10,.64),#0a0a0a 78%),url("/35a27a66-eb51-441b-9e6b-9ace1f2152c6 (1).png") center/cover !important; }
+:host a.category-banner.foreign { background:linear-gradient(90deg,rgba(10,10,10,.45),#0a0a0a 78%),url("/35a27a66-eb51-441b-9e6b-9ace1f2152c6 (1).png") left center/cover !important; }
+:host .category-banner strong, :host .category-banner > span { color:#fff !important; }
+:host .category-banner .category-kicker { color:#F2D58A !important; }
+:host .category-banner .category-action { color:#171717 !important; background:#D4AF57 !important; border-radius:10px !important; }
+@media(max-width:768px){ :host .category-banners{margin:16px 12px 24px;gap:12px;} :host a.category-banner{min-height:180px;padding:20px;gap:10px;} }

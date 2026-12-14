@@ -1,5 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { InstallmentService } from '../../services/instalMent/installMent.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -11,7 +11,7 @@ import { MobileNavComponent } from "../../components/helpers/buttonNavigation/mo
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css'],
   standalone: true,
-  imports: [CommonModule, FormsModule, MobileNavComponent]
+  imports: [CommonModule, FormsModule, MobileNavComponent, RouterLink]
 })
 export class HomeComponent implements OnInit {
 
