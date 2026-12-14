@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Subscription } from 'rxjs';
-import { RouterLink } from '@angular/router';
+import { Subscription, EMPTY, expand, reduce, map } from 'rxjs';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { ThousandSeparatorPipe } from '../../../../pipes/ThousandSeparatorPipe.pipe';
 import { Car } from '../../models/car/car';
@@ -23,6 +23,12 @@ const vehicleImagePlaceholder = '/assets/images/car-placeholder.svg';
 export class CarListComponent implements OnInit, OnDestroy {
   private readonly carService = inject(CarService);
 
+  private readonly route = inject(ActivatedRoute, { optional: true });
+  category: 'domestic' | 'foreign' | null = null;
+  private categoryRequest?: Subscription;
+  private isDomestic(brand: string): boolean {
+    return ['ایرانخودرو','سایپا','ikco','irankhodro','saipa'].includes(brand.normalize('NFKC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\s\u200c\u200d-]/g,'').toLowerCase());
+  }
   cars = signal<Car[]>([]);
   companyList = signal<Company[]>([]);
   modelList = signal<Company[]>([]);
@@ -37,6 +43,7 @@ export class CarListComponent implements OnInit, OnDestroy {
   private carsRequest?: Subscription;
   private filtersRequest?: Subscription;
   ngOnDestroy(): void {
+    this.categoryRequest?.unsubscribe();
     this.carsRequest?.unsubscribe();
     this.filtersRequest?.unsubscribe();
   }
@@ -62,14 +69,19 @@ export class CarListComponent implements OnInit, OnDestroy {
   });
 
   ngOnInit(): void {
-    this.loadCompanies();
-    this.applyFilter();
+    if (!this.route) { this.loadCompanies(); this.applyFilter(); return; }
+    this.categoryRequest = this.route.queryParamMap.subscribe(params => {
+      const value = params.get('category');
+      this.category = value === 'domestic' || value === 'foreign' ? value : null;
+      this.loadCompanies();
+      this.resetFilter();
+    });
   }
 
   loadCompanies(): void {
     this.filtersRequest?.unsubscribe();
     this.filtersRequest = this.carService.getReferenceFilters().subscribe({
-      next: (res) => { this.companyList.set(res.companies ?? []); this.modelList.set(res.models ?? []); },
+      next: (res) => { this.companyList.set((res.companies ?? []).filter(c => !this.category || this.isDomestic(c.name) === (this.category === 'domestic'))); this.modelList.set(res.models ?? []); },
       error: () => { this.companyList.set([]); this.modelList.set([]); }
     });
   }
@@ -79,7 +91,20 @@ export class CarListComponent implements OnInit, OnDestroy {
     this.error.set('');
     this.isLoading.set(true);
     this.carsRequest?.unsubscribe();
-    this.carsRequest = this.carService.getAllCarsWithFilter(this.carFilter()).subscribe({
+    const filter = this.carFilter();
+    const category = this.category;
+    const pageSize = filter.pageSize ?? 10;
+    const pageNumber = filter.pageNumber ?? 0;
+    const request = category ? this.carService.getAllCarsWithFilter({...filter,pageNumber:0}).pipe(
+      expand(page => page.pageNumber + 1 < page.totalPages
+        ? this.carService.getAllCarsWithFilter({...filter,pageNumber:page.pageNumber+1}) : EMPTY),
+      reduce((items: Car[], page) => items.concat((page.items ?? []).filter(car => {
+        const brand = car.companyName || car.company || '';
+        return !!brand && this.isDomestic(brand) === (category === 'domestic');
+      })), [] as Car[]),
+      map(items => ({items:items.slice(pageNumber*pageSize,(pageNumber+1)*pageSize),totalCount:items.length,totalPages:Math.ceil(items.length/pageSize),pageNumber,pageSize,approvedReferenceCount:items.length,missingCatalogMatches:0}))
+    ) : this.carService.getAllCarsWithFilter(filter);
+    this.carsRequest = request.subscribe({
       next: (res) => {
         if (requestId !== this.requestId) return;
         this.cars.set(res.items ?? []);
