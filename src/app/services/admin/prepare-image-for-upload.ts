@@ -13,7 +13,7 @@ export async function prepareImageForUpload(file: File): Promise<File> {
     const context = canvas.getContext('2d');
     if (!context) return file;
     let smallest: Blob = file;
-    for (const [maxEdge, quality] of [[1280, 0.80], [1024, 0.76], [800, 0.70]]) {
+    for (const [maxEdge, quality] of [[1280, 0.80], [1024, 0.76], [800, 0.70], [640, 0.65], [480, 0.60]]) {
       const scale = Math.min(1, maxEdge / Math.max(image.naturalWidth, image.naturalHeight));
       canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
       canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
