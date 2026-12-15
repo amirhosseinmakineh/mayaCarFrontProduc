@@ -15,14 +15,18 @@
  <div class="market-heading"><h2>{{m.title}}</h2><a class="outline-action" routerLink="/carList" [queryParams]="{category:m.key}">مشاهده همه ←</a></div>
  @if(m.loading()){<div class="market-grid" role="status" aria-label="در حال دریافت خودروها">@for(i of [1,2,3];track i){<div class="market-skeleton"></div>}</div>}
  @else if(m.error()){<p role="alert">دریافت خودروها ناموفق بود. <button type="button" (click)="load(m)">تلاش مجدد</button></p>}
- @else if(!m.cars().length){<p>خودروی مرجع در این دسته موجود نیست.</p>}
- @else{<div class="market-grid">@for(car of m.cars();track $index){
+ @else if(!m.groups().length){<p>خودروی مرجع در این دسته موجود نیست.</p>}
+ @else{@for(group of m.groups();track group.key){
+ <div class="model-slider">
+ <div class="model-heading"><div><h3>{{group.title}}</h3><span>{{group.company}}</span></div>
+ <div class="slider-actions"><button type="button" (click)="slide(track,1)" aria-label="خودروهای قبلی">→</button><button type="button" (click)="slide(track,-1)" aria-label="خودروهای بعدی">←</button><a class="outline-action" routerLink="/carList" [queryParams]="{category:m.key,modelId:group.modelId,companyId:group.companyId}">همه خودروها</a></div></div>
+ <div class="model-track" #track tabindex="0" [attr.aria-label]="group.title">@for(car of group.cars;track car.id){
  <article class="market-card">
  <a [routerLink]="['/carDetail',car.id]"><img [src]="image(car)" [alt]="car.name" (error)="recover($event)" loading="lazy" decoding="async" width="330" height="200"><h3>{{car.name}}</h3></a>
  <p>سال مدل: {{car.startDate || 'اعلام نشده'}}</p>
  @if(m.key==='domestic'){<p class="market-price">{{(car.marketPrice ?? car.price ?? 0)>0 ? ((car.marketPrice ?? car.price ?? 0)|number:'1.0-0') + ' تومان' : 'قیمت اعلام نشده'}}</p><a class="detail-arrow" [routerLink]="['/carDetail',car.id]" aria-label="جزئیات خودرو">←</a>}
  @else{<a class="gold-action purchase" routerLink="/contact-us">تماس برای خرید ☎</a>}
- </article>}</div>}
+ </article>}</div></div>}}
 </section>}
 <section class="market-about" id="about">
  <div><h2>درباره مایا خودرو</h2><p>مجموعه مایا خودرو با بیش از ۱۵ سال تجربه، بر اصول شفافیت، اصالت و اعتماد تکیه دارد. خودروهای صفر ایرانی و خارجی با قیمت مرجع تأییدشده معرفی می‌شوند.</p>
