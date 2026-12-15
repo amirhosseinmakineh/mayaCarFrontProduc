@@ -24,6 +24,7 @@ export class CarListComponent implements OnInit, OnDestroy {
   private readonly carService = inject(CarService);
 
   private readonly route = inject(ActivatedRoute, { optional: true });
+  familyIds:number[]=[];
   category: 'domestic' | 'foreign' | null = null;
   private categoryRequest?: Subscription;
   cars = signal<Car[]>([]);
@@ -71,6 +72,7 @@ export class CarListComponent implements OnInit, OnDestroy {
       const value = params.get('category');
       this.category = value === 'domestic' || value === 'foreign' ? value : null;
       this.loadCompanies();
+      this.familyIds=(params.get('modelIds')??'').split(',').map(Number).filter(x=>Number.isSafeInteger(x)&&x>0).slice(0,500);
       const modelId = Number(params.get('modelId'));
       const companyId = Number(params.get('companyId'));
       this.carFilter.set({company:'',pageSize:10,pageNumber:0,
@@ -93,7 +95,7 @@ export class CarListComponent implements OnInit, OnDestroy {
     this.error.set('');
     this.isLoading.set(true);
     this.carsRequest?.unsubscribe();
-    this.carsRequest = this.carService.getAllCarsWithFilter(this.carFilter(), this.category).subscribe({
+    this.carsRequest = (this.familyIds.length && this.category && this.carFilter().companyId ? this.carService.getFamilyCars(this.carFilter(),this.category,this.familyIds) : this.carService.getAllCarsWithFilter(this.carFilter(), this.category)).subscribe({
       next: (res) => {
         if (requestId !== this.requestId) return;
         this.cars.set(res.items ?? []);
@@ -115,6 +117,7 @@ export class CarListComponent implements OnInit, OnDestroy {
   }
 
   resetFilter(): void {
+    this.familyIds=[];
     this.carFilter.set({
       minPrice: undefined,
       maxPrice: undefined,
@@ -126,10 +129,12 @@ export class CarListComponent implements OnInit, OnDestroy {
   }
 
   updateCompany(value: number | undefined): void {
+    this.familyIds=[];
     this.carFilter.update(filter => ({ ...filter, companyId: value }));
   }
 
   updateModel(value: number | undefined): void {
+    this.familyIds=[];
     this.carFilter.update(filter => ({ ...filter, modelId: value }));
   }
 
