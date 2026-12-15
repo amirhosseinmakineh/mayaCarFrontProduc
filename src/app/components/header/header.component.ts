@@ -1,8 +1,9 @@
-import { Component, inject, OnInit, effect } from '@angular/core';
+import { Component, inject, OnInit, effect, signal } from '@angular/core';
 import { Router, NavigationEnd, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth/auth-service';
 import { filter } from 'rxjs/operators';
 import { CommonModule } from '@angular/common';
+import { CarService, CarFamily } from '../../services/car/car.service';
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -16,6 +17,16 @@ export class HeaderComponent implements OnInit {
   private router = inject(Router);
   private authService = inject(AuthService);
 
+  private cars = inject(CarService);
+  familyMenu = signal<'domestic'|'foreign'|null>(null);
+  families = signal<CarFamily[]>([]);
+  familyError = signal(false);
+  familyLoading = signal(false);
+  openFamilies(category:'domestic'|'foreign'){
+    if(this.familyMenu()===category){this.familyMenu.set(null);return;}
+    this.familyMenu.set(category);this.families.set([]);this.familyLoading.set(true);this.familyError.set(false);
+    this.cars.getFamilies(category).subscribe({next:rows=>{if(this.familyMenu()===category){this.families.set(rows);this.familyLoading.set(false);}},error:()=>{if(this.familyMenu()===category){this.familyError.set(true);this.familyLoading.set(false);}}});
+  }
   menuOpen = false;
   public finalPrice: number = 0;
   public isLogin: boolean = false;
@@ -33,7 +44,7 @@ constructor() {
     this.showHeader = !event.url.includes('userPannel') &&
                       !event.url.includes('adminDashboard');
     // مهم: بستن منو موقع تغییر روت
-    this.menuOpen = false;
+    this.menuOpen = false;this.familyMenu.set(null);
   });
 }
   ngOnInit() {
