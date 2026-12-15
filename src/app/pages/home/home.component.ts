@@ -3,10 +3,10 @@ import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CarService } from '../../services/car/car.service';
-import { expand, reduce, EMPTY, forkJoin } from 'rxjs';
+import { expand, reduce, EMPTY, tap } from 'rxjs';
 import { Car } from '../../models/car/car';
 
-interface ModelSlider { key: string; modelId: number; companyId?: number; title: string; company: string; cars: Car[]; }
+interface ModelSlider { key: string; modelId?: number; companyId?: number; title: string; company: string; cars: Car[]; }
 
 @Component({selector:'app-home',templateUrl:'./home.component.html',styleUrls:['./home.component.css'],standalone:true,imports:[CommonModule,RouterLink]})
 export class HomeComponent implements OnInit {
@@ -20,28 +20,28 @@ export class HomeComponent implements OnInit {
   ngOnInit():void {}
   load(m: typeof this.markets[number]):void {
     m.loading.set(true);m.error.set(false);
-    const page = (pageNumber:number) => this.service.getAllCarsWithFilter({pageSize:50,pageNumber,company:''},m.key);
+    const page = (pageNumber:number) => this.service.getAllCarsWithFilter({pageSize:100,pageNumber,company:''},m.key);
     const cars$ = page(0).pipe(
       expand(r => r.pageNumber + 1 < r.totalPages ? page(r.pageNumber + 1) : EMPTY),
+      tap(r => { if (!m.cars().length) m.cars.set(r.items ?? []); }),
       reduce((all, r) => all.concat(r.items ?? []), [] as Car[])
     );
-    forkJoin({cars:cars$,filters:this.service.getReferenceFilters(m.key)})
+    cars$
       .pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next:({cars,filters})=>{
-        const models = new Map((filters.models ?? []).map(x=>[x.id,x.name]));
-        const companies = new Map((filters.companies ?? []).map(x=>[x.id,x.name]));
+      next:(cars)=>{
         const groups = new Map<string,ModelSlider>();
         for(const car of cars){
-          if(car.carModelId == null) continue;
-          const key = car.carModelId + ':' + (car.companyId ?? '');
+          const title = car.carModeName?.trim();
+          const company = car.companyName?.trim() || car.company?.trim() || '';
+          if(!title) continue;
+          const key = JSON.stringify([car.carModelId ?? title,car.companyId ?? company]);
           let group = groups.get(key);
           if(!group){
-            group={key,modelId:car.carModelId,companyId:car.companyId ?? undefined,
-              title:models.get(car.carModelId) ?? car.carModeName ?? car.name,
-              company:companies.get(car.companyId ?? -1) ?? car.companyName ?? car.company ?? '',cars:[]};
+            group={key,modelId:car.carModelId ?? undefined,companyId:car.companyId ?? undefined,
+              title,company,cars:[]};
             groups.set(key,group);
           }
-          if(!group.cars.some(x=>x.id===car.id)) group.cars.push(car);
+          if(!group.cars.some(x=>x.id===car.id && x.startDate===car.startDate)) group.cars.push(car);
         }
         m.cars.set(cars);
         m.groups.set([...groups.values()].sort((a,b)=>a.company.localeCompare(b.company,'fa') || a.title.localeCompare(b.title,'fa')));
