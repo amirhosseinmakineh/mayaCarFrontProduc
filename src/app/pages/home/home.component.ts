@@ -3,10 +3,9 @@ import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CarService } from '../../services/car/car.service';
-import { expand, reduce, EMPTY, tap } from 'rxjs';
 import { Car } from '../../models/car/car';
 
-interface ModelSlider { key: string; modelId?: number; companyId?: number; title: string; company: string; cars: Car[]; }
+interface ModelSlider { modelIds:number[]; key: string; modelId?: number; companyId?: number; title: string; company: string; cars: Car[]; }
 
 @Component({selector:'app-home',templateUrl:'./home.component.html',styleUrls:['./home.component.css'],standalone:true,imports:[CommonModule,RouterLink]})
 export class HomeComponent implements OnInit {
@@ -20,36 +19,16 @@ export class HomeComponent implements OnInit {
   ngOnInit():void {}
   load(m: typeof this.markets[number]):void {
     m.loading.set(true);m.error.set(false);
-    const page = (pageNumber:number) => this.service.getAllCarsWithFilter({pageSize:100,pageNumber,company:''},m.key);
-    const cars$ = page(0).pipe(
-      expand(r => r.pageNumber + 1 < r.totalPages ? page(r.pageNumber + 1) : EMPTY),
-      tap(r => { if (!m.cars().length) m.cars.set(r.items ?? []); }),
-      reduce((all, r) => all.concat(r.items ?? []), [] as Car[])
-    );
-    cars$
-      .pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next:(cars)=>{
-        const groups = new Map<string,ModelSlider>();
-        for(const car of cars){
-          const title = car.carModeName?.trim();
-          const company = car.companyName?.trim() || car.company?.trim() || '';
-          if(!title) continue;
-          const key = JSON.stringify([car.carModelId ?? title,car.companyId ?? company]);
-          let group = groups.get(key);
-          if(!group){
-            group={key,modelId:car.carModelId ?? undefined,companyId:car.companyId ?? undefined,
-              title,company,cars:[]};
-            groups.set(key,group);
-          }
-          if(!group.cars.some(x=>x.id===car.id && x.startDate===car.startDate)) group.cars.push(car);
-        }
-        m.cars.set(cars);
-        m.groups.set([...groups.values()].sort((a,b)=>a.company.localeCompare(b.company,'fa') || a.title.localeCompare(b.title,'fa')));
-        m.loading.set(false);
+    this.service.getFamilies(m.key).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next:families=>{
+        const groups= [...families].sort((a,b)=>b.count-a.count || a.title.localeCompare(b.title,'fa')).slice(0,4)
+          .map(g=>({...g,key:JSON.stringify([g.companyId,g.title])}));
+        m.groups.set(groups);m.cars.set(groups.flatMap(g=>g.cars));m.loading.set(false);
       },
       error:()=>{m.error.set(true);m.loading.set(false);}
     });
   }
+
   slide(track:HTMLElement, direction:number):void {
     track.scrollBy({left:direction * Math.max(180,track.clientWidth * .85),behavior:'smooth'});
   }

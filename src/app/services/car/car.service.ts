@@ -1,12 +1,13 @@
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { catchError, Observable, throwError, timeout, TimeoutError } from 'rxjs';
+import { catchError, Observable, throwError, timeout, TimeoutError, shareReplay, tap } from 'rxjs';
 import { Car } from '../../models/car/car';
 import { CarFilter } from '../../models/car/carFilter';
 import { Company } from '../../models/company/companyName';
 import { Result } from '../../models/result';
 import { environment } from '../../../environments/environment';
 
+export interface CarFamily { companyId:number; company:string; title:string; modelIds:number[]; count:number; cars:Car[]; }
 export interface CarReferencePage {
   items: Car[];
   totalCount: number;
@@ -27,6 +28,20 @@ export class CarService {
   private readonly baseUrl = environment.apiUrl;
   constructor() { }
 
+  private families = new Map<string, {expires:number; data:Observable<CarFamily[]>}>();
+  getFamilies(category:'domestic'|'foreign'):Observable<CarFamily[]> {
+    const cached=this.families.get(category);
+    if(cached && cached.expires>Date.now()) return cached.data;
+    const data=this.http.get<CarFamily[]>(this.baseUrl+'/car/families/'+category).pipe(shareReplay({bufferSize:1,refCount:true}));
+    this.families.set(category,{expires:Date.now()+60000,data}); return data;
+  }
+  getFamilyCars(filter:CarFilter,category:'domestic'|'foreign',ids:number[]):Observable<CarReferencePage>{
+    let params=new HttpParams().set('companyId',filter.companyId!).set('pageSize',filter.pageSize??10).set('pageNumber',filter.pageNumber??0);
+    for(const id of ids) params=params.append('modelIds',id);
+    if(filter.minPrice!=null) params=params.set('minPrice',filter.minPrice);
+    if(filter.maxPrice!=null) params=params.set('maxPrice',filter.maxPrice);
+    return this.http.get<CarReferencePage>(this.baseUrl+'/car/family-references/'+category,{params});
+  }
   getAllCarsWithFilter(filter: CarFilter, category?: 'domestic' | 'foreign' | null): Observable<CarReferencePage> {
 
     let params = new HttpParams();
