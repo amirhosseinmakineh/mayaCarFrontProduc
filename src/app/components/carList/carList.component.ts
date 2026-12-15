@@ -71,7 +71,12 @@ export class CarListComponent implements OnInit, OnDestroy {
       const value = params.get('category');
       this.category = value === 'domestic' || value === 'foreign' ? value : null;
       this.loadCompanies();
-      this.resetFilter();
+      const modelId = Number(params.get('modelId'));
+      const companyId = Number(params.get('companyId'));
+      this.carFilter.set({company:'',pageSize:10,pageNumber:0,
+        modelId:Number.isSafeInteger(modelId)&&modelId>0?modelId:undefined,
+        companyId:Number.isSafeInteger(companyId)&&companyId>0?companyId:undefined});
+      this.applyFilter();
     });
   }
 
