@@ -40,7 +40,7 @@
 
         <li><a routerLink="/" (click)="menuOpen=false">خانه</a></li>
         <li><a routerLink="/about-us" (click)="menuOpen=false">درباره ما</a></li>
-        <li><a routerLink="/carList" [queryParams]="{category:'domestic'}" (click)="menuOpen=false">خودروهای ایرانی</a></li><li><a routerLink="/carList" [queryParams]="{category:'foreign'}" (click)="menuOpen=false">خودروهای خارجی</a></li>
+        <li><button class="family-toggle" (click)="openFamilies('domestic')" [attr.aria-expanded]="familyMenu()==='domestic'">خودروهای ایرانی ▾</button></li><li><button class="family-toggle" (click)="openFamilies('foreign')" [attr.aria-expanded]="familyMenu()==='foreign'">خودروهای خارجی ▾</button></li>
         <li><a routerLink="/contact-us" (click)="menuOpen=false">تماس با ما</a></li>
 
         @if(!isLogin){
@@ -48,6 +48,14 @@
           <li><button class="auth-btn" routerLink="login">ورود</button></li>
         }
       </ul>
+      @if(familyMenu();as category){
+        <section class="family-mega" dir="rtl" (keydown.escape)="familyMenu.set(null)">
+          <div class="family-top"><strong>انتخاب مدل خودرو</strong><a routerLink="/carList" [queryParams]="{category}">همه خودروها ←</a><button type="button" (click)="familyMenu.set(null)" aria-label="بستن">×</button></div>
+          @if(familyLoading()){<p>در حال دریافت مدل‌ها...</p>}
+          @else if(familyError()){<p>دریافت مدل‌ها ناموفق بود.</p>}
+          @else{<div class="family-grid">@for(g of families();track g.companyId+':'+g.title){<a routerLink="/carList" [queryParams]="{category,companyId:g.companyId,modelIds:g.modelIds.join(',')}"><strong>{{g.title}}</strong><small>{{g.company}} · {{g.count}} خودرو</small></a>}</div>}
+        </section>
+      }
 
     </div>
   </nav>
