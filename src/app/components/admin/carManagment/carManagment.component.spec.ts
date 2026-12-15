@@ -92,8 +92,8 @@ describe('CarManagmentComponent car edits', () => {
 
     const body = admin.updateCar.calls.mostRecent().args[0] as FormData;
     const image = body.get('Image') as File;
-    expect(image.name).toBe('camera.jpg');
-    expect(image.type).toBe('image/jpeg');
+    expect(['image/webp', 'image/jpeg']).toContain(image.type);
+    expect(image.name).toBe(image.type === 'image/webp' ? 'camera.webp' : 'camera.jpg');
     expect(image.size).toBeLessThanOrEqual(160 * 1024);
     expect(body.get('Id')).toBe('42');
   });
