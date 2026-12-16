@@ -39,6 +39,7 @@ interface ScanStatus {
         <p>اجرای اسکن فقط با دستور مدیر است. تأیید مرجع قیمت توسط الگوریتم انجام می‌شود و نیازی به تأیید دستی قیمت نیست.</p>
       </div>
       <div class="actions">
+        <button class="secondary" type="button" (click)="downloadReport()" [disabled]="exporting">{{exporting ? "در حال دریافت…" : "دانلود گزارش JSON"}}</button>
         <button class="secondary" type="button" (click)="refresh()" [disabled]="loading || referencesLoading">↻ بروزرسانی گزارش</button>
         <button class="primary" type="button" (click)="startScan()" [disabled]="loading || starting || isRunning">
           {{ starting ? 'در حال ارسال درخواست…' : isRunning ? 'اسکن در حال اجراست' : '▶ شروع اسکن دستی' }}
@@ -158,6 +159,7 @@ export class TelegramManagementComponent implements OnInit {
   private readonly changeDetector = inject(ChangeDetectorRef);
   private readonly baseUrl = (environment.apiUrl.endsWith('/') ? environment.apiUrl.slice(0, -1) : environment.apiUrl) + '/admin/telegram';
   private readonly reportUrl = this.baseUrl + '/results';
+  exporting = false;
   loading = false;
   starting = false;
   error = '';
@@ -194,6 +196,23 @@ export class TelegramManagementComponent implements OnInit {
     return Object.entries(errors).map(([name, reason]) => ({ name, reason }));
   }
 
+  downloadReport(): void {
+    if (typeof document === 'undefined' || this.exporting) return;
+    this.exporting=true;this.detailsError='';
+    this.http.get<ScanStatus | ScanResults>(this.reportUrl).pipe(timeout(45000),takeUntilDestroyed(this.destroyRef)).subscribe({
+      next:payload=>{
+        try {
+          if (!payload || typeof payload !== 'object') throw new Error('Invalid report');
+          const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'}));
+          const anchor=document.createElement('a');anchor.href=url;anchor.download='telegram-scan-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
+          document.body.appendChild(anchor);
+          try{anchor.click();}finally{anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+        }catch{this.detailsError='ساخت فایل JSON ناموفق بود.';}
+        this.exporting=false;this.changeDetector.markForCheck();
+      },
+      error:()=>{this.exporting=false;this.detailsError='دریافت خروجی JSON ناموفق بود.';this.changeDetector.markForCheck();}
+    });
+  }
   loadReferences(): void {
     this.referenceRequest?.unsubscribe();
     this.referencesLoading = true;
