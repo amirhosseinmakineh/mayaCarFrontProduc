@@ -108,6 +108,7 @@ interface MessagePage {
                 <small>شناسه پیام: {{ item.telegramMessageId }}</small>
                 <a *ngIf="safeMessageUrl(item.messageUrl) as url" [href]="url" target="_blank" rel="noopener noreferrer">مشاهده در تلگرام ↗</a>
                 <button class="refresh" (click)="copyText(item.text)">کپی متن</button>
+                <button class="refresh" (click)="downloadMessage(item)">JSON پیام</button>
               </div>
             </article>
           </div>
@@ -217,6 +218,16 @@ export class TelegramRawMessagesComponent implements OnInit, OnDestroy {
     this.statusRequest?.unsubscribe();
     this.exportRequest?.unsubscribe();
   }
+  downloadMessage(item: RawTelegramMessage): void {
+    if (!this.isBrowser) return;
+    this.saveJson(item, 'telegram-message-'+item.id+'.json');
+  }
+  private saveJson(data: unknown, filename: string): void {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data)], {type:'application/json;charset=utf-8'}));
+    const anchor=document.createElement('a');anchor.href=url;anchor.download=filename;
+    document.body.appendChild(anchor);
+    try {anchor.click();} finally {anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+  }
   downloadArchive(): void {
     if (!this.isBrowser || this.exporting || this.refreshPending || this.refreshRunning) return;
     this.exporting = true;
@@ -224,15 +235,19 @@ export class TelegramRawMessagesComponent implements OnInit, OnDestroy {
     this.exportError = '';
     this.cdr.markForCheck();
     type ExportPage = {items: unknown[]; snapshotId: number; nextAfterId: number; hasMore: boolean};
+    let lastCursor = 0;
+    let boundary: number | undefined;
     const fetchPage = (afterId: number, snapshotId?: number) => {
       let params = new HttpParams().set('afterId', afterId).set('pageSize', 50);
       if (snapshotId !== undefined) params = params.set('snapshotId', snapshotId);
-      return this.http.get<ExportPage>(this.url + '/export', {params}).pipe(timeout(25000));
+      return this.http.get<ExportPage>(this.url + '/export', {params}).pipe(timeout(45000), retry({count:2,delay:(err,attempt)=>{if(err.status===401||err.status===403) throw err;return timer(attempt*1000);}}));
     };
     this.exportRequest = fetchPage(0).pipe(
       expand(page => {
         if (!Array.isArray(page.items) || typeof page.hasMore !== 'boolean' || !Number.isSafeInteger(page.snapshotId) || !Number.isSafeInteger(page.nextAfterId))
           throw new Error('Invalid paged export response');
+        if ((boundary !== undefined && boundary !== page.snapshotId) || (page.hasMore && page.nextAfterId <= lastCursor)) throw new Error('Invalid archive cursor');
+        boundary = page.snapshotId; lastCursor = page.nextAfterId;
         this.exportedCount += page.items.length;
         this.cdr.markForCheck();
         if (page.hasMore && !page.items.length) throw new Error('Empty export page');
