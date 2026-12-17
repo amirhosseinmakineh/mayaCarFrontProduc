@@ -66,7 +66,7 @@
 
             <!-- EDIT -->
 
-            <a
+            <button type="button"
               class="edit-btn"
               aria-label="ویرایش"
               title="ویرایش"
@@ -83,11 +83,11 @@
 
               </svg>
 
-            </a>
+            </button>
 
             <!-- DELETE -->
 
-            <a
+            <button type="button"
               class="delete-btn"
               aria-label="حذف"
               title="حذف"
@@ -112,7 +112,7 @@
 
               </svg>
 
-            </a>
+            </button>
 
           </td>
 
@@ -141,14 +141,14 @@
   class="modal-backdrop"
   *ngIf="isCreateModal()">
 
-  <div class="modal-container md">
+  <div class="modal-container md" role="dialog" aria-modal="true" aria-label="مدیریت کاربر">
 
     <div class="modal-header">
 
       <span>افزودن کاربر جدید</span>
 
       <button
-        class="close-btn"
+        class="close-btn" aria-label="بستن پنجره"
         (click)="closeCreate()">
 
         ×
@@ -163,9 +163,8 @@
 
         <div class="form-group">
 
-          <label>نام</label>
-
-          <input
+          <label for="user-name">نام</label>
+<input id="user-name"
             type="text"
             [(ngModel)]="dto().name"
             name="name">
@@ -174,9 +173,8 @@
 
         <div class="form-group">
 
-          <label>نام خانوادگی</label>
-
-          <input
+          <label for="user-family">نام خانوادگی</label>
+<input id="user-family"
             type="text"
             [(ngModel)]="dto().family"
             name="family">
@@ -185,9 +183,8 @@
 
         <div class="form-group">
 
-          <label>ایمیل</label>
-
-          <input
+          <label for="user-email">ایمیل</label>
+<input id="user-email"
             type="email"
             [(ngModel)]="dto().email"
             name="email">
@@ -196,10 +193,9 @@
 
         <div class="form-group">
 
-          <label>شماره تماس</label>
-
-          <input
-            type="text"
+          <label for="user-mobileNumber">شماره تماس</label>
+<input id="user-mobileNumber"
+            type="tel"
             [(ngModel)]="dto().mobileNumber"
             name="mobileNumber">
 
@@ -207,9 +203,8 @@
 
         <div class="form-group">
 
-          <label>رمز عبور</label>
-
-          <input
+          <label for="user-password">رمز عبور</label>
+<input id="user-password"
             type="password"
             [(ngModel)]="dto().password"
             name="password">
@@ -218,9 +213,8 @@
 
         <div class="form-group">
 
-          <label>نقش</label>
-
-          <select
+          <label for="user-roleName">نقش</label>
+<select id="user-roleName"
             [(ngModel)]="dto().roleName"
             name="roleName">
 
@@ -259,14 +253,14 @@
   class="modal-backdrop"
   *ngIf="isEditModal()">
 
-  <div class="modal-container md">
+  <div class="modal-container md" role="dialog" aria-modal="true" aria-label="مدیریت کاربر">
 
     <div class="modal-header">
 
       <span>ویرایش کاربر</span>
 
       <button
-        class="close-btn"
+        class="close-btn" aria-label="بستن پنجره"
         type="button"
         (click)="closeEdit()">
 
@@ -282,9 +276,8 @@
 
         <div class="form-group">
 
-          <label>نام</label>
-
-          <input
+          <label for="user-editName">نام</label>
+<input id="user-editName"
             type="text"
             [(ngModel)]="dto().name"
             name="editName">
@@ -293,9 +286,8 @@
 
         <div class="form-group">
 
-          <label>نام خانوادگی</label>
-
-          <input
+          <label for="user-editFamily">نام خانوادگی</label>
+<input id="user-editFamily"
             type="text"
             [(ngModel)]="dto().family"
             name="editFamily">
@@ -304,9 +296,8 @@
 
         <div class="form-group">
 
-          <label>ایمیل</label>
-
-          <input
+          <label for="user-editEmail">ایمیل</label>
+<input id="user-editEmail"
             type="email"
             [(ngModel)]="dto().email"
             name="editEmail">
@@ -315,9 +306,8 @@
 
         <div class="form-group">
 
-          <label>شماره تماس</label>
-
-          <input
+          <label for="user-editMobileNumber">شماره تماس</label>
+<input id="user-editMobileNumber"
             type="text"
             [(ngModel)]="dto().mobileNumber"
             name="editMobileNumber">
@@ -326,9 +316,8 @@
 
         <div class="form-group">
 
-          <label>رمز عبور جدید</label>
-
-          <input
+          <label for="user-editPassword">رمز عبور جدید</label>
+<input id="user-editPassword"
             type="password"
             [(ngModel)]="dto().password"
             name="editPassword"
@@ -338,9 +327,8 @@
 
         <div class="form-group">
 
-          <label>نقش</label>
-
-          <select
+          <label for="user-editRoleName">نقش</label>
+<select id="user-editRoleName"
             [(ngModel)]="dto().roleName"
             name="editRoleName">
 
@@ -378,14 +366,14 @@
   class="modal-backdrop"
   *ngIf="isDeleteModal()">
 
-  <div class="modal-container sm">
+  <div class="modal-container sm" role="dialog" aria-modal="true" aria-label="مدیریت کاربر">
 
     <div class="modal-header">
 
       <span>حذف کاربر</span>
 
       <button
-        class="close-btn"
+        class="close-btn" aria-label="بستن پنجره"
         type="button"
         (click)="closeDelete()">
 
