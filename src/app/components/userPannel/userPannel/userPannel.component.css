@@ -272,3 +272,19 @@ main {
   .modal-header { padding: 12px 14px; }
   .modal-body { padding: 12px; }
 }
+
+/* Task 15 — customer dashboard */
+:host{--gold:var(--maya-primary);--gold-dark:var(--maya-primary-light);--gold-soft:var(--maya-surface-raised);--gold-border:var(--maya-border);--text:var(--maya-text);--muted:var(--maya-muted);--shadow:0 12px 32px #0004}
+.layout{background:var(--maya-bg)}
+.sidebar,.topbar,.table-container,.modal-container{background:var(--maya-surface);border-color:var(--maya-border)}
+.overlay,.modal-backdrop{background:#000b;backdrop-filter:none}
+.close-btn,.menu-btn{background:var(--maya-surface-raised);color:var(--maya-primary-light)}
+.menu .active{background:var(--maya-primary);color:var(--maya-bg);box-shadow:none;padding:0}
+.menu-entry{width:100%;text-align:right;padding:14px 16px;background:transparent;border:0;color:var(--maya-bg)!important;font:inherit;cursor:pointer}
+.logout-sidebar-btn,.logout-topbar-btn{background:var(--maya-surface-raised);color:var(--maya-primary-light)!important;box-shadow:none}
+.addorder-btn{background:var(--maya-primary);color:var(--maya-bg)!important;box-shadow:none}
+.customer-welcome{width:min(100%,1100px);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px;border:1px solid var(--maya-border);border-radius:var(--maya-radius);background:radial-gradient(ellipse at top right,#382c18,transparent 65%),var(--maya-surface)}
+.dashboard-kicker{font-size:11px;color:var(--maya-primary-light);letter-spacing:.08em}.customer-welcome h1{font-size:clamp(20px,3vw,30px);margin:10px 0;color:var(--maya-text)}.customer-welcome p{color:var(--maya-muted);margin:0;font-size:13px}
+.summary-tile{min-width:140px;padding:16px;background:var(--maya-bg);border:1px solid var(--maya-border);border-radius:12px;display:flex;flex-direction:column;gap:8px}.summary-tile span{font-size:12px;color:var(--maya-muted)}.summary-tile strong{font-size:28px;color:var(--maya-primary-light)}
+.custom-table{background:var(--maya-surface)}.custom-table thead,.modal-header{background:var(--maya-surface-raised)}.custom-table th{color:var(--maya-primary-light)}.custom-table td{color:var(--maya-text)}
+@media(max-width:768px){.customer-welcome{flex-direction:column;align-items:stretch;padding:16px}.summary-tile{flex-direction:row;align-items:center;justify-content:space-between}.content main{padding-bottom:90px}}
