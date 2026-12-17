@@ -20,10 +20,10 @@
  @else if(m.error()){<p role="alert">دریافت خودروها ناموفق بود. <button type="button" (click)="load(m)">تلاش مجدد</button></p>}
  @else if(!m.groups().length){<p>خودروی مرجع در این دسته موجود نیست.</p>}
  @else{@for(group of m.groups();track group.key){
- <div class="model-slider">
- <div class="model-heading"><div><h3>{{group.title}}</h3><span>{{group.company}}</span></div>
+ <div class="model-slider" role="region" [attr.aria-label]="group.title">
+ <div class="model-heading"><div><h3>{{group.title}}</h3><span>{{group.company}} · {{group.cars.length}} خودرو در پیش‌نمایش</span></div>
  <div class="slider-actions"><button type="button" [disabled]="group.cars.length<2" (click)="slide(track,1)" aria-label="خودروهای قبلی">→</button><button type="button" [disabled]="group.cars.length<2" (click)="slide(track,-1)" aria-label="خودروهای بعدی">←</button><a class="outline-action" routerLink="/carList" [queryParams]="{category:m.key,modelIds:group.modelIds.join(','),companyId:group.companyId}">همه خودروها</a></div></div>
- <div class="model-track" #track tabindex="0" [attr.aria-label]="group.title">@for(car of group.cars;track car.id + ':' + car.startDate){
+ <div class="model-track" #track tabindex="0" [attr.aria-label]="group.title" (keydown.arrowright)="slide(track,1); $event.preventDefault()" (keydown.arrowleft)="slide(track,-1); $event.preventDefault()">@for(car of group.cars;track car.id + ':' + car.startDate){
  <article class="market-card">
  <a [routerLink]="['/carDetail',car.id]"><img [src]="image(car)" [alt]="car.name" (error)="recover($event)" loading="lazy" decoding="async" width="330" height="200"><h3>{{car.name}}</h3></a>
  <p>سال مدل: {{car.startDate || 'اعلام نشده'}}</p>
