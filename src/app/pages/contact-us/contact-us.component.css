@@ -366,3 +366,6 @@
     width: 100%;
   }
 }
+
+:host{--gold:var(--maya-primary);--gold-light:var(--maya-primary-light);--gold-dark:var(--maya-primary-light);--text:var(--maya-text);--muted:var(--maya-muted);--border:var(--maya-border);--shadow:0 12px 32px #0004}
+.contact-page{background:var(--maya-bg)}.contact-hero::before{background:linear-gradient(90deg,#000d,#0009),url('/35a27a66-eb51-441b-9e6b-9ace1f2152c6 (1).png') center/cover no-repeat}.contact-hero__panel,.contact-card,.consult-box,.visit-card{background:var(--maya-surface);border:1px solid var(--maya-border);backdrop-filter:none}.method-card,.light-action{background:var(--maya-surface-raised);color:var(--maya-primary-light)!important}.phone-chip,.gold-action,.eyebrow,.section-heading span,.method-icon,.visit-icon{background:var(--maya-primary);color:var(--maya-bg)!important;box-shadow:none}.phone-chip{direction:ltr;font-variant-numeric:tabular-nums}.method-card,.contact-card,.consult-box{box-sizing:border-box;min-width:0}.consult-actions .gold-action{margin-top:0}@media(max-width:620px){.contact-hero::before{height:100%;min-height:0}.phone-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.phone-chip{padding:8px;font-size:13px}.contact-card,.consult-box{padding:18px}}@media(max-width:360px){.phone-grid{grid-template-columns:1fr}}
