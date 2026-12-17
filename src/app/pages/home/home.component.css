@@ -90,3 +90,24 @@
  .hero-copy { width:68%; }
  .market-heading { flex-wrap:wrap; }
 }
+
+/* Task 06 — dedicated domestic and international market banners */
+.market-banners { gap:clamp(12px,2vw,24px); }
+.market-banner { isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); min-height:clamp(190px,20vw,270px); padding:clamp(16px,2.4vw,32px); gap:8px; border-radius:20px; background:radial-gradient(ellipse at 10% 70%,#52401e 0%,transparent 60%),#171717; border:1px solid var(--maya-border); }
+.market-banner.foreign { background:radial-gradient(ellipse at 10% 70%,#393939 0%,transparent 65%),#0a0a0a; }
+.market-banner::after { content:""; position:absolute; inset:8px; border:1px solid #d4af5726; border-radius:14px; pointer-events:none; z-index:-1; }
+.banner-copy { min-width:0; }
+.banner-kicker { display:block; font-size:10px; letter-spacing:.12em; color:var(--maya-primary-light); direction:ltr; text-align:right; margin-bottom:8px; }
+.banner-copy h2 { color:var(--maya-text); margin:0 0 6px; font-size:clamp(19px,2.4vw,32px); }
+.banner-copy p { color:var(--maya-muted); font-size:clamp(11px,1.2vw,14px); margin-bottom:14px; }
+.banner-visual { display:grid; place-items:center; min-width:0; height:100%; overflow:hidden; }
+.market-banner .banner-visual img { width:100%; height:auto; max-height:220px; aspect-ratio:1.65; object-fit:contain; mix-blend-mode:normal; border-radius:12px; }
+.market-banner:hover { border-color:var(--maya-primary); }
+.market-banner:focus-visible { outline:2px solid var(--maya-primary-light); outline-offset:3px; }
+@media(max-width:600px) {
+ .market-banner { min-height:164px; padding:16px; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); }
+ .banner-kicker { font-size:9px; }
+ .banner-copy h2 { font-size:19px; }
+ .banner-copy p { margin-bottom:8px; }
+ .market-banner .banner-visual img { max-height:140px; }
+}
