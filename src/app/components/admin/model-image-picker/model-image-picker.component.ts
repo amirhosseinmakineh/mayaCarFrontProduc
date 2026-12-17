@@ -46,13 +46,13 @@ function modelSearchKey(text: string): string {
       box-sizing: border-box;
       width: 100%;
       padding: .6rem .75rem;
-      border: 1px solid #e3d4b2;
+      border: 1px solid var(--maya-border);
       border-radius: .6rem;
-      background: #fff;
-      color: inherit;
+      background: var(--maya-surface-raised);
+      color: var(--maya-text);
       font: inherit;
     }
-    p { margin: 0; }
+    p { margin: 0; color:var(--maya-muted); } label{color:var(--maya-muted)} input,select{min-height:44px}
   `],
 })
 export class ModelImagePickerComponent {
