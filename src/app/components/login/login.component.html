@@ -1,23 +1,23 @@
 
-<div class="register-container" style="margin-top: 100px;">
+<div class="register-container" dir="rtl">
     <div class="register-card">
         <div class="brand-header">
-            <div class="logo"><span>𝓶𝓪𝔂𝓪𝓴𝓱𝓸𝓭𝓻𝓸</span></div>
+            <div class="logo">MAYA KHODRO</div><p class="brand-sub">حساب کاربری مایاخودرو</p>
         </div>
         <div class="form-body">
-            <div class="form-title">ورود</div>
+            <h1 class="form-title">ورود</h1>
 
             <form (ngSubmit)="onLogin()" novalidate>
 
                 <div class="input-group">
-                    <label>شماره موبایل</label>
-                    <input type="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required [(ngModel)]="dto.mobileNumber" name="mobileNumber">
+                    <label for="login-mobileNumber">شماره موبایل</label>
+<input id="login-mobileNumber" type="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required [(ngModel)]="dto.mobileNumber" name="mobileNumber" autocomplete="tel">
                 </div>
 
                 <div class="row-2cols">
                     <div class="input-group">
-                        <label>رمز عبور</label>
-                        <input type="password" placeholder="••••••••" required [(ngModel)]="dto.password" name="password">
+                        <label for="login-password">رمز عبور</label>
+<input id="login-password" type="password" placeholder="••••••••" required [(ngModel)]="dto.password" name="password" autocomplete="current-password">
                     </div>
                 </div>
 
@@ -27,7 +27,7 @@
                 <button type="submit" class="btn-gold" [disabled]="isSubmitting()" [attr.aria-busy]="isSubmitting()"> {{ isSubmitting() ? 'در حال ارسال…' : 'ورود به حساب کاربری' }} </button>
 
                 <div class="login-link">
-                  <a (click)="onGoToRegister()" style="text-decoration: none; cursor: pointer;">حساب کاربری ندارید ؟ </a>
+                  <button type="button" class="auth-switch" (click)="onGoToRegister()">حساب کاربری ندارید ؟ </button>
                 </div>
             </form>
         </div>

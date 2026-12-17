@@ -1,42 +1,42 @@
 
-<div class="register-container" style="margin-top: 100px;">
+<div class="register-container" dir="rtl">
     <div class="register-card">
         <div class="brand-header">
-            <div class="logo"><span>𝓶𝓪𝔂𝓪𝓴𝓱𝓸𝓭𝓻𝓸</span></div>
+            <div class="logo">MAYA KHODRO</div><p class="brand-sub">حساب کاربری مایاخودرو</p>
         </div>
         <div class="form-body">
-            <div class="form-title"> ثبت‌ نام </div>
+            <h1 class="form-title"> ثبت‌ نام </h1>
 
             <form (ngSubmit)="registerUser()" novalidate>
                 <div class="row-2cols">
                     <div class="input-group">
-                        <label>نام</label>
-                        <input type="text" placeholder="مثال: رضا" required [(ngModel)]="dto.name" name="name">
+                        <label for="register-name">نام</label>
+<input id="register-name" type="text" placeholder="مثال: رضا" required [(ngModel)]="dto.name" name="name" autocomplete="given-name">
                     </div>
                     <div class="input-group">
-                        <label>نام خانوادگی</label>
-                        <input type="text" placeholder="مثال: کریمی" required [(ngModel)]="dto.family" name="family">
+                        <label for="register-family">نام خانوادگی</label>
+<input id="register-family" type="text" placeholder="مثال: کریمی" required [(ngModel)]="dto.family" name="family" autocomplete="family-name">
                     </div>
                 </div>
 
                 <div class="input-group">
-                    <label>آدرس ایمیل (اختیاری)</label>
-                    <input type="email" placeholder="example@mayakar.com" [(ngModel)]="dto.email" name="email">
+                    <label for="register-email">آدرس ایمیل (اختیاری)</label>
+<input id="register-email" type="email" placeholder="example@mayakar.com" [(ngModel)]="dto.email" name="email" autocomplete="email">
                 </div>
 
                 <div class="input-group">
-                    <label>شماره موبایل</label>
-                    <input type="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required [(ngModel)]="dto.mobileNumber" name="mobileNumber">
+                    <label for="register-mobileNumber">شماره موبایل</label>
+<input id="register-mobileNumber" type="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required [(ngModel)]="dto.mobileNumber" name="mobileNumber" autocomplete="tel">
                 </div>
 
                 <div class="row-2cols">
                     <div class="input-group">
-                        <label>رمز عبور</label>
-                        <input type="password" placeholder="••••••••" required [(ngModel)]="dto.password" name="password">
+                        <label for="register-password">رمز عبور</label>
+<input id="register-password" type="password" placeholder="••••••••" required [(ngModel)]="dto.password" name="password" autocomplete="new-password">
                     </div>
                     <div class="input-group">
-                        <label>تکرار رمز عبور</label>
-                        <input type="password" placeholder="••••••••" required [(ngModel)]="dto.rePassword" name="rePassword">
+                        <label for="register-rePassword">تکرار رمز عبور</label>
+<input id="register-rePassword" type="password" placeholder="••••••••" required [(ngModel)]="dto.rePassword" name="rePassword" autocomplete="new-password">
                     </div>
                 </div>
 
@@ -46,7 +46,7 @@
                 <button type="submit" class="btn-gold" [disabled]="isSubmitting()" [attr.aria-busy]="isSubmitting()"> {{ isSubmitting() ? 'در حال ارسال…' : 'ساخت حساب کاربری' }} </button>
 
                 <div class="login-link">
-                  <a (click)="onGoToLogin()" style="cursor: pointer;"> قبلاً عضو شده‌اید؟</a>
+                  <button type="button" class="auth-switch" (click)="onGoToLogin()"> قبلاً عضو شده‌اید؟</button>
                 </div>
             </form>
         </div>
