@@ -233,7 +233,7 @@ export class CatalogComponent implements OnInit {
   runImageDiagnostics(): void {
     if (this.diagnosticsBusy) return;
     this.diagnosticsBusy = true; this.diagnosticsError = ''; this.diagnostics = null; this.diagnosticsHttp = {};
-    this.http.get<ImageDiagnostics>(environment.adminCatalogApiUrl + '/admin/image-diagnostics').subscribe({
+    this.http.get<ImageDiagnostics>(environment.apiUrl + '/admin/image-diagnostics').subscribe({
       next: async result => {
         this.diagnostics = result; this.changeDetector.markForCheck();
         try {
@@ -253,7 +253,7 @@ export class CatalogComponent implements OnInit {
           }
         } finally { this.diagnosticsBusy = false; this.changeDetector.markForCheck(); }
       },
-      error: () => { this.diagnosticsBusy = false; this.diagnosticsError = 'دریافت گزارش ناموفق بود.'; this.changeDetector.markForCheck(); }
+      error: (err: HttpErrorResponse) => { this.diagnosticsBusy = false; this.diagnosticsError = 'دریافت گزارش ناموفق بود. HTTP: ' + err.status; this.changeDetector.markForCheck(); }
     });
   }
 
