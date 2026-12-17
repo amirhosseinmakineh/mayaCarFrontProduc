@@ -50,7 +50,7 @@
       <div class="table-container">
 
         <div class="table-header">
-          <h2>مدیریت فاکتور ها</h2>
+          <h2>سفارش‌ها و فاکتورهای من</h2>
         </div>
 
         <table class="custom-table">
@@ -65,13 +65,13 @@
 
           <tbody>
             <tr *ngFor="let order of orders()">
-              <td>{{order.userName}}</td>
-              <td>{{order.carName}}</td>
-              <td>{{order.createOrderDate}}</td>
-              <td class="actions">
+              <td data-label="نام کاربری">{{order.userName}}</td>
+              <td data-label="خودرو">{{order.carName}}</td>
+              <td data-label="تاریخ فاکتور">{{order.createOrderDate}}</td>
+              <td class="actions" data-label="عملیات">
                  <button
                   class="addorder-btn" (click)="onOpenOrderItemModal(order.id)">
-                    جزئیات فاکتور
+                    مشاهده فاکتور و اقساط
                 </button>
               </td>
             </tr>
