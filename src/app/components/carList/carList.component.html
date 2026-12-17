@@ -16,12 +16,13 @@
         <span class="filter-kicker">جست‌وجوی سریع</span>
         <h2>فیلتر خودروها</h2>
       </div>
+      <button class="filter-toggle" type="button" (click)="isFilterOpen = !isFilterOpen" [attr.aria-expanded]="isFilterOpen" aria-controls="vehicle-filter-fields">{{ isFilterOpen ? 'بستن فیلترها' : 'نمایش فیلترها' }}</button>
       <button class="reset-btn" type="button" *ngIf="hasActiveFilter()" (click)="resetFilter()">
         پاک کردن فیلترها
       </button>
     </div>
 
-    <div class="filter-grid">
+    <div class="filter-grid" id="vehicle-filter-fields" [class.mobile-open]="isFilterOpen">
       <label class="filter-field">
         <span>شرکت خودرو</span>
         <select [ngModel]="carFilter().companyId" (ngModelChange)="updateCompany($event)">
@@ -52,7 +53,7 @@
           [ngModel]="carFilter().maxPrice" (ngModelChange)="updateMaxPrice($event)">
       </label>
 
-      <button class="apply-btn" type="button" (click)="applyNewFilter()">
+      <button class="apply-btn" type="button" (click)="applyNewFilter(); isFilterOpen = false">
         <span>اعمال فیلتر</span>
         <span aria-hidden="true">←</span>
       </button>
@@ -113,10 +114,10 @@
   </section>
 
   <p *ngIf="error()" role="alert" class="list-error">{{ error() }} <button type="button" (click)="applyFilter()">تلاش مجدد</button></p>
-  <nav *ngIf="!isLoading() && !error() && (currentPage > 1 || hasNextPage)" aria-label="صفحه‌بندی خودروها" style="display:flex;gap:12px;justify-content:center;margin:24px 0">
-    <button type="button" (click)="changePage(-1)" [disabled]="currentPage === 1">صفحه قبل</button>
-    <span>صفحه {{ currentPage }} از {{ totalPages() }}</span>
-    <button type="button" (click)="changePage(1)" [disabled]="!hasNextPage">صفحه بعد</button>
+  <nav *ngIf="!isLoading() && !error() && (currentPage > 1 || hasNextPage)" aria-label="صفحه‌بندی خودروها" class="pagination-bar">
+    <button type="button" (click)="changePage(-1)" [disabled]="currentPage === 1">→ صفحه قبل</button>
+    <span class="page-indicator" aria-current="page">صفحه {{ currentPage }} از {{ totalPages() }}</span>
+    <button type="button" (click)="changePage(1)" [disabled]="!hasNextPage">صفحه بعد ←</button>
   </nav>
   <section class="empty-state" *ngIf="!isLoading() && !error() && cars().length === 0">
     <div class="empty-icon">⌕</div>
