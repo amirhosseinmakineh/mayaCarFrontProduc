@@ -68,7 +68,7 @@
     <span class="results-count" *ngIf="!isLoading()">{{ totalCount() }} مرجع قیمت · صفحه {{ currentPage }} از {{ totalPages() || 1 }}</span>
   </section>
 
-  <div class="loading-state" *ngIf="isLoading()" role="status">
+  <div class="loading-state" *ngIf="isLoading()" role="status"><div class="maya-skeleton-grid" aria-hidden="true"><div class="maya-skeleton"></div><div class="maya-skeleton"></div><div class="maya-skeleton"></div></div>
     <span class="spinner"></span>
     در حال دریافت آخرین قیمت‌ها...
   </div>
