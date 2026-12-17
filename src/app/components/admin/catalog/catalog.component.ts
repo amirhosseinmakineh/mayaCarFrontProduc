@@ -151,6 +151,20 @@ interface CatalogResponse {
     @media(max-width:540px){footer{gap:7px}footer>button{flex:1}.page-numbers{order:3;width:100%}}
     @media(max-width:850px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:540px){.hero,.panel{padding:15px}.hero h1{font-size:21px}.metrics{gap:8px}.metrics article{padding:12px}.metrics strong{font-size:22px}form{width:100%}}
+    :host{color:var(--maya-text)}
+    .hero,.panel,.metrics article{background:var(--maya-surface);border-color:var(--maya-border)}
+    .hero{background:radial-gradient(ellipse at top right,#382c18,transparent 65%),var(--maya-surface)}
+    .hero small,.metrics strong{color:var(--maya-primary-light)}
+    .hero p,.metrics span,.empty,.page-summary{color:var(--maya-muted)}
+    button{background:var(--maya-primary);color:var(--maya-bg);border-color:var(--maya-border);min-height:44px}
+    input,.page-numbers button{background:var(--maya-surface-raised);color:var(--maya-text);border-color:var(--maya-border)}
+    .page-numbers button.current{background:var(--maya-primary);color:var(--maya-bg)}
+    th{background:var(--maya-surface-raised);color:var(--maya-primary-light)}
+    th,td,footer{border-color:var(--maya-border)}
+    .pill{background:var(--maya-bg);color:var(--maya-success)}
+    .pill.warn{background:var(--maya-bg);color:var(--maya-primary-light)}
+    .error{background:var(--maya-bg);color:var(--maya-danger)}
+    @media(max-width:540px){form{flex-wrap:wrap}form input{flex-basis:100%}.table-wrap{max-width:100%}}
   `]
 })
 export class CatalogComponent implements OnInit {
