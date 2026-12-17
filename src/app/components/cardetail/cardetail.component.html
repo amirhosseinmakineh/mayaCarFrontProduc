@@ -1,77 +1,34 @@
-<div *ngIf="isLoading" class="loader">
-  در حال دریافت اطلاعات...
-</div>
-
-<div
-  class="details-container"
-  *ngIf="!isLoading && car">
-
-  <!-- بخش اصلی -->
+<div *ngIf="isLoading" class="loader" role="status">در حال دریافت اطلاعات خودرو...</div>
+<div *ngIf="!isLoading && !car" class="loader" role="alert">اطلاعات خودرو در دسترس نیست.</div>
+<main class="details-container" dir="rtl" *ngIf="!isLoading && car">
   <section class="car-hero">
-
     <div class="image-wrapper">
-      <img
-        [src]="imageBaseUrl + car.imageName"
-        [alt]="car.name">
+      <img [src]="getImageUrl(car)" [alt]="car.name" (error)="recoverImage($event)" decoding="async">
     </div>
-
     <div class="hero-info">
-
-
+      <span class="badge">MAYA KHODRO</span>
       <h1>{{car.name}}</h1>
-
-      <p class="brand-name">
-        {{car.company}}
-      </p>
-
-    </div>
-
-  </section>
-
-  <!-- specs -->
-
-  <section class="specs-section">
-
-    <div class="spec-item">
-      <label>تیپ</label>
-      <span>{{car.tipName}}</span>
-    </div>
-
-    <div class="spec-item">
-      <label>مدل</label>
-      <span>{{car.carModeName}}</span>
-    </div>
-
-    <div class="spec-item">
-      <label>سال ساخت</label>
-      <span>{{car.startDate}}</span>
-    </div>
-
-  </section>
-
-  <!-- footer -->
-
-  <footer class="action-footer">
-
-    <div class="price-box">
-
-      <small>قیمت نهایی</small>
-
-      <div class="price-val">
-        {{ car.price | thousandSeparator:'fa-IR' }}
-        <span>تومان</span>
+      <p class="brand-name">{{car.companyName || car.company || 'اعلام نشده'}}</p>
+      <div class="price-box">
+        <small>قیمت بازار</small>
+        <div class="price-val" *ngIf="(car.marketPrice ?? car.price ?? 0) > 0">{{ (car.marketPrice ?? car.price ?? 0) | thousandSeparator:'fa-IR' }} <span>تومان</span></div>
+        <div class="price-val unavailable" *ngIf="(car.marketPrice ?? car.price ?? 0) <= 0">اعلام نشده</div>
       </div>
-
+      <div class="price-box factory-price">
+        <small>قیمت کارخانه</small>
+        <div *ngIf="(car.factoryPrice ?? 0) > 0">{{ (car.factoryPrice ?? 0) | thousandSeparator:'fa-IR' }} تومان</div>
+        <div *ngIf="(car.factoryPrice ?? 0) <= 0">اعلام نشده</div>
+      </div>
     </div>
-
-    <button class="btn-gold">
-
-      <a href="https://web.bale.ai/chat?uid=1835365862">
-        تماس با کارشناسی
-      </a>
-
-    </button>
-
+  </section>
+  <h2>مشخصات خودرو</h2>
+  <section class="specs-section" aria-label="مشخصات خودرو">
+    <div class="spec-item"><label>تیپ</label><span>{{car.tipName || 'اعلام نشده'}}</span></div>
+    <div class="spec-item"><label>مدل</label><span>{{car.carModeName || 'اعلام نشده'}}</span></div>
+    <div class="spec-item"><label>سال ساخت</label><span>{{car.startDate || 'اعلام نشده'}}</span></div>
+  </section>
+  <footer class="action-footer">
+    <div><h2>مشاوره خرید خودرو</h2><p>برای دریافت اطلاعات بیشتر با کارشناسان تماس بگیرید.</p></div>
+    <a class="btn-gold" href="https://web.bale.ai/chat?uid=1835365862">تماس با کارشناسی ←</a>
   </footer>
-
-</div>
+</main>
