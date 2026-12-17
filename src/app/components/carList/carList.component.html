@@ -73,7 +73,7 @@
   <section class="car-grid" *ngIf="!isLoading() && cars().length > 0">
     <article class="car-card" *ngFor="let car of cars(); trackBy: trackByCar">
       <a class="card-image" [routerLink]="['/carDetail', car.id]" [attr.aria-label]="'مشاهده جزئیات ' + car.name">
-        <img [src]="getImageUrl(car)" [alt]="car.name" (error)="recoverImage($event)" decoding="async">
+        <img [src]="getImageUrl(car)" [alt]="car.name" (error)="recoverImage($event)" loading="lazy" decoding="async">
         <span class="brand-badge">{{ getCompany(car) }}</span>
         <span class="detail-icon" aria-hidden="true">↗</span>
       </a>
@@ -101,7 +101,7 @@
           </div>
         </div>
 
-        <a *ngIf="showPurchaseContact(car)" class="details-link" routerLink="/contact-us">تماس جهت خرید <span aria-hidden="true">☎</span></a>
+        <a *ngIf="showPurchaseContact(car)" class="details-link purchase-link" routerLink="/contact-us">تماس جهت خرید <span aria-hidden="true">☎</span></a>
         <a class="details-link" [routerLink]="['/carDetail', car.id]">
           مشاهده جزئیات کامل
           <span aria-hidden="true">←</span>
