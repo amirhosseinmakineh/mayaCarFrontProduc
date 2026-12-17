@@ -58,6 +58,25 @@ private readonly cdr =
   //imageBaseUrl = 'http://localhost:8080';
   imageBaseUrl = 'https://api.mayakhodro.com/';
 
+  getImageUrl(car: Car): string {
+    const source = car.imageName?.trim() || car.details?.imageUrl?.trim();
+    if (!source) return '/assets/images/car-placeholder.svg';
+    try {
+      const url = new URL(source, this.imageBaseUrl);
+      return ['https:', 'http:'].includes(url.protocol) ? url.href : '/assets/images/car-placeholder.svg';
+    } catch { return '/assets/images/car-placeholder.svg'; }
+  }
+
+  recoverImage(event: Event): void {
+    const image = event.currentTarget as HTMLImageElement;
+    const source = image.getAttribute('src');
+    if (!source || source === '/assets/images/car-placeholder.svg') return;
+    if (source.startsWith(this.imageBaseUrl + 'images/cars/')) {
+      const url = new URL(source);
+      image.src = url.pathname + url.search;
+    } else image.src = '/assets/images/car-placeholder.svg';
+  }
+
   // ================= INIT =================
 
   ngOnInit(): void {
@@ -125,7 +144,7 @@ private readonly cdr =
 
           }
 
-          debugger;
+
           this.isLoading = false;
           this.cdr.detectChanges();
 
@@ -138,6 +157,7 @@ private readonly cdr =
           this.car = null;
 
           this.isLoading = false;
+          this.cdr.detectChanges();
 
         },
 
