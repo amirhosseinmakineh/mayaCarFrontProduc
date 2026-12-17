@@ -111,3 +111,17 @@
  .banner-copy p { margin-bottom:8px; }
  .market-banner .banner-visual img { max-height:140px; }
 }
+
+/* Task 07 — family carousel */
+.model-slider { background:var(--maya-surface)!important; border:1px solid var(--maya-border); border-radius:20px; padding:clamp(12px,2vw,24px); margin:20px 0; box-shadow:0 12px 28px #0003; }
+.model-heading { gap:12px; padding-bottom:12px; border-bottom:1px solid var(--maya-border); margin-bottom:16px; }
+.model-heading > div:first-child { min-width:0; }
+.model-heading h3 { color:var(--maya-primary-light); overflow-wrap:anywhere; }
+.model-heading span { color:var(--maya-muted); }
+.slider-actions { gap:8px; }
+.slider-actions button { width:42px; height:42px; min-height:42px; border:1px solid var(--maya-border); background:var(--maya-surface-raised); color:var(--maya-primary-light); border-radius:12px!important; }
+.slider-actions button:hover:not(:disabled) { background:var(--maya-primary); color:var(--maya-bg); }
+.model-track { gap:14px; padding:4px 2px 14px; scroll-padding-inline:2px; align-items:stretch; scrollbar-color:var(--maya-primary-dark) var(--maya-bg); }
+.model-track .market-card { flex-basis:calc((100% - 42px)/4); }
+@media(max-width:900px){.model-track .market-card{flex-basis:calc((100% - 28px)/3)}}
+@media(max-width:600px){.model-heading{align-items:flex-start}.slider-actions{width:100%;justify-content:flex-start}.slider-actions .outline-action{margin-inline-start:auto}.model-track{gap:10px}.model-track .market-card{flex-basis:76%}.slider-actions button{width:44px;min-height:44px}}
