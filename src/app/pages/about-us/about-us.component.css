@@ -355,3 +355,6 @@
     justify-items: center;
   }
 }
+
+:host{--gold:var(--maya-primary);--gold-light:var(--maya-primary-light);--gold-dark:var(--maya-primary-light);--text:var(--maya-text);--muted:var(--maya-muted);--border:var(--maya-border);--shadow:0 12px 32px #0004}
+.about-page{background:var(--maya-bg)}.about-hero__glow{opacity:.15}.about-hero__card{background:linear-gradient(180deg,#0003,#000d),url('/ChatGPT Image Jun 1, 2026, 05_17_22 AM.png') center/cover no-repeat;border-color:var(--maya-border)}.stats-strip,.story-card,.process-panel,.value-card{background:var(--maya-surface);border-color:var(--maya-border)}.stat-item,.process-step,.light-action{background:var(--maya-surface-raised)}.light-action{color:var(--maya-primary-light)!important}.gold-action,.eyebrow,.section-heading span,.value-icon,.process-step>span{background:var(--maya-primary);color:var(--maya-bg)!important;box-shadow:none}.value-card,.process-step,.about-hero__card{box-sizing:border-box;min-width:0}.about-hero h1{letter-spacing:normal}@media(max-width:640px){.stats-strip{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}.stat-item{padding:16px 8px}.stat-item strong{font-size:1.5rem}.about-hero__card{width:100%}.value-card{padding:18px}}
