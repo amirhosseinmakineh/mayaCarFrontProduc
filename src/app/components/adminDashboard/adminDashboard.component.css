@@ -265,3 +265,15 @@
 @media(min-width:901px){.sidebar-overlay{display:none}}
 @media(max-width:900px){.content-pane{padding-bottom:90px}.top-header{min-height:66px}}
 @media(prefers-reduced-motion:reduce){.sidebar,.nav-item,.logout-box{transition:none}}
+
+/* Task 19 — admin navigation */
+.sidebar-nav{gap:5px;padding:12px;flex:1}
+.nav-group{display:block;color:var(--maya-muted);font-size:11px;padding:16px 12px 6px;border-top:1px solid var(--maya-border)}
+.nav-group:first-child{border-top:0;padding-top:4px}
+.sidebar-nav .nav-item{width:100%;min-height:48px;background:transparent;font:inherit;font-size:13px;font-weight:600;text-align:right;border-radius:12px;color:var(--maya-text)}
+.sidebar-nav .nav-item:hover{background:var(--maya-surface-raised);color:var(--maya-primary-light)}
+.sidebar-nav .nav-item.active{background:var(--maya-primary);color:var(--maya-bg)}
+.sidebar-nav .nav-item:focus-visible{outline:2px solid var(--maya-primary-light);outline-offset:2px}
+.sidebar.closed .sidebar-header{flex-direction:column;padding:12px 4px}
+.sidebar.closed .nav-item{padding:10px;justify-content:center}
+@media(max-width:900px){.sidebar-nav{padding-bottom:max(24px,env(safe-area-inset-bottom))}.sidebar-toggle-btn{display:flex}.sidebar.closed{visibility:hidden}.sidebar.mobile-open{visibility:visible}}
