@@ -559,3 +559,23 @@
 .foreign-market .purchase-link { background:var(--maya-primary); color:var(--maya-bg)!important; border-color:var(--maya-primary); }
 .foreign-market .card-body > .details-link:last-child { background:var(--maya-surface-raised); color:var(--maya-primary-light)!important; border:1px solid var(--maya-border); }
 .foreign-market .price-list { margin-bottom:14px; }
+
+/* Task 11 — filters and pagination across all categories */
+.cars-page .filter-shell { background:var(--maya-surface); border:1px solid var(--maya-border); box-shadow:none; }
+.cars-page .filter-heading { flex-wrap:wrap; gap:10px; }
+.cars-page .filter-heading h2 { color:var(--maya-text); }
+.cars-page .filter-kicker { color:var(--maya-primary-light); }
+.cars-page .filter-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.cars-page .filter-field > span,.cars-page .filter-field small { color:var(--maya-muted); }
+.cars-page .filter-field input,.cars-page .filter-field select { background:var(--maya-surface-raised); color:var(--maya-text); border:1px solid var(--maya-border); }
+.cars-page .filter-field input:focus,.cars-page .filter-field select:focus { border-color:var(--maya-primary); }
+.cars-page .apply-btn { grid-column:1/-1; justify-content:center; background:var(--maya-primary); color:var(--maya-bg); }
+.cars-page .reset-btn,.filter-toggle { background:var(--maya-surface-raised); color:var(--maya-primary-light); border:1px solid var(--maya-border); }
+.filter-toggle { display:none; }
+.pagination-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; margin:28px 0; padding:14px; border:1px solid var(--maya-border); background:var(--maya-surface); border-radius:var(--maya-radius); }
+.pagination-bar button { min-height:44px; padding:8px 16px; border:1px solid var(--maya-border); background:var(--maya-surface-raised); color:var(--maya-primary-light); font:inherit; font-size:13px; }
+.pagination-bar button:disabled { opacity:.4; cursor:not-allowed; }
+.page-indicator { color:var(--maya-text); font-size:13px; font-variant-numeric:tabular-nums; }
+@media(max-width:1000px){.cars-page .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.filter-toggle{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;font:inherit;font-size:12px}.cars-page .filter-grid:not(.mobile-open){display:none}.cars-page .filter-heading{margin-bottom:0}.cars-page .filter-grid.mobile-open{margin-top:16px}.pagination-bar{gap:6px;padding:10px}.pagination-bar button{padding:8px;font-size:11px}.page-indicator{font-size:11px}}
+@media(max-width:360px){.cars-page .filter-grid{grid-template-columns:1fr}}
