@@ -496,3 +496,19 @@
   .price-line { font-size: 10px; }
   .price-line strong { font-size: 10px; }
 }
+
+/* Keep the title full-width; metadata must never squeeze it into a narrow column. */
+.car-card { display: flex; flex-direction: column; min-width: 0; }
+.card-body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.card-title-row { display: flex; flex-wrap: wrap; justify-content: flex-start; align-content: flex-start; min-height: 0; }
+.card-title-row > div { flex: 0 0 100%; min-width: 0; }
+.card-title-row h3 { overflow-wrap: anywhere; word-break: normal; }
+.card-title-row .tip-badge { max-width: 100%; flex: 0 1 auto; overflow-wrap: anywhere; }
+.card-body > .details-link:last-child { margin-top: auto; }
+.price-list { margin-bottom: 12px; }
+.brand-badge { color: #fff !important; background: #5f4714; }
+@media (max-width: 760px) {
+  .car-card:hover { transform: none; }
+  .card-title-row h3 { font-size: 13px; }
+  .card-title-row .tip-badge { font-size: 10px; }
+}
