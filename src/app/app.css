@@ -276,3 +276,5 @@
     display: none;
   }
 }
+
+.support-main{background:var(--maya-primary);color:var(--maya-bg);box-shadow:0 8px 24px #0006;width:56px;height:56px}.support-main::before{animation:none;display:none}.headset{stroke:var(--maya-bg);width:27px;height:27px}.support-text,.support-action{background:var(--maya-surface);color:var(--maya-text);border:1px solid var(--maya-border);backdrop-filter:none}.support-actions{visibility:hidden;bottom:68px}.support-float.active .support-actions{visibility:visible}.support-action{min-height:48px;box-sizing:border-box}.support-action:hover{border-color:var(--maya-primary)}.support-main:focus-visible .support-text{visibility:visible;opacity:1}@media(max-width:768px){.support-float{bottom:calc(82px + env(safe-area-inset-bottom));right:12px}.support-main{width:48px;height:48px}.support-actions{bottom:58px}}@media(prefers-reduced-motion:reduce){.support-main,.support-action,.support-text{transition:none}}
