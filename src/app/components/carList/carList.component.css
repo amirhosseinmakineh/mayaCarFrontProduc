@@ -512,3 +512,24 @@
   .card-title-row h3 { font-size: 13px; }
   .card-title-row .tip-badge { font-size: 10px; }
 }
+
+/* Task 08 — shared black and gold vehicle card treatment */
+.car-card { background:var(--maya-surface)!important; border:1px solid var(--maya-border)!important; border-radius:var(--maya-radius); box-shadow:0 8px 24px #0004!important; }
+.card-image { height:auto; aspect-ratio:1.65; background:var(--maya-bg); }
+.card-image img { object-fit:contain; }
+.brand-badge { background:var(--maya-bg); color:var(--maya-primary-light)!important; border:1px solid var(--maya-border); max-width:75%; overflow-wrap:anywhere; }
+.detail-icon { background:var(--maya-surface); color:var(--maya-primary-light); }
+.card-title-row h3 { color:var(--maya-text); }
+.card-title-row p { color:var(--maya-muted); }
+.tip-badge { background:var(--maya-surface-raised); color:var(--maya-primary-light); border-color:var(--maya-border); }
+.price-list { border-color:var(--maya-border); margin-top:auto; padding-top:12px; }
+.card-title-row { margin-bottom:14px; }
+.price-line { color:var(--maya-muted); flex-wrap:wrap; }
+.price-line strong { color:var(--maya-primary-light); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.price-line small,.price-line .unavailable { color:var(--maya-muted); }
+.price-line.factory strong { color:var(--maya-text); }
+.details-link { background:var(--maya-primary); color:var(--maya-bg); min-height:44px; }
+.purchase-link { background:var(--maya-surface-raised); color:var(--maya-primary-light); border:1px solid var(--maya-border); margin:0 0 8px; }
+.car-card:hover { border-color:var(--maya-primary-dark)!important; }
+@media(max-width:760px){.card-image{height:auto}.card-body{padding:10px}.price-line strong{font-size:12px}.details-link{font-size:11px;gap:4px}.card-title-row h3{line-height:1.7}}
+@media(max-width:360px){.car-grid{grid-template-columns:1fr}}
