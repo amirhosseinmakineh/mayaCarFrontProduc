@@ -248,3 +248,20 @@
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: #fff8df; }
 ::-webkit-scrollbar-thumb { background: var(--gold-primary); border-radius: 20px; }
+
+/* Task 18 — dark admin shell */
+:host{--gold-primary:var(--maya-primary);--gold-dark:var(--maya-primary-light);--gold-light:var(--maya-primary-light);--gold-soft:var(--maya-surface-raised);--white-bg:var(--maya-surface);--gray-border:var(--maya-border);--text-dark:var(--maya-text);--text-muted:var(--maya-muted);--shadow-sm:0 6px 20px #0003;--shadow-md:0 12px 32px #0004}
+.dashboard{background:var(--maya-bg);color:var(--maya-text)}
+.sidebar,.top-header{background:var(--maya-surface);border-color:var(--maya-border)}
+.top-header{min-height:80px}
+.page-heading{flex:1;min-width:0}.admin-kicker{display:block;color:var(--maya-primary-light);font-size:10px;letter-spacing:.1em;direction:ltr;text-align:right}.page-title{margin:6px 0 0;overflow-wrap:anywhere}
+.logout-box{background:var(--maya-surface-raised);color:var(--maya-primary-light);font:inherit;min-height:44px;box-shadow:none}.logout-box *{color:inherit}
+.sidebar-toggle-btn,.mobile-menu-btn{background:var(--maya-surface-raised)}
+.nav-item.active{background:var(--maya-primary);color:var(--maya-bg);box-shadow:none}.nav-item.active *{color:var(--maya-bg)}
+.sidebar-overlay{background:#000b;backdrop-filter:none}
+.content-pane{min-width:0;background:var(--maya-bg)}
+.data-table{background:var(--maya-surface)}.data-table th{background:var(--maya-surface-raised);color:var(--maya-primary-light)}.btn-gold{background:var(--maya-primary);color:var(--maya-bg)}
+::-webkit-scrollbar-track{background:var(--maya-bg)}
+@media(min-width:901px){.sidebar-overlay{display:none}}
+@media(max-width:900px){.content-pane{padding-bottom:90px}.top-header{min-height:66px}}
+@media(prefers-reduced-motion:reduce){.sidebar,.nav-item,.logout-box{transition:none}}

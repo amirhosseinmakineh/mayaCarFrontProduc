@@ -1,4 +1,4 @@
-<div class="dashboard">
+<div class="dashboard" dir="rtl">
 
   <!-- SIDEBAR -->
   <aside class="sidebar"
@@ -233,7 +233,7 @@
     <header class="top-header">
 
       <!-- MOBILE BUTTON -->
-      <button class="mobile-menu-btn"
+      <button class="mobile-menu-btn" aria-label="منوی مدیریت" [attr.aria-expanded]="isSidebarOpen"
               (click)="toggleSidebar()">
 
         <svg width="22"
@@ -251,12 +251,10 @@
       </button>
 
       <!-- TITLE -->
-      <h2 class="page-title">
-        {{ pageTitle }}
-      </h2>
+      <div class="page-heading"><span class="admin-kicker">MAYA KHODRO · ADMIN</span><h2 class="page-title">{{ pageTitle }}</h2></div>
 
       <!-- LOGOUT -->
-      <div class="logout-box"
+      <button type="button" aria-label="خروج از سامانه" class="logout-box"
            (click)="logout()">
 
         <svg width="20"
@@ -275,16 +273,16 @@
           خروج از سامانه
         </span>
 
-      </div>
+      </button>
 
     </header>
 
     <!-- CONTENT -->
-    <div class="content-pane">
+    <main class="content-pane">
 
       <router-outlet></router-outlet>
 
-    </div>
+    </main>
 
   </div>
 
