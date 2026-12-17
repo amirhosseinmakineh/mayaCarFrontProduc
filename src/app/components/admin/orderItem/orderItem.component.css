@@ -908,3 +908,15 @@ textarea:focus { box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.16) !important; }
     padding: 8px 0 !important;
   }
 }
+
+/* Task 16 — shared installment details */
+:host{color:var(--maya-text);--gold-dark:var(--maya-primary-light);--text-gold:var(--maya-text);--gold-border:var(--maya-border)}
+.table-wrap,.modal,.modal-header{background:var(--maya-surface)!important;border-color:var(--maya-border)!important;color:var(--maya-text)!important}
+.table-title,.table thead th{color:var(--maya-primary-light)!important}
+.table thead th{background:var(--maya-surface-raised)!important;border-color:var(--maya-border)!important}
+.table tbody td{color:var(--maya-text)!important;border-color:var(--maya-border)!important}
+.table tbody tr:hover td{background:var(--maya-surface-raised)!important}
+.badge.confirmed{background:var(--maya-bg)!important;color:var(--maya-success)!important;border-color:var(--maya-success)}
+.badge.pending{background:var(--maya-bg)!important;color:var(--maya-primary-light)!important;border-color:var(--maya-border)}
+.empty{background:var(--maya-surface-raised);color:var(--maya-muted)}
+@media(max-width:768px){.table tbody tr{background:var(--maya-surface-raised)!important;border-color:var(--maya-border)!important;box-shadow:none!important}.table td[data-label]::before{color:var(--maya-muted)!important}.backdrop{width:100%!important;min-height:0!important;padding:0!important}.modal{max-height:none!important}.modal-body{max-height:none!important}}
