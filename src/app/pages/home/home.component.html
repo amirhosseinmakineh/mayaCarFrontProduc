@@ -26,8 +26,8 @@
  <div class="model-track" #track tabindex="0" [attr.aria-label]="group.title" (keydown.arrowright)="slide(track,1); $event.preventDefault()" (keydown.arrowleft)="slide(track,-1); $event.preventDefault()">@for(car of group.cars;track car.id + ':' + car.startDate){
  <article class="market-card">
  <a [routerLink]="['/carDetail',car.id]"><img [src]="image(car)" [alt]="car.name" (error)="recover($event)" loading="lazy" decoding="async" width="330" height="200"><h3>{{car.name}}</h3></a>
- <p>سال مدل: {{car.startDate || 'اعلام نشده'}}</p>
- @if(m.key==='domestic'){<p class="market-price">{{(car.marketPrice ?? car.price ?? 0)>0 ? ((car.marketPrice ?? car.price ?? 0)|number:'1.0-0') + ' تومان' : 'قیمت اعلام نشده'}}</p><a class="detail-arrow" [routerLink]="['/carDetail',car.id]" aria-label="جزئیات خودرو">←</a>}
+ <p class="card-year">سال مدل: {{car.startDate || 'اعلام نشده'}}</p>
+ @if(m.key==='domestic'){<p class="market-price"><span class="price-caption">قیمت بازار</span>{{(car.marketPrice ?? car.price ?? 0)>0 ? ((car.marketPrice ?? car.price ?? 0)|number:'1.0-0') + ' تومان' : 'قیمت اعلام نشده'}}</p><a class="detail-arrow" [routerLink]="['/carDetail',car.id]" aria-label="جزئیات خودرو">مشاهده جزئیات ←</a>}
  @else{<a class="gold-action purchase" routerLink="/contact-us">تماس برای خرید ☎</a>}
  </article>}</div></div>}}
 </section>}
