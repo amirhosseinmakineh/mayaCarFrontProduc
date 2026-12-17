@@ -125,3 +125,15 @@
 .model-track .market-card { flex-basis:calc((100% - 42px)/4); }
 @media(max-width:900px){.model-track .market-card{flex-basis:calc((100% - 28px)/3)}}
 @media(max-width:600px){.model-heading{align-items:flex-start}.slider-actions{width:100%;justify-content:flex-start}.slider-actions .outline-action{margin-inline-start:auto}.model-track{gap:10px}.model-track .market-card{flex-basis:76%}.slider-actions button{width:44px;min-height:44px}}
+
+/* Task 08 — vehicle cards */
+.model-track .market-card { background:var(--maya-surface-raised)!important; border:1px solid var(--maya-border); border-radius:var(--maya-radius); padding:14px; gap:10px; }
+.market-card > a:first-child { display:block; min-width:0; }
+.market-card img { background:var(--maya-bg); aspect-ratio:1.65; object-fit:contain; border-radius:12px; }
+.market-card h3 { color:var(--maya-text); font-size:clamp(14px,1.3vw,19px); line-height:1.7; margin-top:10px; overflow-wrap:anywhere; }
+.market-card .card-year { color:var(--maya-muted); font-size:12px; }
+.market-card .market-price { border-top:1px solid var(--maya-border); padding-top:10px; font-size:clamp(14px,1.5vw,19px); font-variant-numeric:tabular-nums; }
+.price-caption { display:block; color:var(--maya-muted); font-size:11px; font-weight:500; }
+.market-card .detail-arrow { align-self:stretch; display:flex; justify-content:center; align-items:center; min-height:44px; border:1px solid var(--maya-border); border-radius:10px; font-size:13px; }
+.market-card .purchase { min-height:44px; }
+.market-card:hover { border-color:var(--maya-primary-dark); }
