@@ -23,6 +23,8 @@ export class InstallmentComponent {
   };
 
   public finalPrice: number | null = null;
+  public isCalculating = false;
+  public errorMessage = '';
 
   calculate(event?: Event): void {
     event?.preventDefault();
@@ -32,13 +34,21 @@ export class InstallmentComponent {
     const prePayment = this.toNumber(this.dto.prePayment);
     const time = this.toNumber(this.dto.time);
 
+    if (this.isCalculating) return;
+    this.finalPrice = null;
+    this.errorMessage = '';
+    this.isCalculating = true;
     this.service.calculate(carPrice, prePayment, time).subscribe({
       next: (res) => {
+        this.isCalculating = false;
         this.finalPrice = Number(res);
         this.cdr.markForCheck();
         this.cdr.detectChanges();
       },
       error: (err) => {
+        this.isCalculating = false;
+        this.errorMessage = 'محاسبه اقساط ناموفق بود. دوباره تلاش کنید.';
+        this.cdr.markForCheck();
         console.error(err);
       }
     });
