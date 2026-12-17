@@ -17,8 +17,8 @@
 
   </div>
 
-  <div class="admin-search-pager" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 0">
-    <input type="search" aria-label="جست‌وجو" placeholder="جست‌وجوی نام…" [ngModel]="search()" (ngModelChange)="search.set($event); page.set(0)" style="padding:9px;min-width:200px;max-width:100%;border:1px solid #ddd;border-radius:8px">
+  <div class="admin-search-pager">
+    <input type="search" aria-label="جست‌وجو" placeholder="جست‌وجوی نام…" [ngModel]="search()" (ngModelChange)="search.set($event); page.set(0)">
     <span>{{ filtered().length }} مورد</span>
 
   </div>
@@ -56,11 +56,7 @@
           <button
             class="edit-btn"
             type="button"
-            (click)="openEdit(company)">
-
-            آپدیت
-
-          </button>
+            (click)="openEdit(company)">ویرایش</button>
 
           <button
             class="delete-btn"
@@ -97,7 +93,7 @@
   class="modal-backdrop"
   *ngIf="activeModal() === 'create'">
 
-  <div class="modal-container sm">
+  <div class="modal-container sm" role="dialog" aria-modal="true" aria-label="مدیریت اطلاعات">
 
     <div class="modal-header">
 
@@ -106,7 +102,7 @@
       </span>
 
       <button
-        class="close-btn"
+        class="close-btn" aria-label="بستن پنجره"
         type="button"
         (click)="closeModal()">
 
@@ -151,7 +147,7 @@
   class="modal-backdrop"
   *ngIf="activeModal() === 'edit'">
 
-  <div class="modal-container sm">
+  <div class="modal-container sm" role="dialog" aria-modal="true" aria-label="مدیریت اطلاعات">
 
     <div class="modal-header">
 
@@ -160,7 +156,7 @@
       </span>
 
       <button
-        class="close-btn"
+        class="close-btn" aria-label="بستن پنجره"
         type="button"
         (click)="closeModal()">
 
@@ -205,7 +201,7 @@
   class="modal-backdrop"
   *ngIf="activeModal() === 'delete'">
 
-  <div class="modal-container sm">
+  <div class="modal-container sm" role="dialog" aria-modal="true" aria-label="مدیریت اطلاعات">
 
     <div class="modal-header">
 
@@ -214,7 +210,7 @@
       </span>
 
       <button
-        class="close-btn"
+        class="close-btn" aria-label="بستن پنجره"
         type="button"
         (click)="closeModal()">
 
