@@ -168,3 +168,20 @@
     transform: translateX(5px);
   }
 }
+
+@media (max-width: 768px) {
+  .mobile-nav-container { --bar-height: calc(68px + env(safe-area-inset-bottom, 0px)); z-index: 990; }
+  .bottom-bar { height: var(--bar-height); background: var(--maya-bg); border-top: 1px solid var(--maya-border); box-shadow: 0 -8px 24px #0006; padding-inline: 4px; gap: 3px; }
+  .nav-item { min-width: 0; min-height: 48px; padding: 5px 2px; border: 0; background: transparent; color: var(--maya-muted); font: inherit; font-size: 10px !important; text-align: center; border-radius: 12px !important; line-height: 1.5; }
+  .gold-icon { fill: currentColor; width: 23px; height: 23px; margin-bottom: 3px; }
+  .bottom-bar .nav-item.active { background: #302719 !important; color: var(--maya-primary-light) !important; border: 1px solid var(--maya-border) !important; box-shadow: none !important; }
+  .bottom-bar .nav-item.active * { color: var(--maya-primary-light) !important; }
+  .profile-drawer { background: var(--maya-surface); border: 1px solid var(--maya-border); visibility: hidden; max-height: 65dvh; overflow-y: auto; }
+  .profile-drawer.active { bottom: var(--bar-height); visibility: visible; }
+  .drawer-header { border-color: var(--maya-border); }
+  .welcome-text { color: var(--maya-muted); }
+  .user-name { color: var(--maya-text); }
+  .dashboard-gold-btn { background: var(--maya-primary); color: var(--maya-bg) !important; }
+  .logout-link-btn { color: var(--maya-danger); }
+  .drawer-backdrop { position: fixed; inset: 0 0 var(--bar-height); background: #0009; border: 0; z-index: 9999; border-radius: 0 !important; }
+}
