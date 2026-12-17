@@ -8,6 +8,9 @@ import { apiErrorMessage } from '../../../services/api-error-message';
 import { ModelImagePickerComponent } from '../model-image-picker/model-image-picker.component';
 import { environment } from '../../../../environments/environment';
 
+interface ImageDiagnosticEntry { name:string; bytes:number; extension:string; }
+interface ImageDiagnosticSample { name:string; bytes:number; diskMs:number; url:string; }
+interface ImageDiagnostics { directoryExists:boolean; count:number; totalBytes:number; averageBytes:number; minBytes:number; maxBytes:number; over100Kb:number; over500Kb:number; over1Mb:number; formats:{extension:string;count:number;bytes:number}[]; largest:ImageDiagnosticEntry[]; samples:ImageDiagnosticSample[]; }
 interface ModelImage { id: number; name: string; imageName: string | null; }
 interface ModelCar { id: number; name: string; imageName: string | null; isReferenceApproved: boolean; tip: string | null; }
 interface CatalogCar {
@@ -46,6 +49,25 @@ interface CatalogResponse {
         <button type="button" (click)="load(); loadModels()" [disabled]="loading">↻ بروزرسانی</button>
       </header>
 
+      <div class="panel">
+        <h2>عیب‌یابی سرعت تصاویر</h2>
+        <p>گزارش فقط خواندنی حجم فایل‌ها و زمان دریافت تصاویر از مرورگر.</p>
+        <button type="button" (click)="runImageDiagnostics()" [disabled]="diagnosticsBusy">اجرای بررسی</button>
+        <p *ngIf="diagnosticsBusy" role="status">در حال بررسی…</p>
+        <p *ngIf="diagnosticsError" role="alert">{{diagnosticsError}}</p>
+        <ng-container *ngIf="diagnostics as d">
+          <p *ngIf="!d.directoryExists">مسیر ذخیره‌سازی موجود نیست.</p>
+          <div class="metrics">
+            <article><span>تعداد تصاویر</span><strong>{{d.count}}</strong></article>
+            <article><span>حجم کل (MB)</span><strong>{{d.totalBytes / 1048576 | number:'1.2-2'}}</strong></article>
+            <article><span>میانگین / حداقل / حداکثر (KB)</span><strong>{{d.averageBytes/1024 | number:'1.0-1'}} / {{d.minBytes/1024 | number:'1.0-1'}} / {{d.maxBytes/1024 | number:'1.0-1'}}</strong></article>
+            <article><span>بیش از ۱۰۰ / ۵۰۰ KB / ۱ MB</span><strong>{{d.over100Kb}} / {{d.over500Kb}} / {{d.over1Mb}}</strong></article>
+          </div>
+          <p *ngFor="let format of d.formats">{{format.extension}}: {{format.count}} فایل — {{format.bytes/1048576 | number:'1.2-2'}} MB</p>
+          <h3>۲۰ تصویر سنگین</h3><div class="table-wrap"><table><thead><tr><th>نام</th><th>حجم KB</th></tr></thead><tbody><tr *ngFor="let item of d.largest"><td>{{item.name}}</td><td>{{item.bytes/1024 | number:'1.0-1'}}</td></tr></tbody></table></div>
+          <h3>نمونه زمان خواندن دیسک و دانلود از Proxy (ms)</h3><div class="table-wrap"><table><thead><tr><th>فایل</th><th>دیسک</th><th>HTTP تا دریافت کامل</th></tr></thead><tbody><tr *ngFor="let item of d.samples"><td>{{item.name}}</td><td>{{item.diskMs | number:'1.1-1'}}</td><td>{{diagnosticsHttp[item.name] ?? '—'}}</td></tr></tbody></table></div>
+        </ng-container>
+      </div>
       <div class="panel image-panel">
         <h2>مدیریت گروهی تصاویر خودرو</h2>
         <p>مدل را انتخاب کنید تا تمام خودروهای آن مدل نمایش داده شوند. عکس اختصاصی هر خودرو را جداگانه یا یک عکس مشترک برای مدل ثبت کنید.</p>
@@ -202,6 +224,37 @@ export class CatalogComponent implements OnInit {
   get pageNumbers(): number[] {
     const start = Math.max(0, Math.min(this.page - 2, this.totalPages - 5));
     return Array.from({length: Math.min(5, this.totalPages)}, (_, index) => start + index);
+  }
+
+  diagnostics: ImageDiagnostics | null = null;
+  diagnosticsBusy = false;
+  diagnosticsError = '';
+  diagnosticsHttp: Record<string, string> = {};
+  runImageDiagnostics(): void {
+    if (this.diagnosticsBusy) return;
+    this.diagnosticsBusy = true; this.diagnosticsError = ''; this.diagnostics = null; this.diagnosticsHttp = {};
+    this.http.get<ImageDiagnostics>(environment.adminCatalogApiUrl + '/admin/image-diagnostics').subscribe({
+      next: async result => {
+        this.diagnostics = result; this.changeDetector.markForCheck();
+        try {
+          for (const sample of result.samples) {
+            const start = performance.now();
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 20000);
+            try {
+              const url = new URL(sample.url, location.origin);
+              if (url.origin !== location.origin || !url.pathname.startsWith('/images/cars/')) throw new Error('Invalid image path');
+              const response = await fetch(url.href, {cache:'no-store',signal:controller.signal});
+              if (!response.ok) throw new Error(String(response.status));
+              await response.blob();
+              this.diagnosticsHttp[sample.name] = (performance.now()-start).toFixed(1);
+            } catch { this.diagnosticsHttp[sample.name] = 'ناموفق'; }
+            finally { clearTimeout(timer); this.changeDetector.markForCheck(); }
+          }
+        } finally { this.diagnosticsBusy = false; this.changeDetector.markForCheck(); }
+      },
+      error: () => { this.diagnosticsBusy = false; this.diagnosticsError = 'دریافت گزارش ناموفق بود.'; this.changeDetector.markForCheck(); }
+    });
   }
 
   ngOnInit(): void { this.load(); this.loadModels(); }
