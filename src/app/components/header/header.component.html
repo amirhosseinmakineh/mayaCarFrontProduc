@@ -2,7 +2,7 @@
   <nav class="navbar">
     <div class="nav-container">
 
-      <div class="menu-toggle" [class.open]="menuOpen" (click)="menuOpen = !menuOpen">
+      <button type="button" class="menu-toggle" [class.open]="menuOpen" [attr.aria-expanded]="menuOpen" aria-label="منوی اصلی" (click)="menuOpen = !menuOpen">
         <svg class="icon-menu" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#c8a156" stroke-width="2">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -13,7 +13,7 @@
           <line x1="5" y1="5" x2="19" y2="19"></line>
           <line x1="19" y1="5" x2="5" y2="19"></line>
         </svg>
-      </div>
+      </button>
 
       <div class="mobile-brand">
         <div class="mobile-brand-name">MAYA KHODRO</div>
@@ -22,7 +22,7 @@
 
       <div class="nav-left-group">
 @if(!isLogin){<a class="mobile-login" routerLink="/login">ورود</a>}
-        <a class="insta-link" href="https://instagram.com/maya.khodro" target="_blank">
+        <a class="insta-link" href="https://instagram.com/maya.khodro" target="_blank" rel="noopener noreferrer">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c8a156" stroke-width="2">
             <rect x="2" y="2" width="20" height="20" rx="5"></rect>
             <path d="M16 11.37a4 4 0 1 1-7.9 1.26 4 4 0 0 1 7.9-1.26z"></path>
@@ -33,7 +33,8 @@
         <img src="/logomain.jfif" class="nav-logo" alt="logo" />
       </div>
 
-      <ul class="nav-links" [class.open]="menuOpen">
+      <button *ngIf="menuOpen" type="button" class="menu-backdrop" aria-label="بستن منو" (click)="menuOpen=false"></button>
+      <ul class="nav-links" [class.open]="menuOpen" (keydown.escape)="menuOpen=false">
         <li class="menu-header-logo">
           <img src="/logomain.jfif" width="80" alt="logo">
         </li>
@@ -45,7 +46,7 @@
 
         @if(!isLogin){
           <li><button class="auth-btn" routerLink="/register">ثبت نام</button></li>
-          <li><button class="auth-btn" routerLink="login">ورود</button></li>
+          <li><button class="auth-btn" routerLink="/login">ورود</button></li>
         }
       </ul>
       @if(familyMenu();as category){

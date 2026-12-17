@@ -247,3 +247,38 @@
 :host .navbar{background:#0A0A0A;border-bottom:1px solid #30291a}.nav-links a,.mobile-brand-name{color:#fff!important}.nav-logo,.mobile-brand-logo{border-radius:0;object-fit:contain}.auth-btn,.mobile-login{border:1px solid #D4AF57;border-radius:8px!important;color:#F2D58A!important;background:transparent;text-decoration:none;padding:6px 12px}.mobile-login{display:none}@media(max-width:768px){.nav-container{grid-template-columns:32px 1fr 64px;min-height:60px}.mobile-brand{flex-direction:row-reverse;gap:8px}.mobile-brand-name{font-size:15px;margin:0}.mobile-brand-logo{border:0}.nav-links{background:#0A0A0A}.mobile-login{display:inline-flex}.insta-link{display:none}.nav-links .auth-btn{display:inline-block}}
 
 .family-toggle{background:none;border:0;color:#d4af57;font:inherit;cursor:pointer;padding:10px}.family-mega{position:absolute;top:100%;left:5%;right:5%;z-index:1001;background:#fff;color:#171717;border:1px solid #d4af57;border-radius:16px;padding:20px;box-shadow:0 18px 48px #0004;max-height:65vh;overflow:auto}.nav-container{position:relative}.family-top{display:flex;align-items:center;gap:16px;margin-bottom:16px}.family-top strong{flex:1}.family-top button{border:0;background:none;font-size:24px;cursor:pointer}.family-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.family-grid a{display:flex;flex-direction:column;padding:12px;border-radius:10px;background:#f8f6f1;color:#171717;text-decoration:none}.family-grid a:hover{background:#f0e2bd}.family-grid small{color:#666}@media(max-width:768px){.family-mega{position:fixed;top:80px;left:8px;right:8px;max-height:70vh;z-index:9999}}
+
+/* Task 02 — shared black/gold navigation */
+:host { --primary-color: var(--maya-primary); --text-dark: var(--maya-text); --bg-white: var(--maya-bg); }
+:host .navbar { background: var(--maya-bg); border-bottom: 1px solid var(--maya-border); box-shadow: 0 8px 24px #0005; }
+.nav-container { gap: 20px; min-height: 76px; }
+.nav-links { gap: clamp(8px, 1.5vw, 24px); }
+.nav-links a, .family-toggle { color: var(--maya-text) !important; font-weight: 600; white-space: nowrap; }
+.nav-links a:hover, .nav-links a.active, .family-toggle:hover, .family-toggle[aria-expanded=true] { color: var(--maya-primary-light) !important; }
+.auth-btn, .mobile-login { border-color: var(--maya-primary); color: var(--maya-primary-light) !important; }
+.auth-btn:hover, .mobile-login:hover { background: var(--maya-primary); color: var(--maya-bg) !important; }
+.family-mega { background: var(--maya-surface); color: var(--maya-text); border-color: var(--maya-border); box-shadow: 0 20px 50px #0009; }
+.family-top strong, .family-top button { color: var(--maya-primary-light); }
+.family-top a { color: var(--maya-primary-light); }
+.family-top button, .menu-toggle { background: transparent; border: 0; color: var(--maya-primary); }
+.family-grid a { background: var(--maya-surface-raised); color: var(--maya-text); border: 1px solid var(--maya-border); }
+.family-grid a:hover { background: #352c1b; border-color: var(--maya-primary); }
+.family-grid small { color: var(--maya-muted); }
+.menu-backdrop { display: none; }
+@media(max-width: 1000px) and (min-width:769px) {
+ .nav-container { padding-inline: 12px; gap: 10px; }
+ .nav-links { gap: 6px; flex-wrap: wrap; }
+ .nav-links a, .family-toggle { font-size: .85rem; }
+}
+@media(max-width:768px) {
+ .nav-container { gap: 8px; min-height: 64px; }
+ .menu-toggle { min-width: 44px; min-height: 44px; padding: 0; }
+ .nav-links { background: var(--maya-bg); width: min(320px, 86vw); height: 100dvh; overflow-y: auto; visibility: hidden; gap: 12px; z-index: 1050; padding: 64px 18px 24px; }
+ .nav-links.open { visibility: visible; }
+ .nav-links a, .family-toggle { padding: 12px; white-space: normal; width: 100%; text-align: right; }
+ .menu-backdrop { display: block; position: fixed; inset: 0; background: #0009; z-index: 1040; border: 0; }
+ .family-mega { top: 72px; max-height: 72dvh; padding: 14px !important; }
+ .family-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+ .family-grid a { overflow-wrap: anywhere; }
+ .mobile-brand-name { color: var(--maya-primary-light) !important; }
+}
