@@ -533,3 +533,23 @@
 .car-card:hover { border-color:var(--maya-primary-dark)!important; }
 @media(max-width:760px){.card-image{height:auto}.card-body{padding:10px}.price-line strong{font-size:12px}.details-link{font-size:11px;gap:4px}.card-title-row h3{line-height:1.7}}
 @media(max-width:360px){.car-grid{grid-template-columns:1fr}}
+
+/* Task 09 — domestic market page; shared filters refined in task 11. */
+.domestic-market { color:var(--maya-text); }
+.domestic-market .cars-hero { background:radial-gradient(ellipse at 10% 15%,#4b391c,transparent 55%),var(--maya-surface); border:1px solid var(--maya-border); box-shadow:0 12px 32px #0004; flex-wrap:wrap; }
+.domestic-market .cars-hero::after { border-color:#d4af571a; pointer-events:none; }
+.domestic-market .cars-hero > div:first-child { flex:1 1 240px; min-width:0; }
+.domestic-market .cars-hero h1,.domestic-market .results-head h2,.domestic-market .filter-heading h2 { color:var(--maya-text); }
+.domestic-market .cars-hero p { color:var(--maya-muted); }
+.domestic-market .eyebrow,.domestic-market .results-kicker,.domestic-market .filter-kicker { color:var(--maya-primary-light); }
+.domestic-market .hero-mark { color:var(--maya-primary-light); background:var(--maya-bg); border:1px solid var(--maya-border); box-shadow:none; }
+.market-switch { position:relative; z-index:1; color:var(--maya-primary-light); border:1px solid var(--maya-border); padding:10px 16px; border-radius:12px; text-decoration:none; }
+.domestic-market .filter-shell,.domestic-market .loading-state,.domestic-market .empty-state { background:var(--maya-surface); border-color:var(--maya-border); box-shadow:none; color:var(--maya-muted); }
+.domestic-market .filter-field > span,.domestic-market .filter-field small { color:var(--maya-muted); }
+.domestic-market .filter-field input,.domestic-market .filter-field select { background:var(--maya-surface-raised); color:var(--maya-text); border-color:var(--maya-border); }
+.domestic-market .apply-btn,.domestic-market .reset-btn.primary { background:var(--maya-primary); color:var(--maya-bg); }
+.domestic-market .reset-btn,.domestic-market .results-count { background:var(--maya-surface-raised); color:var(--maya-primary-light); border-color:var(--maya-border); }
+.domestic-market .empty-state h3 { color:var(--maya-text); }
+.domestic-market .empty-state p { color:var(--maya-muted); }
+.list-error { color:var(--maya-danger); }
+@media(max-width:760px){.domestic-market .cars-hero{gap:12px}.domestic-market .results-head{flex-wrap:wrap;gap:10px}.domestic-market .market-switch{font-size:12px}.domestic-market .results-count{font-size:11px}}
