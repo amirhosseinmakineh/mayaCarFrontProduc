@@ -80,7 +80,7 @@ interface ScanStatus {
     </div>
 
     <nav class="tabs" aria-label="گزارش‌های اسکن">
-      <button *ngFor="let item of tabs" type="button" [class.selected]="tab === item.id" (click)="tab = item.id">{{ item.label }}</button>
+      <button *ngFor="let item of tabs" type="button" [class.selected]="tab === item.id" [attr.aria-pressed]="tab === item.id" (click)="tab = item.id">{{ item.label }}</button>
     </nav>
 
     <div class="panel" *ngIf="tab === 'overview'">
@@ -153,6 +153,8 @@ interface ScanStatus {
     @media(max-width:540px){.hero{padding:17px}.hero h1{font-size:21px}.actions{width:100%}.actions button{flex:1}.metrics{gap:8px}.metrics article{padding:12px}.metrics strong{font-size:23px}.steps{grid-template-columns:1fr}.channel span{max-width:100%}}
 
 :host{color:var(--maya-text)}.hero,.summary,.explain,.panel{background:var(--maya-surface);border-color:var(--maya-border)}.hero{background:radial-gradient(ellipse at top right,#382c18,transparent 65%),var(--maya-surface)}.eyebrow,.metrics strong,.panel h2 span{color:var(--maya-primary-light)}.hero p,.summary-head,.metrics small,.metrics span,.explain p,.hint,.channel span,footer{color:var(--maya-muted)}.metrics article,.steps div,th{background:var(--maya-surface-raised)}.steps b,.primary,.tabs button.selected{background:var(--maya-primary);color:var(--maya-bg)}button,.secondary,.tabs button{border-color:var(--maya-border);min-height:44px}.secondary,.tabs button:not(.selected){background:var(--maya-surface-raised);color:var(--maya-primary-light)}.notice,.rejection{background:var(--maya-surface-raised);color:var(--maya-danger);border:1px solid var(--maya-border)}.notice.info,.rejection small{color:var(--maya-muted)}.status{background:var(--maya-bg);color:var(--maya-success)}.status.warn{background:var(--maya-bg);color:var(--maya-primary-light)}.status.running{background:var(--maya-bg);color:#93c5fd}.pill,.bad{background:var(--maya-bg);color:var(--maya-danger)}th,td,.channel{border-color:var(--maya-border)}th{color:var(--maya-primary-light)}.rejection>div{flex-wrap:wrap}
+
+.panel .table-wrap{border:1px solid var(--maya-border);border-radius:12px}.panel table th{position:sticky;top:0}.panel table td strong{color:var(--maya-primary-light);font-variant-numeric:tabular-nums}.panel table tbody tr:nth-child(even){background:var(--maya-surface-raised)}.panel table td{overflow-wrap:anywhere}.rejection{border-inline-start:3px solid var(--maya-danger);color:var(--maya-text)}.rejection small{display:block;padding:10px;background:var(--maya-bg);border-radius:8px;overflow-wrap:anywhere}.rejection p{line-height:1.9}.panel h2{line-height:1.8}
   `]
 })
 export class TelegramManagementComponent implements OnInit {
