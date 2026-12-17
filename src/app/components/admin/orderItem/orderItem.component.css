@@ -920,3 +920,7 @@ textarea:focus { box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.16) !important; }
 .badge.pending{background:var(--maya-bg)!important;color:var(--maya-primary-light)!important;border-color:var(--maya-border)}
 .empty{background:var(--maya-surface-raised);color:var(--maya-muted)}
 @media(max-width:768px){.table tbody tr{background:var(--maya-surface-raised)!important;border-color:var(--maya-border)!important;box-shadow:none!important}.table td[data-label]::before{color:var(--maya-muted)!important}.backdrop{width:100%!important;min-height:0!important;padding:0!important}.modal{max-height:none!important}.modal-body{max-height:none!important}}
+
+/* Financial UI */
+
+:host .table-wrap{border:1px solid var(--maya-border);border-radius:14px;overflow:auto}:host .title{color:var(--maya-primary-light)}:host .btn-yes{background:var(--maya-primary)!important;color:var(--maya-bg)!important;min-height:44px}:host .btn-yes:disabled{opacity:.45;cursor:not-allowed}:host .badge{display:inline-block;padding:6px 10px;border:1px solid var(--maya-border);border-radius:999px}:host .empty{padding:24px;text-align:center}:host .table td{font-variant-numeric:tabular-nums}
