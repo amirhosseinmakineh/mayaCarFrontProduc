@@ -46,13 +46,13 @@ interface CatalogResponse {
         <button type="button" (click)="load(); loadModels()" [disabled]="loading">↻ بروزرسانی</button>
       </header>
 
-      <div class="panel" style="margin-top:18px">
+      <div class="panel image-panel">
         <h2>مدیریت گروهی تصاویر خودرو</h2>
         <p>مدل را انتخاب کنید تا تمام خودروهای آن مدل نمایش داده شوند. عکس اختصاصی هر خودرو را جداگانه یا یک عکس مشترک برای مدل ثبت کنید.</p>
         <app-model-image-picker [models]="models" [selectedModelId]="selectedModelId"
           (selectedModelIdChange)="selectModel($event)" />
         <div *ngIf="selectedModelId" style="margin:14px 0">
-          <p>عکس مشترک مدل:</p>
+          <p>عکس مشترک مدل:</p><p class="upload-hint">JPEG، PNG یا WebP؛ حداکثر ۸ مگابایت</p>
           <img *ngIf="selectedModelImage" [src]="imageUrl(selectedModelImage)" alt="عکس مدل" style="max-width:160px;max-height:120px;object-fit:contain">
           <input type="file" accept="image/jpeg,image/png,image/webp" (change)="uploadModelImage($event)" [disabled]="uploadingId !== null">
         </div>
@@ -70,7 +70,7 @@ interface CatalogResponse {
             </tbody>
           </table>
         </div>
-        <p *ngIf="imageMessage" role="status">{{ imageMessage }}</p>
+        <p *ngIf="uploadingId !== null" role="status" class="upload-status">در حال ارسال تصویر…</p><p *ngIf="imageMessage" role="status" class="upload-status">{{ imageMessage }}</p>
       </div>
 
       <div class="metrics">
@@ -165,6 +165,7 @@ interface CatalogResponse {
     .pill.warn{background:var(--maya-bg);color:var(--maya-primary-light)}
     .error{background:var(--maya-bg);color:var(--maya-danger)}
     @media(max-width:540px){form{flex-wrap:wrap}form input{flex-basis:100%}.table-wrap{max-width:100%}}
+    .image-panel{margin-top:18px}.image-panel img{display:block;background:var(--maya-bg);border:1px solid var(--maya-border);border-radius:12px;margin:8px 0}.upload-hint{color:var(--maya-muted);font-size:12px}.upload-status{padding:12px;border:1px solid var(--maya-border);border-radius:10px;overflow-wrap:anywhere}input[type=file]{max-width:100%;box-sizing:border-box}input::file-selector-button{background:var(--maya-primary);color:var(--maya-bg);border:0;border-radius:8px;padding:8px;font:inherit}
   `]
 })
 export class CatalogComponent implements OnInit {
