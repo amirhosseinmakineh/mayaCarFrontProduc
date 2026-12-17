@@ -50,3 +50,43 @@
 .model-slider{margin:18px 0 26px;min-width:0}.model-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.model-heading h3{margin:0;font-size:clamp(17px,2vw,24px);font-weight:900}.model-heading span{font-size:12px;color:#666}.slider-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}.slider-actions button{border:1px solid #D4AF57;background:white;border-radius:8px;width:34px;height:34px;cursor:pointer}.model-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;padding:2px 0 10px}.model-track .market-card{flex:0 0 calc((100% - 36px)/4);scroll-snap-align:start;min-width:0}.model-track .market-card h3{overflow-wrap:break-word;word-break:normal;line-height:1.6}.model-track .market-card img{aspect-ratio:1.65;object-fit:contain}.model-track .detail-arrow{margin-top:auto}@media(max-width:900px){.model-track .market-card{flex-basis:calc((100% - 24px)/3)}}@media(max-width:600px){.model-track .market-card{flex-basis:46%;padding:10px;text-align:right}.model-track{gap:8px}.model-track .market-card h3{font-size:14px}.model-track .market-card p{font-size:12px}.slider-actions button{width:28px;height:28px}.model-heading{flex-wrap:wrap}}
 
 .model-slider{background:#fff;border:1px solid #e8e3d8;border-radius:20px;padding:18px;margin:18px 0;box-shadow:0 6px 24px #00000008;content-visibility:auto;contain-intrinsic-size:auto 380px}.model-track{scrollbar-width:thin;scrollbar-color:#d4af57 transparent}.model-track .market-card{border-radius:14px;background:#fafafa}.slider-actions button:disabled{opacity:.35;cursor:default}.model-heading h3{color:#171717}.market-banner.foreign h2{color:#f2d58a}.market-card img{border-radius:10px}@media(max-width:600px){.model-slider{padding:10px}.model-track .market-card{flex-basis:72%}}
+
+/* Task 05: home page composition and shared dark surfaces.
+   Dedicated banner, slider and vehicle card refinements follow in tasks 06–08. */
+:host { --gold:var(--maya-primary); --dark:var(--maya-bg); --ink:var(--maya-text); --border:var(--maya-border); }
+.maya-home { background:var(--maya-bg); color:var(--maya-text); }
+.home-wrap { padding:clamp(16px,3vw,36px); }
+.market-hero { border-bottom:1px solid var(--maya-border); min-height:clamp(260px,34vw,480px); }
+.hero-copy { max-width:680px; }
+.hero-copy h1 { letter-spacing:-.04em; }
+.gold-action { background:var(--maya-primary); color:var(--maya-bg)!important; border-radius:12px; min-height:40px; }
+.outline-action { background:var(--maya-surface); color:var(--maya-primary-light)!important; border-color:var(--maya-border); border-radius:10px; }
+.market-banner { background:linear-gradient(135deg,#171717,#342a19); color:var(--maya-text); border:1px solid var(--maya-border); }
+.market-banner img { mix-blend-mode:normal; }
+.market-heading h2,.market-about h2,.market-steps h2,#faq h2 { color:var(--maya-text)!important; border-color:var(--maya-primary); }
+.market-section-new,.market-about,.market-steps,#faq { margin-top:clamp(28px,4vw,56px); }
+.market-heading { margin-bottom:18px; }
+.model-slider,.market-card,.model-track .market-card { background:var(--maya-surface)!important; border-color:var(--maya-border); }
+.model-heading h3 { color:var(--maya-text); }
+.model-heading span { color:var(--maya-muted); }
+.slider-actions button { background:var(--maya-surface-raised); color:var(--maya-primary-light); border-color:var(--maya-border); }
+.market-card .market-price,.detail-arrow { color:var(--maya-primary-light)!important; }
+.market-skeleton { background:var(--maya-surface-raised); }
+.market-about,.market-steps,#faq { background:var(--maya-surface); border:1px solid var(--maya-border); border-radius:var(--maya-radius); padding:clamp(16px,3vw,32px)!important; }
+.market-about p,#faq details p { color:var(--maya-muted); }
+.about-photo { background:var(--maya-bg); border:1px solid var(--maya-border); }
+.service-links a { background:var(--maya-surface-raised); border:1px solid var(--maya-border); border-radius:12px; padding:12px 4px; }
+.service-links b,.step-grid span { color:var(--maya-primary-light); }
+.step-grid span { background:var(--maya-bg); border-color:var(--maya-primary); }
+#faq details { background:var(--maya-surface-raised); border-color:var(--maya-border); padding:14px; }
+#faq details[open] { border-color:var(--maya-primary-dark); }
+.market-section-new > p { padding:16px; background:var(--maya-surface); border-radius:12px; color:var(--maya-muted); }
+.market-section-new > p button { background:var(--maya-primary); color:var(--maya-bg); border:0; padding:6px 12px; }
+@media(max-width:600px) {
+ .home-wrap { padding:12px; }
+ .market-about { grid-template-columns:1fr; }
+ .market-about p { font-size:13px; }
+ .step-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+ .hero-copy { width:68%; }
+ .market-heading { flex-wrap:wrap; }
+}
