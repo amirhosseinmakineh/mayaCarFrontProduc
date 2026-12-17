@@ -83,7 +83,7 @@ body {
 
 
 /* =========================
-   White & Gold UI/UX polish
+   Shared UI foundations
    Scope: visual/theme/responsive only
 ========================= */
 :root {
@@ -121,27 +121,7 @@ body {
   overflow-x: hidden;
 }
 
-body,
-body *:not(.fa):not(.fas):not(.far):not(.fab) {
-  color: var(--text-deep-gold);
-}
-
-p,
-span,
-li,
-td,
-th,
-label,
-div,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-a {
-  color: var(--text-deep-gold);
-}
+body { color: var(--maya-text); }
 
 a {
   text-decoration-color: rgba(201, 160, 61, 0.45);
@@ -616,4 +596,71 @@ td.actions {
   .sidebar-overlay {
     display: none !important;
   }
+}
+
+/* MayaKhodro design system — task 01. Shared semantic tokens. */
+:root {
+  color-scheme: dark;
+  --maya-bg: #0a0a0a;
+  --maya-surface: #171717;
+  --maya-surface-raised: #222222;
+  --maya-text: #f5f5f5;
+  --maya-muted: #bdb8ae;
+  --maya-border: #423824;
+  --maya-primary: #d4af57;
+  --maya-primary-light: #f2d58a;
+  --maya-primary-dark: #a67c32;
+  --maya-success: #86efac;
+  --maya-danger: #fca5a5;
+  --maya-radius: 16px;
+  --maya-transition: 200ms;
+  --maya-font: 'Vazirmatn', Tahoma, sans-serif;
+  --gold: var(--maya-primary);
+  --gold-light: var(--maya-primary-light);
+  --gold-dark: var(--maya-primary-dark);
+  --gold-soft: var(--maya-surface-raised);
+  --gold-border: var(--maya-border);
+  --text-deep-gold: var(--maya-text);
+  --text-muted-gold: var(--maya-muted);
+  --white-bg: var(--maya-bg);
+  --white-soft: var(--maya-surface);
+  --gray-light: var(--maya-surface-raised);
+  --gray-border: var(--maya-border);
+  --shadow-gold: 0 12px 32px rgba(0,0,0,.32);
+}
+html, body { background: var(--maya-bg) !important; color: var(--maya-text) !important; }
+button, input, select, textarea { font-family: var(--maya-font); }
+input:not([type=checkbox]):not([type=radio]), select, textarea {
+  background: var(--maya-surface) !important; color: var(--maya-text) !important;
+  border-color: var(--maya-border) !important; box-shadow: none !important;
+}
+::placeholder { color: var(--maya-muted) !important; }
+.table-container, .grid-wrapper, .card, .feature-card, .car-card, .glass-card,
+.register-card, .modal-container, .sidebar, .topbar, .top-header, .content-pane,
+.support-action, .custom-table, .data-grid, .data-table, .modal-body {
+  background: var(--maya-surface) !important; color: var(--maya-text);
+  border-color: var(--maya-border) !important;
+}
+.modal-header, .custom-table th, .data-grid th, .data-table th {
+  background: var(--maya-surface-raised) !important; color: var(--maya-primary-light) !important;
+}
+.modal-header *, .modal-body * { color: inherit; }
+.form-group label { color: var(--maya-primary-light) !important; }
+.btn-gold, .add-btn, .add-user-btn, .save-btn, .yes-btn, .addorder-btn,
+.logout-topbar-btn, .logout-sidebar-btn, .menu .active, .nav-item.active {
+  background: var(--maya-primary) !important; color: var(--maya-bg) !important;
+  border-color: var(--maya-primary) !important;
+}
+.btn-gold *, .add-btn *, .add-user-btn *, .save-btn *, .yes-btn *, .addorder-btn *,
+.logout-topbar-btn *, .logout-sidebar-btn *, .menu .active *, .nav-item.active * { color: var(--maya-bg) !important; }
+.edit-btn, .no-btn, .close-btn, .sidebar-toggle-btn, .menu-btn, .mobile-menu-btn {
+  background: var(--maya-surface-raised) !important; color: var(--maya-primary-light) !important;
+}
+.delete-btn { background: #351c1c !important; color: var(--maya-danger) !important; }
+.modal-backdrop, .sidebar-overlay, .overlay { background: rgba(0,0,0,.72) !important; }
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--maya-primary-light) !important; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
