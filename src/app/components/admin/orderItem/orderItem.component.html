@@ -8,10 +8,7 @@
         جزئیات فاکتور
       </div>
 
-      <button
-        type="button"
-        class="icon-btn">
-      </button>
+      
 
     </div>
 
@@ -20,7 +17,7 @@
       <div class="table-wrap">
 
         <div class="table-title">
-          جزئیات آیتم سفارش
+          جزئیات اقساط سفارش
         </div>
 
         <table class="table">
@@ -95,14 +92,7 @@
 
                 <span
                   class="badge"
-                  [style.background-color]="
-                    item.isConfirm
-                      ? '#28a745'
-                      : '#dc3545'
-                  "
-                  [style.color]="'#fff'"
-                  [style.padding]="'6px 10px'"
-                  [style.border-radius]="'8px'">
+                  [class.confirmed]="item.isConfirm" [class.pending]="!item.isConfirm">
 
                   {{
                     item.isConfirm
