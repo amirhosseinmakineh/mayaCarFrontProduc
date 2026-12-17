@@ -30,7 +30,11 @@ export class HomeComponent implements OnInit {
   }
 
   slide(track:HTMLElement, direction:number):void {
-    track.scrollBy({left:direction * Math.max(180,track.clientWidth * .85),behavior:'smooth'});
+    const card = track.querySelector<HTMLElement>('.market-card');
+    const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
+    const distance = card ? card.getBoundingClientRect().width + gap : track.clientWidth;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.scrollBy({left:direction * distance,behavior:reduced ? 'auto' : 'smooth'});
   }
 
   image(car:Car):string {
