@@ -6,8 +6,11 @@
 <div class="market-banners">
  @for(m of markets;track m.key){
  <a class="market-banner" [class.foreign]="m.key==='foreign'" routerLink="/carList" [queryParams]="{category:m.key}">
- <div class="banner-copy"><h2>{{m.title}}</h2><span class="gold-action">مشاهده همه ←</span></div>
+ <div class="banner-copy"><span class="banner-kicker">{{m.key==='domestic' ? 'IRANIAN CARS' : 'INTERNATIONAL CARS'}}</span><h2>{{m.title}}</h2><p>{{m.key==='domestic' ? 'مشاهده قیمت روز خودروها' : 'مشاهده مدل‌ها و شرایط خرید'}}</p><span class="gold-action">مشاهده همه ←</span></div>
+ <div class="banner-visual" aria-hidden="true">
  @if(m.cars()[0];as car){<img [src]="image(car)" (error)="recover($event)" alt="" decoding="async">}
+ @else{<img src="/assets/images/car-placeholder.svg" alt="" decoding="async">}
+ </div>
  </a>}
 </div>
 @for(m of markets;track m.key){
