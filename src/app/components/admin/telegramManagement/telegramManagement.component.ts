@@ -13,7 +13,10 @@ interface RejectedReference {
   CarId?: number; Name?: string; Year: string; Status: string; Reason: string;
   CandidatePricesBillion: number[]; AdvertisementCount: number;
 }
+interface ValidationRow { ArchiveId: number; ChannelUsername: string; TelegramMessageId: number; VehicleIndex: number; Model: string; Trim: string; Year: number | null; RawPrice: string | null; Condition: string | null; Mileage: number | null; Reason: string; }
+interface ValidationReport { Total: number; Eligible: number; ByReason: Record<string, number>; Items: ValidationRow[]; }
 interface ScanResults {
+  validationReport?: ValidationReport;
   Status?: string; ParsedCars?: number; ReferenceCount?: number;
   SavedCars?: number; ChannelErrors?: Record<string, string>;
   RejectedReferences?: RejectedReference[]; References?: ScanReference[];
@@ -108,6 +111,22 @@ interface ScanStatus {
         <tbody><tr *ngFor="let item of references"><td>{{ item.CompanyName || '—' }}</td><td>{{ item.CarName || item.Name }}</td><td>{{ item.ModelName || '—' }}</td><td>{{ item.TipName || '—' }}</td><td>{{ item.Year }}</td><td>{{ item.AdvertisementCount ?? '—' }}</td><td><strong>{{ item.ReferencePriceBillion }}</strong></td><td>{{ (item.ComparedPricesBillion ?? []).join('، ') || '—' }}</td></tr></tbody></table></div>
     </div>
 
+    <div class="panel" *ngIf="tab === 'validation'">
+      <h2>گزارش اعتبارسنجی پیش از مقایسه</h2>
+      <p *ngIf="!results?.validationReport">پس از اجرای اسکن با نسخه جدید، گزارش نمایش داده می‌شود.</p>
+      <ng-container *ngIf="results?.validationReport as report">
+        <p>کل: {{ report.Total }} | مجاز: {{ report.Eligible }} | کنار گذاشته‌شده: {{ report.Total - report.Eligible }}</p>
+        <button class="secondary" type="button" (click)="downloadValidation()">دانلود گزارش اعتبارسنجی JSON</button>
+        <div *ngFor="let entry of report.ByReason | keyvalue"><button class="secondary" type="button" (click)="validationReason = entry.key; validationPage = 0">{{ entry.key }}: {{ entry.value }}</button></div>
+        <button class="secondary" type="button" (click)="validationReason = ''; validationPage = 0">همه موارد</button>
+        <p>فیلتر: {{ validationReason || 'همه' }}</p>
+        <div style="overflow:auto"><table><thead><tr><th>پیام</th><th>خودرو</th><th>سال</th><th>قیمت خام</th><th>کارکرد</th><th>دلیل</th></tr></thead><tbody>
+          <tr *ngFor="let item of validationRows.slice(validationPage * 50, (validationPage + 1) * 50)"><td><a [href]="'https://t.me/' + item.ChannelUsername + '/' + item.TelegramMessageId" target="_blank" rel="noopener noreferrer">{{ item.ChannelUsername }}/{{ item.TelegramMessageId }}</a></td><td>{{ item.Model }} {{ item.Trim }}</td><td>{{ item.Year ?? '—' }}</td><td>{{ item.RawPrice ?? '—' }}</td><td>{{ item.Condition }} / {{ item.Mileage ?? '—' }}</td><td>{{ item.Reason }}</td></tr>
+        </tbody></table></div>
+        <button class="secondary" (click)="validationPage = validationPage - 1" [disabled]="validationPage === 0">قبلی</button>
+        <button class="secondary" (click)="validationPage = validationPage + 1" [disabled]="(validationPage + 1) * 50 >= validationRows.length">بعدی</button>
+      </ng-container>
+    </div>
     <div class="panel" *ngIf="tab === 'rejected'">
       <h2>گروه‌های قیمت ردشده <span>({{ rejected.length }})</span></h2>
       <p *ngIf="!results">جزئیات رد قیمت در پاسخ API موجود نیست.</p>
@@ -175,12 +194,13 @@ export class TelegramManagementComponent implements OnInit {
   private referenceRequest?: Subscription;
   scan: ScanStatus | null = null;
   results: ScanResults | null = null;
-  tab: 'overview' | 'approved' | 'rejected' | 'channels' = 'overview';
-  readonly tabs: ReadonlyArray<{ id: 'overview' | 'approved' | 'rejected' | 'channels'; label: string }> = [
+  tab: 'overview' | 'approved' | 'rejected' | 'channels' | 'validation' = 'overview';
+  readonly tabs: ReadonlyArray<{ id: 'overview' | 'approved' | 'rejected' | 'channels' | 'validation'; label: string }> = [
     { id: 'overview', label: 'نمای کلی' },
     { id: 'approved', label: 'مراجع تأییدشده' },
     { id: 'rejected', label: 'قیمت‌های ردشده' },
-    { id: 'channels', label: 'وضعیت کانال‌ها' }
+    { id: 'channels', label: 'وضعیت کانال‌ها' },
+    { id: 'validation', label: 'گزارش اعتبارسنجی' }
   ];
 
   ngOnInit(): void { this.refresh(); }
@@ -200,6 +220,21 @@ export class TelegramManagementComponent implements OnInit {
     return Object.entries(errors).map(([name, reason]) => ({ name, reason }));
   }
 
+  validationReason = '';
+  validationPage = 0;
+  get validationRows(): ValidationRow[] {
+    const rows = this.results?.validationReport?.Items ?? [];
+    return this.validationReason ? rows.filter(x => x.Reason === this.validationReason) : rows;
+  }
+  downloadValidation(): void {
+    const report = this.results?.validationReport;
+    if (!report || typeof document === 'undefined') return;
+    const url = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], {type:'application/json;charset=utf-8'}));
+    const anchor = document.createElement('a');
+    anchor.href = url; anchor.download = 'telegram-validation-' + new Date().toISOString().replace(/[:.]/g,'-') + '.json';
+    document.body.appendChild(anchor);
+    try { anchor.click(); } finally { anchor.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); }
+  }
   downloadReport(): void {
     if (typeof document === 'undefined' || this.exporting) return;
     this.exporting=true;this.detailsError='';
