@@ -1,4 +1,4 @@
-<div *ngIf="isLoading" class="loader" role="status">در حال دریافت اطلاعات خودرو...</div>
+<div *ngIf="isLoading" class="loader" role="status"><div class="maya-skeleton-grid" aria-hidden="true"><div class="maya-skeleton"></div></div>در حال دریافت اطلاعات خودرو...</div>
 <div *ngIf="!isLoading && !car" class="loader" role="alert">اطلاعات خودرو در دسترس نیست.</div>
 <main class="details-container" dir="rtl" *ngIf="!isLoading && car">
   <section class="car-hero">
