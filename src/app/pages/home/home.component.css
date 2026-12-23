@@ -28,6 +28,8 @@
 .market-card h3{font-size:clamp(12px,1.8vw,22px);font-weight:800;overflow-wrap:anywhere}
 .market-card p{font-size:clamp(10px,1.4vw,16px)}
 .market-card .market-price{color:#80601f;font-weight:800}
+.market-card .card-gearbox{display:inline-flex;align-self:flex-start;border-radius:20px;padding:3px 10px;border:1px solid #D4AF57;color:#80601f;font-weight:700;font-size:12px;margin:2px 0}
+.market-card .card-gearbox.unconfirmed{border-color:#b9b9b9;color:#737373}
 .detail-arrow{align-self:flex-end;font-size:22px;color:#A67C32!important}
 .purchase{margin-top:auto;font-size:clamp(10px,1.4vw,16px);padding:7px 3px}
 .market-skeleton{min-height:160px;background:#e9e9e9;border-radius:12px}
