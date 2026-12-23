@@ -29,6 +29,17 @@ export class HomeComponent implements OnInit {
     });
   }
 
+  gearboxLabel(car: Car): string {
+    // Only show a transmission that is explicitly present in the API identity.
+    // Codes such as V4 do not, on their own, prove the gearbox.
+    const identity = [car.name, car.tipName].filter(Boolean).join(' ')
+      .replace(/ي/g, 'ی').replace(/ك/g, 'ک').toLowerCase();
+    const automatic = /(?:^|\s)(?:اتومات(?:یک)?|اتو|cvt|dct|automatic|at)(?=\s|$)/i.test(identity);
+    const manual = /(?:^|\s)(?:دنده(?:\s*ای)?|دستی|manual|mt)(?=\s|$)/i.test(identity);
+    if (automatic === manual) return 'گیربکس نامشخص';
+    return automatic ? 'اتوماتیک' : 'دنده‌ای';
+  }
+
   slide(track:HTMLElement, direction:number):void {
     const card = track.querySelector<HTMLElement>('.market-card');
     const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;

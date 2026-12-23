@@ -1,28 +1,23 @@
-/* tslint:disable:no-unused-variable */
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
-import { By } from '@angular/platform-browser';
-import { DebugElement } from '@angular/core';
-
 import { HomeComponent } from './home.component';
+import { Car } from '../../models/car/car';
 
-describe('HomeComponent', () => {
-  let component: HomeComponent;
-  let fixture: ComponentFixture<HomeComponent>;
+describe('HomeComponent gearbox evidence', () => {
+  const label = (name: string, tipName = '') =>
+    HomeComponent.prototype.gearboxLabel({ id: 1, name, tipName } as Car);
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [ HomeComponent ]
-    })
-    .compileComponents();
-  }));
-
-  beforeEach(() => {
-    fixture = TestBed.createComponent(HomeComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+  it('identifies an explicitly automatic Tara', () => {
+    expect(label('تارا v4 اتوماتیک')).toBe('اتوماتیک');
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('identifies an explicitly manual Tara', () => {
+    expect(label('تارا v4', 'دنده ای')).toBe('دنده‌ای');
+  });
+
+  it('does not infer gearbox from V4 trim code', () => {
+    expect(label('تارا v4')).toBe('گیربکس نامشخص');
+  });
+
+  it('does not guess when automatic and manual evidence conflict', () => {
+    expect(label('تارا v4 اتومات دنده')).toBe('گیربکس نامشخص');
   });
 });
