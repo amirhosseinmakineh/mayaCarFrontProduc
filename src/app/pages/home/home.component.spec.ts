@@ -1,3 +1,7 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { of } from 'rxjs';
+import { CarService, CarFamily } from '../../services/car/car.service';
 import { HomeComponent } from './home.component';
 import { Car } from '../../models/car/car';
 
@@ -19,5 +23,75 @@ describe('HomeComponent gearbox evidence', () => {
 
   it('does not guess when automatic and manual evidence conflict', () => {
     expect(label('تارا v4 اتومات دنده')).toBe('گیربکس نامشخص');
+  });
+});
+
+describe('HomeComponent market price cards', () => {
+  let fixture: ComponentFixture<HomeComponent>;
+  const domestic: CarFamily[] = [{
+    companyId: 1, company: 'ایران خودرو', title: 'تارا', modelIds: [1], count: 1,
+    cars: [{ id: 1, name: 'تارا', marketPrice: 1250000000 }]
+  }];
+  const foreign: CarFamily[] = [{
+    companyId: 2, company: 'بهمن موتور', title: 'فیدلیتی', modelIds: [2], count: 5,
+    cars: [
+      { id: 2, name: 'فیدلیتی پرایم', marketPrice: 2500000000, price: 2400000000 },
+      { id: 3, name: 'فیدلیتی پرستیژ', price: 3200000000 },
+      { id: 4, name: 'فیدلیتی بدون قیمت' },
+      { id: 5, name: 'فیدلیتی قیمت صفر', marketPrice: 0 },
+      { id: 6, name: 'فیدلیتی قیمت نامعتبر', marketPrice: -1 }
+    ]
+  }];
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [HomeComponent],
+      providers: [
+        provideRouter([]),
+        { provide: CarService, useValue: {
+          getFamilies: (category: 'domestic' | 'foreign') => of(category === 'domestic' ? domestic : foreign)
+        }}
+      ]
+    }).compileComponents();
+    fixture = TestBed.createComponent(HomeComponent);
+    fixture.componentInstance.markets.forEach(market => fixture.componentInstance.load(market));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+  });
+
+  function card(name: string): HTMLElement {
+    const element = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>('.market-card'))
+      .find(item => item.querySelector('h3')?.textContent?.trim() === name);
+    if (!element) throw new Error('Card not rendered: ' + name);
+    return element;
+  }
+
+  it('renders the foreign market price rather than hiding it behind the contact link', () => {
+    const element = card('فیدلیتی پرایم');
+    expect(element.querySelector('.market-price')?.textContent).toContain('2,500,000,000 تومان');
+    expect(element.querySelector('.market-price')?.textContent).not.toContain('2,400,000,000');
+    expect(element.querySelector('.purchase')?.getAttribute('href')).toBe('/contact-us');
+  });
+
+  it('uses the legacy price when the foreign marketPrice is absent', () => {
+    expect(card('فیدلیتی پرستیژ').querySelector('.market-price')?.textContent).toContain('3,200,000,000 تومان');
+  });
+
+  it('shows an unavailable price instead of a fabricated amount for missing, zero, or negative prices', () => {
+    for (const name of ['فیدلیتی بدون قیمت', 'فیدلیتی قیمت صفر', 'فیدلیتی قیمت نامعتبر']) {
+      const element = card(name);
+      const price = element.querySelector('.market-price')?.textContent;
+      expect(price).toContain('قیمت اعلام نشده');
+      expect(price).not.toContain('تومان');
+      expect(element.querySelector('.purchase')).not.toBeNull();
+    }
+  });
+
+  it('continues displaying domestic prices and the details link', () => {
+    const element = card('تارا');
+    expect(element.querySelector('.market-price')?.textContent).toContain('1,250,000,000 تومان');
+    expect(element.querySelector('.detail-arrow')?.getAttribute('href')).toBe('/carDetail/1');
+    expect(element.querySelector('.purchase')).toBeNull();
   });
 });

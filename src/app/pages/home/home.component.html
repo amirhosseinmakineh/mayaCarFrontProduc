@@ -6,7 +6,7 @@
 <div class="market-banners">
  @for(m of markets;track m.key){
  <a class="market-banner" [class.foreign]="m.key==='foreign'" routerLink="/carList" [queryParams]="{category:m.key}">
- <div class="banner-copy"><span class="banner-kicker">{{m.key==='domestic' ? 'IRANIAN CARS' : 'INTERNATIONAL CARS'}}</span><h2>{{m.title}}</h2><p>{{m.key==='domestic' ? 'مشاهده قیمت روز خودروها' : 'مشاهده مدل‌ها و شرایط خرید'}}</p><span class="gold-action">مشاهده همه ←</span></div>
+ <div class="banner-copy"><span class="banner-kicker">{{m.key==='domestic' ? 'IRANIAN CARS' : 'INTERNATIONAL CARS'}}</span><h2>{{m.title}}</h2><p>{{m.key==='domestic' ? 'مشاهده قیمت روز خودروها' : 'مشاهده قیمت روز و شرایط خرید'}}</p><span class="gold-action">مشاهده همه ←</span></div>
  <div class="banner-visual" aria-hidden="true">
  @if(m.cars()[0];as car){<img [src]="image(car)" (error)="recover($event)" alt="" decoding="async">}
  @else{<img src="/assets/images/car-placeholder.svg" alt="" decoding="async">}
@@ -28,7 +28,8 @@
  <a [routerLink]="['/carDetail',car.id]"><img [src]="image(car)" [alt]="car.name" (error)="recover($event)" loading="lazy" decoding="async" width="330" height="200"><h3>{{car.name}}</h3></a>
  <p class="card-year">سال مدل: {{car.startDate || 'اعلام نشده'}}</p>
  <p class="card-gearbox" [class.unconfirmed]="gearboxLabel(car)==='گیربکس نامشخص'">گیربکس: {{gearboxLabel(car)}}</p>
- @if(m.key==='domestic'){<p class="market-price"><span class="price-caption">قیمت بازار</span>{{(car.marketPrice ?? car.price ?? 0)>0 ? ((car.marketPrice ?? car.price ?? 0)|number:'1.0-0') + ' تومان' : 'قیمت اعلام نشده'}}</p><a class="detail-arrow" [routerLink]="['/carDetail',car.id]" aria-label="جزئیات خودرو">مشاهده جزئیات ←</a>}
+ <p class="market-price"><span class="price-caption">قیمت بازار</span>{{(car.marketPrice ?? car.price ?? 0)>0 ? ((car.marketPrice ?? car.price ?? 0)|number:'1.0-0') + ' تومان' : 'قیمت اعلام نشده'}}</p>
+ @if(m.key==='domestic'){<a class="detail-arrow" [routerLink]="['/carDetail',car.id]" aria-label="جزئیات خودرو">مشاهده جزئیات ←</a>}
  @else{<a class="gold-action purchase" routerLink="/contact-us">تماس برای خرید ☎</a>}
  </article>}</div></div>}}
 </section>}
