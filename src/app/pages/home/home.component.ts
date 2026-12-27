@@ -30,8 +30,15 @@ export class HomeComponent implements OnInit {
   }
 
   gearboxLabel(car: Car): string {
-    // Only show a transmission that is explicitly present in the API identity.
-    // Codes such as V4 do not, on their own, prove the gearbox.
+    // The scan's structured evidence is authoritative, including explicit Unknown.
+    switch (car.transmission) {
+      case 'Automatic': return 'اتوماتیک';
+      case 'Manual': return 'دنده‌ای';
+      case 'SingleSpeed': return 'تک‌سرعته برقی';
+      case 'Unknown': return 'گیربکس نامشخص';
+    }
+    // Backward compatibility for responses generated before 21.5.
+    // Codes such as V4 do not prove the gearbox.
     const identity = [car.name, car.tipName].filter(Boolean).join(' ')
       .replace(/ي/g, 'ی').replace(/ك/g, 'ک').toLowerCase();
     const automatic = /(?:^|\s)(?:اتومات(?:یک)?|اتو|cvt|dct|automatic|at)(?=\s|$)/i.test(identity);
