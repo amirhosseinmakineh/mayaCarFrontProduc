@@ -91,6 +91,8 @@
           <span class="tip-badge" *ngIf="car.startDate">سال ساخت: {{ car.startDate }}</span>
         </div>
 
+        <p class="body-color" *ngIf="car.color">رنگ بدنه: <strong>{{ car.colorSource === 'MultipleColors' && car.availableColors?.length ? car.availableColors?.join('، ') : car.color }}</strong></p>
+
         <div class="price-list">
           <div class="price-line">
             <span>قیمت بازار</span>
