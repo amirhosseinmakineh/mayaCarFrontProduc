@@ -17,7 +17,7 @@ describe('CarListComponent vehicle images', () => {
         {
           provide: CarService,
           useValue: {
-            getAllCarsWithFilter: () => of({ items: [{ id: 1, name: 'پژو ۲۰۷', imageName: photoPath }] }),
+            getAllCarsWithFilter: () => of({ items: [{ id: 1, name: 'پژو ۲۰۷', imageName: photoPath, color: 'سفید', colorSource: 'DefaultWhite' }] }),
             getReferenceFilters: () => of({ companies: [], models: [] }),
           },
         },
@@ -27,6 +27,11 @@ describe('CarListComponent vehicle images', () => {
     const fixture = TestBed.createComponent(CarListComponent);
     fixture.detectChanges();
     photo = fixture.nativeElement.querySelector('.card-image img');
+  });
+
+  it('shows the saved body color in the vehicle card', () => {
+    expect(photo.closest('.car-card')?.textContent).toContain('رنگ بدنه:');
+    expect(photo.closest('.car-card')?.textContent).toContain('سفید');
   });
 
   it('starts loading the card image without waiting for the viewport', () => {
