@@ -26,6 +26,7 @@
     <div class="spec-item"><label>تیپ</label><span>{{car.tipName || 'اعلام نشده'}}</span></div>
     <div class="spec-item"><label>مدل</label><span>{{car.carModeName || 'اعلام نشده'}}</span></div>
     <div class="spec-item"><label>سال ساخت</label><span>{{car.startDate || 'اعلام نشده'}}</span></div>
+    <div class="spec-item" *ngIf="car.color"><label>رنگ بدنه</label><span>{{ car.colorSource === 'MultipleColors' && car.availableColors?.length ? car.availableColors?.join('، ') : car.color }}</span></div>
   </section>
   <footer class="action-footer">
     <div><h2>مشاوره خرید خودرو</h2><p>برای دریافت اطلاعات بیشتر با کارشناسان تماس بگیرید.</p></div>
