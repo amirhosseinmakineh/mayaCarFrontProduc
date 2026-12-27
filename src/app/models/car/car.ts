@@ -6,6 +6,9 @@ export interface Car {
   tipName?: string;
   transmission?: 'Automatic' | 'Manual' | 'SingleSpeed' | 'Unknown' | null;
   transmissionSource?: 'ArchiveEvidence' | 'ModelSpecification' | 'Conflict' | 'Unknown' | null;
+  color?: string | null;
+  colorSource?: 'ArchiveEvidence' | 'MultipleColors' | 'DefaultWhite' | null;
+  availableColors?: string[] | null;
   carModeName?: string;
   company?: string;
   companyName?: string;
