@@ -8,6 +8,7 @@ import { CarListComponent } from './carList.component';
 describe('CarListComponent vehicle images', () => {
   const photoPath = '/images/cars/car-1.jpg';
   let photo: HTMLImageElement;
+  let fixture: any;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -24,7 +25,7 @@ describe('CarListComponent vehicle images', () => {
       ],
     });
 
-    const fixture = TestBed.createComponent(CarListComponent);
+    fixture = TestBed.createComponent(CarListComponent);
     fixture.detectChanges();
     photo = fixture.nativeElement.querySelector('.card-image img');
   });
@@ -32,6 +33,16 @@ describe('CarListComponent vehicle images', () => {
   it('shows the saved body color in the vehicle card', () => {
     expect(photo.closest('.car-card')?.textContent).toContain('رنگ بدنه:');
     expect(photo.closest('.car-card')?.textContent).toContain('سفید');
+  });
+
+  it('lists every observed body color instead of choosing one arbitrarily', () => {
+    fixture.componentInstance.cars.set([{
+      id: 2, name: 'مزدا EZ60', color: 'چند رنگ', colorSource: 'MultipleColors',
+      availableColors: ['بادمجانی', 'سفید']
+    }]);
+    fixture.detectChanges();
+    const card = fixture.nativeElement.querySelector('.car-card');
+    expect(card.textContent).toContain('بادمجانی، سفید');
   });
 
   it('starts loading the card image without waiting for the viewport', () => {
