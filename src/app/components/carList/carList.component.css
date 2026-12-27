@@ -579,3 +579,7 @@
 @media(max-width:1000px){.cars-page .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.filter-toggle{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;font:inherit;font-size:12px}.cars-page .filter-grid:not(.mobile-open){display:none}.cars-page .filter-heading{margin-bottom:0}.cars-page .filter-grid.mobile-open{margin-top:16px}.pagination-bar{gap:6px;padding:10px}.pagination-bar button{padding:8px;font-size:11px}.page-indicator{font-size:11px}}
 @media(max-width:360px){.cars-page .filter-grid{grid-template-columns:1fr}}
+
+/* Body colors are sourced from the reference archive, separate from the technical trim. */
+.cars-page .body-color{margin:8px 0 12px;color:var(--maya-muted);font-size:12px;line-height:1.9;overflow-wrap:anywhere}
+.cars-page .body-color strong{color:var(--maya-text);font-weight:700}
