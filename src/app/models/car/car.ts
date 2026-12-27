@@ -4,6 +4,9 @@ export interface Car {
   tipId?: number | null;
   companyId?: number | null;
   tipName?: string;
+  condition?: 'Zero' | 'Used' | 'Unknown' | null;
+  minMileage?: number | null;
+  maxMileage?: number | null;
   transmission?: 'Automatic' | 'Manual' | 'SingleSpeed' | 'Unknown' | null;
   transmissionSource?: 'ArchiveEvidence' | 'ModelSpecification' | 'Conflict' | 'Unknown' | null;
   color?: string | null;

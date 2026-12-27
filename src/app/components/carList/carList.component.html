@@ -91,6 +91,8 @@
           <span class="tip-badge" *ngIf="car.startDate">سال ساخت: {{ car.startDate }}</span>
         </div>
 
+        <p class="car-condition">وضعیت: <strong>{{ conditionLabel(car) }}</strong></p>
+        <p class="car-mileage" *ngIf="mileageLabel(car) as mileage">کارکرد گزارش‌شده: {{ mileage }}</p>
         <p class="body-color" *ngIf="car.color">رنگ بدنه: <strong>{{ car.colorSource === 'MultipleColors' && car.availableColors?.length ? car.availableColors?.join('، ') : car.color }}</strong></p>
 
         <div class="price-list">

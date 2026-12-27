@@ -1,3 +1,4 @@
+import { conditionLabel } from '../../models/car/condition-label';
 import { Component, inject, OnInit, DestroyRef, signal, afterNextRender } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -9,6 +10,7 @@ interface ModelSlider { modelIds:number[]; key: string; modelId?: number; compan
 
 @Component({selector:'app-home',templateUrl:'./home.component.html',styleUrls:['./home.component.css'],standalone:true,imports:[CommonModule,RouterLink]})
 export class HomeComponent implements OnInit {
+  readonly conditionLabel = conditionLabel;
   private readonly service = inject(CarService);
   private readonly destroyRef = inject(DestroyRef);
   readonly markets = [

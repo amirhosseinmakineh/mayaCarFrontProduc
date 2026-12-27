@@ -40,12 +40,12 @@ describe('HomeComponent market price cards', () => {
   let fixture: ComponentFixture<HomeComponent>;
   const domestic: CarFamily[] = [{
     companyId: 1, company: 'ایران خودرو', title: 'تارا', modelIds: [1], count: 1,
-    cars: [{ id: 1, name: 'تارا', marketPrice: 1250000000 }]
+    cars: [{ id: 1, name: 'تارا', condition: 'Zero', marketPrice: 1250000000 }]
   }];
   const foreign: CarFamily[] = [{
     companyId: 2, company: 'بهمن موتور', title: 'فیدلیتی', modelIds: [2], count: 5,
     cars: [
-      { id: 2, name: 'فیدلیتی پرایم', transmission: 'Automatic', marketPrice: 2500000000, price: 2400000000 },
+      { id: 2, name: 'فیدلیتی پرایم', condition: 'Used', transmission: 'Automatic', marketPrice: 2500000000, price: 2400000000 },
       { id: 3, name: 'فیدلیتی پرستیژ', price: 3200000000 },
       { id: 4, name: 'فیدلیتی بدون قیمت' },
       { id: 5, name: 'فیدلیتی قیمت صفر', marketPrice: 0 },
@@ -83,6 +83,12 @@ describe('HomeComponent market price cards', () => {
     expect(element.querySelector('.market-price')?.textContent).toContain('2,500,000,000 تومان');
     expect(element.querySelector('.market-price')?.textContent).not.toContain('2,400,000,000');
     expect(element.querySelector('.purchase')?.getAttribute('href')).toBe('/contact-us');
+  });
+
+  it('shows zero, used and unknown conditions without guessing from vehicle names', () => {
+    expect(card('تارا').querySelector('.card-condition')?.textContent).toContain('صفر');
+    expect(card('فیدلیتی پرایم').querySelector('.card-condition')?.textContent).toContain('کارکرده');
+    expect(card('فیدلیتی پرستیژ').querySelector('.card-condition')?.textContent).toContain('نامشخص');
   });
 
   it('uses the legacy price when the foreign marketPrice is absent', () => {
