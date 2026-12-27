@@ -1,3 +1,4 @@
+import { conditionLabel, mileageLabel } from '../../models/car/condition-label';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -21,6 +22,8 @@ const vehicleImagePlaceholder = '/assets/images/car-placeholder.svg';
   imports: [FormsModule, CommonModule, RouterLink, ThousandSeparatorPipe]
 })
 export class CarListComponent implements OnInit, OnDestroy {
+  readonly conditionLabel = conditionLabel;
+  readonly mileageLabel = mileageLabel;
   private readonly carService = inject(CarService);
 
   private readonly route = inject(ActivatedRoute, { optional: true });
