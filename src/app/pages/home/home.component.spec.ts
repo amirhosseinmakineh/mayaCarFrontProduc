@@ -9,6 +9,16 @@ describe('HomeComponent gearbox evidence', () => {
   const label = (name: string, tipName = '') =>
     HomeComponent.prototype.gearboxLabel({ id: 1, name, tipName } as Car);
 
+  it('uses the API gearbox when the public name has no gearbox marker', () => {
+    expect(HomeComponent.prototype.gearboxLabel({ id: 1, name: 'آریزو 8', transmission: 'Automatic' })).toBe('اتوماتیک');
+    expect(HomeComponent.prototype.gearboxLabel({ id: 1, name: 'کی ام سی T8', transmission: 'Manual' })).toBe('دنده‌ای');
+    expect(HomeComponent.prototype.gearboxLabel({ id: 1, name: 'فونیکس FX برقی', transmission: 'SingleSpeed' })).toBe('تک‌سرعته برقی');
+  });
+
+  it('does not override an authoritative unknown with a name heuristic', () => {
+    expect(HomeComponent.prototype.gearboxLabel({ id: 1, name: 'النترا اتوماتیک', transmission: 'Unknown', transmissionSource: 'Conflict' })).toBe('گیربکس نامشخص');
+  });
+
   it('identifies an explicitly automatic Tara', () => {
     expect(label('تارا v4 اتوماتیک')).toBe('اتوماتیک');
   });
@@ -35,7 +45,7 @@ describe('HomeComponent market price cards', () => {
   const foreign: CarFamily[] = [{
     companyId: 2, company: 'بهمن موتور', title: 'فیدلیتی', modelIds: [2], count: 5,
     cars: [
-      { id: 2, name: 'فیدلیتی پرایم', marketPrice: 2500000000, price: 2400000000 },
+      { id: 2, name: 'فیدلیتی پرایم', transmission: 'Automatic', marketPrice: 2500000000, price: 2400000000 },
       { id: 3, name: 'فیدلیتی پرستیژ', price: 3200000000 },
       { id: 4, name: 'فیدلیتی بدون قیمت' },
       { id: 5, name: 'فیدلیتی قیمت صفر', marketPrice: 0 },
@@ -69,6 +79,7 @@ describe('HomeComponent market price cards', () => {
 
   it('renders the foreign market price rather than hiding it behind the contact link', () => {
     const element = card('فیدلیتی پرایم');
+    expect(element.querySelector('.card-gearbox')?.textContent).toContain('اتوماتیک');
     expect(element.querySelector('.market-price')?.textContent).toContain('2,500,000,000 تومان');
     expect(element.querySelector('.market-price')?.textContent).not.toContain('2,400,000,000');
     expect(element.querySelector('.purchase')?.getAttribute('href')).toBe('/contact-us');
