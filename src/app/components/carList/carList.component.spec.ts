@@ -69,7 +69,7 @@ describe('CarListComponent vehicle images', () => {
 
   it('uses the exact same card and fields in the list and homepage (including foreign action)', () => {
     const car: Car = {
-      id: 8, name: 'مزدا EZ60 گلها سند آماده', startDate: '2026', companyName: 'مزدا',
+      id: 8, name: 'مزدا EZ60 گلها سنداماده فعال', startDate: '2026', companyName: 'مزدا',
       marketPrice: 5550000000, condition: 'Used', transmission: 'Automatic',
       availableColors: ['سفید', 'مشکی'], minMileage: 10000, maxMileage: 20000,
       imageName: photoPath
@@ -93,19 +93,20 @@ describe('CarListComponent vehicle images', () => {
     expect(listCard.textContent?.trim()).toEqual(homeCard.textContent?.trim());
     expect(listCard.querySelector('h3')?.textContent?.trim()).toBe('مزدا EZ60');
     expect(listCard.textContent).not.toContain('گلها');
-    expect(listCard.textContent).not.toContain('سند آماده');
+    expect(listCard.textContent).not.toContain('سنداماده');
+    expect(listCard.textContent).not.toContain('فعال');
     expect(listCard.querySelector('.purchase')?.getAttribute('href')).toBe('/contact-us');
     expect(homeCard.querySelector('.purchase')?.getAttribute('href')).toBe('/contact-us');
     expect(listCard.querySelector('.detail-arrow')).toBeNull();
-    expect(car.name).toBe('مزدا EZ60 گلها سند آماده');
+    expect(car.name).toBe('مزدا EZ60 گلها سنداماده فعال');
   });
 
-  it('shows missing color as unknown and does not infer a gearbox from a trim code', () => {
+  it('shows default white when color is missing without inferring gearbox from a trim code', () => {
     fixture.componentInstance.cars.set([{ id: 9, name: 'تارا V4' }]);
     fixture.detectChanges();
     const card = fixture.nativeElement.querySelector('.market-card');
-    expect(card.querySelector('.card-color')?.textContent).toContain('اعلام نشده');
-    expect(card.querySelector('.card-color')?.textContent).not.toContain('سفید');
+    expect(card.querySelector('.card-color')?.textContent).toContain('سفید');
+    expect(card.querySelector('.card-color')?.textContent).not.toContain('اعلام نشده');
     expect(card.querySelector('.card-gearbox')?.textContent).toContain('نامشخص');
   });
 
