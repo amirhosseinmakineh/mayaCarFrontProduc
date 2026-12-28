@@ -6,6 +6,7 @@
     "src/app/components/admin/carManagment/carManagment.component.spec.ts",
     "src/app/components/carList/carList.component.spec.ts",
     "src/app/services/car/car.service.spec.ts",
-    "src/app/pages/home/home.component.spec.ts"
+    "src/app/pages/home/home.component.spec.ts",
+    "src/app/components/admin/telegramManagement/telegramManagement.component.spec.ts"
   ]
 }
