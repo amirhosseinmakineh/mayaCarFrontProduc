@@ -6,6 +6,7 @@ import { Subscription } from 'rxjs';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { Car } from '../../models/car/car';
+import { cleanVehicleLabel } from '../../models/car/vehicle-display';
 import { CarFilter } from '../../models/car/carFilter';
 import { Company } from '../../models/company/companyName';
 import { CarService } from '../../services/car/car.service';
@@ -18,6 +19,7 @@ import { CarService } from '../../services/car/car.service';
   imports: [FormsModule, CommonModule, RouterLink, VehicleCardComponent]
 })
 export class CarListComponent implements OnInit, OnDestroy {
+  readonly cleanVehicleLabel = cleanVehicleLabel;
   private readonly carService = inject(CarService);
 
   private readonly route = inject(ActivatedRoute, { optional: true });

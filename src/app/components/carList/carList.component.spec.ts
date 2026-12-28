@@ -101,6 +101,37 @@ describe('CarListComponent vehicle images', () => {
     expect(car.name).toBe('مزدا EZ60 گلها سنداماده فعال');
   });
 
+  it('cleans production names consistently without merging independent records or changing prices', () => {
+    const cars: Car[] = [
+      { id: 11, name: 'جک t9 سر کاپوت لیسه جزیی', marketPrice: 8800000000, startDate: '2024' },
+      { id: 12, name: 'جک t9 با لوازم', marketPrice: 9350000000, startDate: '2025' },
+      { id: 13, name: 'نیسان دوگانه exخاکستری', color: 'سفید', colorSource: 'DefaultWhite' }
+    ];
+    fixture.componentInstance.category = 'foreign';
+    fixture.componentInstance.cars.set(cars);
+    fixture.componentInstance.modelList.set([{ id: 10, name: 'جک t9 با لوازم' }]);
+    fixture.detectChanges();
+    const cardList = (element: HTMLElement) => Array.from(element.querySelectorAll<HTMLElement>('.market-card'));
+    const cardsInList = cardList(fixture.nativeElement);
+    expect(cardsInList.length).toBe(3);
+    expect(cardsInList.map(card => card.querySelector('h3')?.textContent?.trim())).toEqual(['جک t9', 'جک t9', 'نیسان دوگانه ex']);
+    expect(cardsInList[0].querySelector('.market-price')?.textContent).toContain('8,800,000,000');
+    expect(cardsInList[1].querySelector('.market-price')?.textContent).toContain('9,350,000,000');
+    expect(cardsInList[2].querySelector('.card-color')?.textContent).toContain('خاکستری');
+    expect(cardsInList[0].querySelector('.card-color')?.textContent).toContain('سفید');
+    expect(Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('option')).some(option => option.textContent?.trim() === 'جک t9')).toBeTrue();
+    const home = TestBed.createComponent(HomeComponent);
+    home.detectChanges();
+    const market = home.componentInstance.markets[1];
+    market.groups.set([{ key: 'jac', title: 'جک t9 با لوازم', modelIds: [10], companyId: 1, company: 'جک', cars }]);
+    market.loading.set(false);
+    home.detectChanges();
+    expect(home.nativeElement.querySelector('.model-heading h3')?.textContent?.trim()).toBe('جک t9');
+    expect(cardList(home.nativeElement).map(card => card.textContent?.trim())).toEqual(cardsInList.map(card => card.textContent?.trim()));
+    expect(cars[0].name).toBe('جک t9 سر کاپوت لیسه جزیی');
+    expect(cars[1].marketPrice).toBe(9350000000);
+  });
+
   it('shows default white when color is missing without inferring gearbox from a trim code', () => {
     fixture.componentInstance.cars.set([{ id: 9, name: 'تارا V4' }]);
     fixture.detectChanges();

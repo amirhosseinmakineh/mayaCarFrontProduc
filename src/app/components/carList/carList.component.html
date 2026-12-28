@@ -37,7 +37,7 @@
         <span>مدل خودرو</span>
         <select [ngModel]="carFilter().modelId" (ngModelChange)="updateModel($event)">
           <option [ngValue]="undefined">همه مدل‌ها</option>
-          <option *ngFor="let model of modelList(); trackBy: trackByCompany" [ngValue]="model.id">{{ model.name }}</option>
+          <option *ngFor="let model of modelList(); trackBy: trackByCompany" [ngValue]="model.id">{{ cleanVehicleLabel(model.name) || 'مدل اعلام نشده' }}</option>
         </select>
       </label>
 
