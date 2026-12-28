@@ -50,7 +50,7 @@ jobs:
           fi
       - name: Proxy tests
         run: npm run test:api-proxy
-      - name: Catalog upload and public vehicle image tests
+      - name: Catalog, public vehicle and scan dashboard tests
         run: >-
           npm test -- --watch=false --browsers=ChromeHeadless
           --include=src/app/interceptors/auth-interceptor.spec.ts
@@ -59,6 +59,7 @@ jobs:
           --include=src/app/components/carList/carList.component.spec.ts
           --include=src/app/services/car/car.service.spec.ts
           --include=src/app/pages/home/home.component.spec.ts
+          --include=src/app/components/admin/telegramManagement/telegramManagement.component.spec.ts
           --ts-config=tsconfig.catalog-upload.spec.json
 
   runflare-install:

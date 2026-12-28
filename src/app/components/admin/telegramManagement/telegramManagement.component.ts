@@ -19,6 +19,7 @@ interface ScanResults {
   validationReport?: ValidationReport;
   Status?: string; ParsedCars?: number; ReferenceCount?: number;
   SavedCars?: number; ChannelErrors?: Record<string, string>;
+  activeReferenceCars?: number; insertedCars?: number;
   RejectedReferences?: RejectedReference[]; References?: ScanReference[];
 }
 interface ScanStatus {
@@ -64,7 +65,8 @@ interface ScanStatus {
         <article><small>پیام‌های دریافت‌شده</small><strong>{{ scan.messagesProcessed ?? '—' }}</strong><span>مجموع پیام‌های پردازش‌شده</span></article>
         <article><small>آگهی‌های استخراج‌شده</small><strong>{{ scan.parsedCars ?? results?.ParsedCars ?? '—' }}</strong><span>قبل از ارزیابی مرجع</span></article>
         <article><small>گروه‌های مرجع معتبر</small><strong>{{ scan.referenceCount ?? results?.ReferenceCount ?? '—' }}</strong><span>به تفکیک خودرو و سال</span></article>
-        <article><small>خودروهای به‌روزشده</small><strong>{{ scan.savedCars ?? results?.SavedCars ?? '—' }}</strong><span>دارای مرجع در اسکن اخیر</span></article>
+        <article><small>خودروهای مرجع فعال</small><strong>{{ activeReferenceCount ?? '—' }}</strong><span>کل خودروهای فعال پس از اسکن اخیر</span></article>
+        <article><small>خودروهای جدید درج‌شده</small><strong>{{ insertedCarCount ?? '—' }}</strong><span>فقط رکوردهای جدید؛ بدون خودروهای مرجع موجود</span></article>
         <article><small>قیمت‌های ردشده</small><strong>{{ rejected.length }}</strong><span>نیازمند بررسی علت رد</span></article>
         <article><small>کانال‌های ناموفق</small><strong>{{ channelErrors.length }}</strong><span>عدم دسترسی یا خطای خواندن</span></article>
       </div>
@@ -212,6 +214,22 @@ export class TelegramManagementComponent implements OnInit {
   private finishRefresh(): void {
     this.loading = false;
     this.changeDetector.markForCheck();
+  }
+
+  // SavedCars is the number of inserted rows, not the total active references.
+  // Never substitute approved/inserted counts for the persisted active total.
+  private get hasFinishedReport(): boolean {
+    return !this.isRunning && (this.scan?.status === 'Completed' || this.scan?.status === 'PartialSuccess');
+  }
+  get activeReferenceCount(): number | null {
+    if (!this.hasFinishedReport || this.referencesLoading || this.referencesError) return null;
+    return this.results?.activeReferenceCars ?? null;
+  }
+  get insertedCarCount(): number | null {
+    if (!this.hasFinishedReport) return null;
+    if (this.scan?.savedCars != null) return this.scan.savedCars;
+    if (this.referencesLoading || this.referencesError) return null;
+    return this.results?.insertedCars ?? this.results?.SavedCars ?? null;
   }
 
   get rejected(): RejectedReference[] { return this.results?.RejectedReferences ?? []; }
