@@ -4,7 +4,7 @@ import { of } from 'rxjs';
 import { CarService, CarFamily } from '../../services/car/car.service';
 import { HomeComponent } from './home.component';
 import { Car } from '../../models/car/car';
-import { cleanVehicleLabel, colorLabel, gearboxLabel } from '../../models/car/vehicle-display';
+import { cleanVehicleLabel, colorLabel, gearboxLabel, needsPurchaseContact, vehicleYearLabel, vehicleCompanyName, vehicleMarket } from '../../models/car/vehicle-display';
 
 describe('HomeComponent gearbox evidence', () => {
   const label = (name: string, tipName = '') =>
@@ -269,5 +269,49 @@ describe('Production catalog title regression cases (28 December 2026)', () => {
     expect(colorLabel({ ...car, color: 'قرمز', colorSource: 'ArchiveEvidence' })).toBe('قرمز');
     expect(colorLabel({ id: 2, name: 'ساینا s ضبط' })).toBe('سفید');
     expect(colorLabel({ id: 3, name: 'دنا 6دنده مشکى دنده' })).toBe('مشکی');
+  });
+});
+
+describe('Public market and model year labels', () => {
+  const car = (name: string, companyName: string, startDate: string): Car => ({ id: 1, name, companyName, startDate });
+
+  it('classifies Persian and Latin Pars Khodro company spellings as domestic', () => {
+    for (const brand of ['پارس خودرو', 'پارس‌خودرو', 'پارس خودرو', 'Pars Khodro', 'PARSKHODRO']) {
+      const row = car('سهند', brand, '2026');
+      expect(vehicleMarket(row)).toBe('domestic');
+      expect(needsPurchaseContact(row, null)).toBeFalse();
+      expect(vehicleYearLabel(row)).toBe('۱۴۰۵');
+    }
+  });
+
+  it('recognizes Saina as Saipa even if the old public response attributed it to another brand', () => {
+    for (const name of ['ساینا s', 'ساينا اس', 'سایپا ساینا دوگانه', 'SAIPA SAINA S']) {
+      const row = car(name, 'پارس خودرو', '2025');
+      expect(vehicleCompanyName(row)).toBe('سایپا');
+      expect(vehicleMarket(row)).toBe('domestic');
+      expect(vehicleYearLabel(row)).toBe('۱۴۰۴');
+      expect(row.companyName).toBe('پارس خودرو');
+    }
+    const foreign = car('سراتو', 'کیا', '2026');
+    expect(vehicleCompanyName(foreign)).toBe('کیا');
+    expect(vehicleMarket(foreign)).toBe('foreign');
+  });
+
+  it('shows the Solar model year for Iranian cars without modifying the source year', () => {
+    const row = car('تارا', 'ایران خودرو', '2026');
+    expect(vehicleYearLabel(row)).toBe('۱۴۰۵');
+    expect(vehicleYearLabel({ ...row, startDate: '2024' })).toBe('۱۴۰۳');
+    expect(vehicleYearLabel({ ...row, startDate: '1405' })).toBe('۱۴۰۵');
+    expect(vehicleYearLabel({ ...row, startDate: '۱۴۰۵' })).toBe('۱۴۰۵');
+    expect(vehicleYearLabel({ ...row, startDate: '٢٠٢٥' })).toBe('۱۴۰۴');
+    expect(row.startDate).toBe('2026');
+  });
+
+  it('keeps foreign Gregorian model years and existing missing-year behavior', () => {
+    expect(vehicleYearLabel(car('فیدلیتی', 'بهمن موتور', '2026'))).toBe('2026');
+    expect(vehicleYearLabel({ id: 1, name: 'جک t9', startDate: '2025' }, 'foreign')).toBe('2025');
+    expect(vehicleYearLabel({ id: 1, name: 'تارا', startDate: '2025' }, 'domestic')).toBe('۱۴۰۴');
+    expect(vehicleYearLabel({ id: 1, name: 'تارا', companyName: 'ایران خودرو' })).toBe('اعلام نشده');
+    expect(vehicleYearLabel(car('تارا', 'ایران خودرو', 'نامشخص'))).toBe('نامشخص');
   });
 });

@@ -4,12 +4,15 @@
       [attr.loading]="eager ? 'eager' : 'lazy'" decoding="async" width="330" height="200">
     <h3>{{ name(car) }}</h3>
   </a>
-  <p class="card-year">سال مدل: {{ car.startDate || 'اعلام نشده' }}</p>
+  <p class="card-year">سال مدل: {{ yearLabel(car, category) }}</p>
   <p class="card-condition">وضعیت: {{ conditionLabel(car) }}</p>
   @if (mileageLabel(car); as mileage) {
     <p class="card-mileage">کارکرد گزارش‌شده: {{ mileage }}</p>
   }
-  <p class="card-gearbox" [class.unconfirmed]="gearboxLabel(car) === 'گیربکس نامشخص'">گیربکس: {{ gearboxLabel(car) }}</p>
+  @let gearbox = gearboxLabel(car);
+  @if (gearbox !== 'گیربکس نامشخص') {
+    <p class="card-gearbox">گیربکس: {{ gearbox }}</p>
+  }
   <p class="card-color">رنگ: {{ colorLabel(car) }}</p>
   <p class="market-price">
     <span class="price-caption">قیمت بازار</span>

@@ -3,7 +3,7 @@ import { Component, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Car } from '../../models/car/car';
 import { conditionLabel, mileageLabel } from '../../models/car/condition-label';
-import { colorLabel, gearboxLabel, needsPurchaseContact, recoverVehicleImage, vehicleImageUrl, vehicleName, VehicleMarket } from '../../models/car/vehicle-display';
+import { colorLabel, gearboxLabel, needsPurchaseContact, recoverVehicleImage, vehicleImageUrl, vehicleName, vehicleYearLabel, VehicleMarket } from '../../models/car/vehicle-display';
 
 @Component({
   selector: 'app-vehicle-card',
@@ -22,6 +22,7 @@ export class VehicleCardComponent {
   readonly gearboxLabel = gearboxLabel;
   readonly colorLabel = colorLabel;
   readonly name = vehicleName;
+  readonly yearLabel = vehicleYearLabel;
   readonly image = vehicleImageUrl;
   readonly recoverImage = recoverVehicleImage;
   readonly needsPurchaseContact = needsPurchaseContact;

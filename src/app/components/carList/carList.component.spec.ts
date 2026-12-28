@@ -138,7 +138,39 @@ describe('CarListComponent vehicle images', () => {
     const card = fixture.nativeElement.querySelector('.market-card');
     expect(card.querySelector('.card-color')?.textContent).toContain('سفید');
     expect(card.querySelector('.card-color')?.textContent).not.toContain('اعلام نشده');
-    expect(card.querySelector('.card-gearbox')?.textContent).toContain('نامشخص');
+    expect(card.querySelector('.card-gearbox')).toBeNull();
+  });
+
+  it('hides unknown gearbox, retains known gearbox and shows the same Solar years on list and home', () => {
+    const cars: Car[] = [
+      { id: 21, name: 'ساینا s', companyName: 'سایپا', startDate: '2026', transmission: 'Unknown', marketPrice: 1990000000 },
+      { id: 22, name: 'سهند', companyName: 'پارس خودرو', startDate: '2025', transmission: 'Manual', marketPrice: 2300000000 },
+      { id: 23, name: 'جک t9', companyName: 'جک', startDate: '2024', transmission: 'Automatic', marketPrice: 8800000000 }
+    ];
+    fixture.componentInstance.category = null;
+    fixture.componentInstance.cars.set(cars);
+    fixture.detectChanges();
+    const cardList = (element: HTMLElement) => Array.from(element.querySelectorAll<HTMLElement>('.market-card'));
+    const cardsInList = cardList(fixture.nativeElement);
+    expect(cardsInList[0].querySelector('.card-gearbox')).toBeNull();
+    expect(cardsInList[1].querySelector('.card-gearbox')?.textContent).toContain('دنده‌ای');
+    expect(cardsInList[2].querySelector('.card-gearbox')?.textContent).toContain('اتوماتیک');
+    expect(cardsInList.map(card => card.querySelector('.card-year')?.textContent?.trim())).toEqual(['سال مدل: ۱۴۰۵', 'سال مدل: ۱۴۰۴', 'سال مدل: 2024']);
+    expect(cardsInList[0].querySelector('.detail-arrow')).not.toBeNull();
+    expect(cardsInList[1].querySelector('.detail-arrow')).not.toBeNull();
+    expect(cardsInList[2].querySelector('.purchase')).not.toBeNull();
+    expect(cardsInList[0].querySelector('.card-color')?.textContent).toContain('سفید');
+    expect(cardsInList[0].querySelector('.market-price')?.textContent).toContain('1,990,000,000');
+    const home = TestBed.createComponent(HomeComponent);
+    home.detectChanges();
+    const [domestic, foreign] = home.componentInstance.markets;
+    domestic.groups.set([{ key: 'domestic', modelIds: [1,2], title: 'ایرانی', company: 'سایپا', companyId: 1, cars: cars.slice(0,2) }]);
+    foreign.groups.set([{ key: 'foreign', modelIds: [3], title: 'جک', company: 'جک', companyId: 2, cars: cars.slice(2) }]);
+    domestic.loading.set(false);
+    foreign.loading.set(false);
+    home.detectChanges();
+    expect(cardList(home.nativeElement).map(card => card.textContent?.trim())).toEqual(cardsInList.map(card => card.textContent?.trim()));
+    expect(cars.map(car => car.startDate)).toEqual(['2026','2025','2024']);
   });
 
   it('starts loading the card image without waiting for the viewport', () => {
