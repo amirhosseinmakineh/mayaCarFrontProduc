@@ -99,11 +99,45 @@ export function colorLabel(car: Car): string {
   return nameColors.length ? nameColors.join('، ') : explicit.join('، ') || 'سفید';
 }
 
+function publicBrandKey(value: string): string {
+  return value.normalize('NFKC').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک')
+    .replace(/[\s\u200c\u200d-]/g, '').toLowerCase();
+}
+
+function isSainaModel(car: Car): boolean {
+  return [car.name, car.carModeName].some(value =>
+    /^(?:(?:سایپا|saipa|پارس\s*خودرو|pars\s*khodro)\s*)?(?:ساینا|saina)(?:\s|$)/iu
+      .test((value ?? '').normalize('NFKC').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک')
+        .replace(/[\s\u200c\u200d-]+/g, ' ').trim()));
+}
+
+export function vehicleCompanyName(car: Car): string {
+  return isSainaModel(car) ? 'سایپا' : (car.companyName || car.company || '').trim();
+}
+
+export function vehicleMarket(car: Car, category: VehicleMarket = null): VehicleMarket {
+  const brand = publicBrandKey(vehicleCompanyName(car));
+  if (['ایرانخودرو', 'سایپا', 'پارسخودرو', 'ikco', 'irankhodro', 'saipa', 'parskhodro'].includes(brand)) return 'domestic';
+  if (category !== null) return category;
+  return brand && brand !== 'برندثبتنشده' ? 'foreign' : null;
+}
+
 export function needsPurchaseContact(car: Car, category: VehicleMarket): boolean {
-  if (category !== null) return category === 'foreign';
-  const brand = (car.companyName || car.company || '').normalize('NFKC')
-    .replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\s\u200c\u200d-]/g, '').toLowerCase();
-  return !!brand && !['ایرانخودرو', 'سایپا', 'ikco', 'irankhodro', 'saipa', 'برندثبتنشده'].includes(brand);
+  return vehicleMarket(car, category) === 'foreign';
+}
+
+// The archive uses Gregorian model-year identity with PersianYear = Year - 621.
+// Convert the label only; never change Car.startDate or the scan identity.
+export function vehicleYearLabel(car: Car, category: VehicleMarket = null): string {
+  const raw = car.startDate?.trim() || '';
+  if (!raw) return 'اعلام نشده';
+  if (vehicleMarket(car, category) !== 'domestic') return raw;
+  const ascii = raw.replace(/[۰-۹]/g, digit => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
+    .replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
+  if (!/^[0-9]{4}$/.test(ascii)) return raw;
+  const year = Number(ascii);
+  const solar = year >= 1900 && year <= 2099 ? year - 621 : year >= 1300 && year <= 1499 ? year : null;
+  return solar === null ? raw : String(solar).replace(/[0-9]/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
 }
 
 export function gearboxLabel(car: Car): string {

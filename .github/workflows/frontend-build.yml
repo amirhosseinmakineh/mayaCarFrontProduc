@@ -57,6 +57,7 @@ jobs:
           --include=src/app/services/auth/auth-service.spec.ts
           --include=src/app/components/admin/carManagment/carManagment.component.spec.ts
           --include=src/app/components/carList/carList.component.spec.ts
+          --include=src/app/components/cardetail/cardetail.component.spec.ts
           --include=src/app/services/car/car.service.spec.ts
           --include=src/app/pages/home/home.component.spec.ts
           --include=src/app/components/admin/telegramManagement/telegramManagement.component.spec.ts
