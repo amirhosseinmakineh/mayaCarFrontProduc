@@ -3,11 +3,11 @@
 <main class="details-container" dir="rtl" *ngIf="!isLoading && car">
   <section class="car-hero">
     <div class="image-wrapper">
-      <img [src]="getImageUrl(car)" [alt]="car.name" (error)="recoverImage($event)" decoding="async">
+      <img [src]="getImageUrl(car)" [alt]="vehicleName(car)" (error)="recoverImage($event)" decoding="async">
     </div>
     <div class="hero-info">
       <span class="badge">MAYA KHODRO</span>
-      <h1>{{car.name}}</h1>
+      <h1>{{vehicleName(car)}}</h1>
       <p class="brand-name">{{car.companyName || car.company || 'اعلام نشده'}}</p>
       <div class="price-box">
         <small>قیمت بازار</small>
@@ -23,8 +23,8 @@
   </section>
   <h2>مشخصات خودرو</h2>
   <section class="specs-section" aria-label="مشخصات خودرو">
-    <div class="spec-item"><label>تیپ</label><span>{{car.tipName || 'اعلام نشده'}}</span></div>
-    <div class="spec-item"><label>مدل</label><span>{{car.carModeName || 'اعلام نشده'}}</span></div>
+    <div class="spec-item"><label>تیپ</label><span>{{cleanVehicleLabel(car.tipName) || 'اعلام نشده'}}</span></div>
+    <div class="spec-item"><label>مدل</label><span>{{cleanVehicleLabel(car.carModeName) || 'اعلام نشده'}}</span></div>
     <div class="spec-item"><label>سال ساخت</label><span>{{car.startDate || 'اعلام نشده'}}</span></div>
     <div class="spec-item"><label>وضعیت</label><span>{{ conditionLabel(car) }}</span></div>
     <div class="spec-item" *ngIf="mileageLabel(car) as mileage"><label>کارکرد گزارش‌شده</label><span>{{ mileage }}</span></div>

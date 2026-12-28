@@ -1,29 +1,23 @@
-import { conditionLabel, mileageLabel } from '../../models/car/condition-label';
+import { VehicleCardComponent } from '../vehicle-card/vehicle-card.component';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
-import { ThousandSeparatorPipe } from '../../../../pipes/ThousandSeparatorPipe.pipe';
 import { Car } from '../../models/car/car';
 import { CarFilter } from '../../models/car/carFilter';
 import { Company } from '../../models/company/companyName';
 import { CarService } from '../../services/car/car.service';
-
-const vehicleImageOrigin = 'https://api.mayakhodro.com';
-const vehicleImagePlaceholder = '/assets/images/car-placeholder.svg';
 
 @Component({
   selector: 'app-car-list',
   templateUrl: './carList.component.html',
   styleUrls: ['./carList.component.css'],
   standalone: true,
-  imports: [FormsModule, CommonModule, RouterLink, ThousandSeparatorPipe]
+  imports: [FormsModule, CommonModule, RouterLink, VehicleCardComponent]
 })
 export class CarListComponent implements OnInit, OnDestroy {
-  readonly conditionLabel = conditionLabel;
-  readonly mileageLabel = mileageLabel;
   private readonly carService = inject(CarService);
 
   private readonly route = inject(ActivatedRoute, { optional: true });
@@ -153,53 +147,6 @@ export class CarListComponent implements OnInit, OnDestroy {
       ...filter,
       maxPrice: value === '' ? undefined : Number(value)
     }));
-  }
-
-  getCompany(car: Car): string {
-    return car.companyName || car.company || 'برند ثبت نشده';
-  }
-
-  showPurchaseContact(car: Car): boolean {
-    const brand = (car.companyName || car.company || '').normalize('NFKC')
-      .replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\s\u200c\u200d-]/g, '').toLowerCase();
-    return !!brand && !['ایرانخودرو', 'سایپا', 'ikco', 'irankhodro', 'saipa', 'برندثبتنشده'].includes(brand);
-  }
-
-  getModel(car: Car): string {
-    return car.carModeName || car.name;
-  }
-
-  getMarketPrice(car: Car): number {
-    return car.marketPrice ?? car.price ?? 0;
-  }
-
-  getFactoryPrice(car: Car): number {
-    return car.factoryPrice ?? 0;
-  }
-
-  getImageUrl(car: Car): string {
-    const image = car.imageName?.trim() || car.details?.imageUrl?.trim();
-    if (!image) return vehicleImagePlaceholder;
-    try {
-      const url = new URL(image, vehicleImageOrigin);
-      return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : vehicleImagePlaceholder;
-    } catch {
-      return vehicleImagePlaceholder;
-    }
-  }
-
-  recoverImage(event: Event): void {
-    const image = event.currentTarget as HTMLImageElement;
-    const source = image.getAttribute('src');
-    if (!source || source === vehicleImagePlaceholder) return;
-
-    const url = new URL(source, vehicleImageOrigin);
-    if (source.startsWith(vehicleImageOrigin + '/') && url.pathname.startsWith('/images/cars/')) {
-      // Runflare's frontend also proxies stored photos under /images.
-      image.src = url.pathname + url.search;
-      return;
-    }
-    image.src = vehicleImagePlaceholder;
   }
 
   trackByCompany(index: number, item: Company): number {
