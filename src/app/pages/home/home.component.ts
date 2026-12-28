@@ -1,5 +1,5 @@
 import { VehicleCardComponent } from '../../components/vehicle-card/vehicle-card.component';
-import { vehicleImageUrl, recoverVehicleImage } from '../../models/car/vehicle-display';
+import { vehicleImageUrl, recoverVehicleImage, cleanVehicleLabel } from '../../models/car/vehicle-display';
 import { Component, inject, OnInit, DestroyRef, signal, afterNextRender } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -11,6 +11,7 @@ interface ModelSlider { modelIds:number[]; key: string; modelId?: number; compan
 
 @Component({selector:'app-home',templateUrl:'./home.component.html',styleUrls:['./home.component.css'],standalone:true,imports:[CommonModule,RouterLink,VehicleCardComponent]})
 export class HomeComponent implements OnInit {
+  readonly cleanVehicleLabel = cleanVehicleLabel;
   readonly image = vehicleImageUrl;
   readonly recover = recoverVehicleImage;
   private readonly service = inject(CarService);
