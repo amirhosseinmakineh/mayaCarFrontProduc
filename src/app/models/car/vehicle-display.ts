@@ -2,11 +2,14 @@ import { Car } from './car';
 
 export type VehicleMarket = 'domestic' | 'foreign' | null;
 
-// These advertisement phrases are not vehicle identification or specifications.
-// Only remove complete, explicitly unwanted phrases from public display labels.
+// Remove only promotional/status tokens, never a partial word or a valid model/trim.
+// Allow pasted Telegram spellings with spaces, ZWNJ, hyphens or no separator.
+const advertisementNoise = /(?<![\p{L}\p{N}])(?:گل[\s\u200c\u200d-]*ها|سند[\s\u200c\u200d-]*[آا]ماده|فعال|غ[یي]رفعال|تحو[یي]ل[\s\u200c\u200d-]*فور[یي]|قابل[\s\u200c\u200d-]*تحو[یي]ل|[آا]ماده[\s\u200c\u200d-]*تحو[یي]ل|پلاک[\s\u200c\u200d-]*شده|با[\s\u200c\u200d-]*پلاک|با[\s\u200c\u200d-]*کف[یي]|فردا[یي][یي])(?![\p{L}\p{N}])/gu;
+
 export function cleanVehicleLabel(value: string | null | undefined): string {
-  return (value ?? '')
-    .replace(/(^|[^\p{L}\p{N}])(?:گل[\s\u200c]*ها|سند[\s\u200c]+[اآ]ماده)(?=$|[^\p{L}\p{N}])/gu, '$1')
+  const original = value ?? '';
+  const cleaned = original.replace(advertisementNoise, ' ');
+  return (cleaned === original ? cleaned : cleaned.replace(/^[\s,،;؛|/–—-]+|[\s,،;؛|/–—-]+$/g, ''))
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -15,9 +18,15 @@ export function vehicleName(car: Car): string {
   return cleanVehicleLabel(car.name) || 'نام خودرو اعلام نشده';
 }
 
+function realColor(value: string | null | undefined): string {
+  const color = value?.trim() ?? '';
+  const normalized = color.replace(/[\s\u200c\u200d]/g, '').toLowerCase();
+  return ['', 'نامشخص', 'اعلامنشده', 'unknown', 'null', 'چندرنگ', '-'].includes(normalized) ? '' : color;
+}
+
 export function colorLabel(car: Car): string {
-  const colors = (car.availableColors ?? []).map(color => color.trim()).filter(Boolean);
-  return colors.length ? [...new Set(colors)].join('، ') : car.color?.trim() || 'اعلام نشده';
+  const colors = (car.availableColors ?? []).map(realColor).filter(Boolean);
+  return colors.length ? [...new Set(colors)].join('، ') : realColor(car.color) || 'سفید';
 }
 
 export function needsPurchaseContact(car: Car, category: VehicleMarket): boolean {

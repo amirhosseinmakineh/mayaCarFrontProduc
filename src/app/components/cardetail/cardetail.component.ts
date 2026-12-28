@@ -1,5 +1,5 @@
 import { conditionLabel, mileageLabel } from '../../models/car/condition-label';
-import { cleanVehicleLabel, vehicleName } from '../../models/car/vehicle-display';
+import { cleanVehicleLabel, colorLabel, vehicleName } from '../../models/car/vehicle-display';
 import {
   Component,
   inject,
@@ -44,6 +44,7 @@ export class CardetailComponent implements OnInit {
   readonly conditionLabel = conditionLabel;
   readonly vehicleName = vehicleName;
   readonly cleanVehicleLabel = cleanVehicleLabel;
+  readonly colorLabel = colorLabel;
   readonly mileageLabel = mileageLabel;
 private readonly cdr =
   inject(ChangeDetectorRef);
