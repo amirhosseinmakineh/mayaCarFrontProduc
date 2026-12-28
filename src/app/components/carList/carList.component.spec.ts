@@ -4,6 +4,8 @@ import { of } from 'rxjs';
 
 import { CarService } from '../../services/car/car.service';
 import { CarListComponent } from './carList.component';
+import { HomeComponent } from '../../pages/home/home.component';
+import { Car } from '../../models/car/car';
 
 describe('CarListComponent vehicle images', () => {
   const photoPath = '/images/cars/car-1.jpg';
@@ -12,7 +14,7 @@ describe('CarListComponent vehicle images', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [CarListComponent],
+      imports: [CarListComponent, HomeComponent],
       providers: [
         provideRouter([]),
         {
@@ -20,6 +22,7 @@ describe('CarListComponent vehicle images', () => {
           useValue: {
             getAllCarsWithFilter: () => of({ items: [{ id: 1, name: 'پژو ۲۰۷', imageName: photoPath, color: 'سفید', colorSource: 'DefaultWhite' }] }),
             getReferenceFilters: () => of({ companies: [], models: [] }),
+            getFamilies: () => of([]),
           },
         },
       ],
@@ -27,12 +30,12 @@ describe('CarListComponent vehicle images', () => {
 
     fixture = TestBed.createComponent(CarListComponent);
     fixture.detectChanges();
-    photo = fixture.nativeElement.querySelector('.card-image img');
+    photo = fixture.nativeElement.querySelector('.market-card img');
   });
 
   it('shows the saved body color in the vehicle card', () => {
-    expect(photo.closest('.car-card')?.textContent).toContain('رنگ بدنه:');
-    expect(photo.closest('.car-card')?.textContent).toContain('سفید');
+    expect(photo.closest('.market-card')?.textContent).toContain('رنگ:');
+    expect(photo.closest('.market-card')?.textContent).toContain('سفید');
   });
 
   it('lists every observed body color instead of choosing one arbitrarily', () => {
@@ -41,7 +44,7 @@ describe('CarListComponent vehicle images', () => {
       availableColors: ['بادمجانی', 'سفید']
     }]);
     fixture.detectChanges();
-    const card = fixture.nativeElement.querySelector('.car-card');
+    const card = fixture.nativeElement.querySelector('.market-card');
     expect(card.textContent).toContain('بادمجانی، سفید');
   });
 
@@ -52,16 +55,58 @@ describe('CarListComponent vehicle images', () => {
       { id: 4, name: 'دنا', condition: 'Unknown', marketPrice: 4400000000 }
     ]);
     fixture.detectChanges();
-    const cards = Array.from(fixture.nativeElement.querySelectorAll('.car-card')) as HTMLElement[];
+    const cards = Array.from(fixture.nativeElement.querySelectorAll('.market-card')) as HTMLElement[];
     expect(cards.length).toBe(3);
-    expect(cards[0].querySelector('.car-condition')?.textContent).toContain('صفر');
-    expect(cards[1].querySelector('.car-condition')?.textContent).toContain('کارکرده');
-    expect(cards[1].querySelector('.car-mileage')?.textContent).toContain('کیلومتر');
-    expect(cards[1].querySelector('.car-mileage')?.textContent).toContain((10000).toLocaleString('fa-IR'));
-    expect(cards[2].querySelector('.car-condition')?.textContent).toContain('نامشخص');
-    expect(cards[0].querySelector('.car-mileage')).toBeNull();
-    expect(cards[2].querySelector('.car-mileage')).toBeNull();
-    expect(cards[0].querySelector('.price-list')?.textContent).not.toEqual(cards[1].querySelector('.price-list')?.textContent);
+    expect(cards[0].querySelector('.card-condition')?.textContent).toContain('صفر');
+    expect(cards[1].querySelector('.card-condition')?.textContent).toContain('کارکرده');
+    expect(cards[1].querySelector('.card-mileage')?.textContent).toContain('کیلومتر');
+    expect(cards[1].querySelector('.card-mileage')?.textContent).toContain((10000).toLocaleString('fa-IR'));
+    expect(cards[2].querySelector('.card-condition')?.textContent).toContain('نامشخص');
+    expect(cards[0].querySelector('.card-mileage')).toBeNull();
+    expect(cards[2].querySelector('.card-mileage')).toBeNull();
+    expect(cards[0].querySelector('.market-price')?.textContent).not.toEqual(cards[1].querySelector('.market-price')?.textContent);
+  });
+
+  it('uses the exact same card and fields in the list and homepage (including foreign action)', () => {
+    const car: Car = {
+      id: 8, name: 'مزدا EZ60 گلها سند آماده', startDate: '2026', companyName: 'مزدا',
+      marketPrice: 5550000000, condition: 'Used', transmission: 'Automatic',
+      availableColors: ['سفید', 'مشکی'], minMileage: 10000, maxMileage: 20000,
+      imageName: photoPath
+    };
+    fixture.componentInstance.category = 'foreign';
+    fixture.componentInstance.cars.set([car]);
+    fixture.detectChanges();
+
+    const home = TestBed.createComponent(HomeComponent);
+    home.detectChanges();
+    const market = home.componentInstance.markets[1];
+    market.groups.set([{
+      key: 'mazda', modelIds: [1], title: 'مزدا', company: 'مزدا', cars: [car], companyId: 2
+    }]);
+    market.loading.set(false);
+    home.detectChanges();
+
+    const listCard: HTMLElement = fixture.nativeElement.querySelector('.market-card');
+    const homeCard: HTMLElement = home.nativeElement.querySelector('.market-card');
+    expect(homeCard).not.toBeNull();
+    expect(listCard.textContent?.trim()).toEqual(homeCard.textContent?.trim());
+    expect(listCard.querySelector('h3')?.textContent?.trim()).toBe('مزدا EZ60');
+    expect(listCard.textContent).not.toContain('گلها');
+    expect(listCard.textContent).not.toContain('سند آماده');
+    expect(listCard.querySelector('.purchase')?.getAttribute('href')).toBe('/contact-us');
+    expect(homeCard.querySelector('.purchase')?.getAttribute('href')).toBe('/contact-us');
+    expect(listCard.querySelector('.detail-arrow')).toBeNull();
+    expect(car.name).toBe('مزدا EZ60 گلها سند آماده');
+  });
+
+  it('shows missing color as unknown and does not infer a gearbox from a trim code', () => {
+    fixture.componentInstance.cars.set([{ id: 9, name: 'تارا V4' }]);
+    fixture.detectChanges();
+    const card = fixture.nativeElement.querySelector('.market-card');
+    expect(card.querySelector('.card-color')?.textContent).toContain('اعلام نشده');
+    expect(card.querySelector('.card-color')?.textContent).not.toContain('سفید');
+    expect(card.querySelector('.card-gearbox')?.textContent).toContain('نامشخص');
   });
 
   it('starts loading the card image without waiting for the viewport', () => {

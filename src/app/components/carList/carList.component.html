@@ -3,7 +3,7 @@
     <div>
       <span class="eyebrow">{{ category === 'domestic' ? 'MAYA KHODRO · IRANIAN MARKET' : category === 'foreign' ? 'MAYA KHODRO · INTERNATIONAL MARKET' : 'CARSHOW MARKET' }}</span>
       <h1>{{ category === 'domestic' ? 'قیمت خودروهای ایرانی' : category === 'foreign' ? 'خودروهای خارجی' : 'قیمت و مشخصات خودرو' }}</h1>
-      <p>{{ category === 'foreign' ? 'مدل‌ها و مشخصات خودروهای خارجی را بررسی کنید و برای خرید با ما تماس بگیرید.' : 'خودروی موردنظرتان را پیدا کنید و جزئیات کامل، قیمت کارخانه و بازار را ببینید.' }}</p>
+      <p>{{ category === 'foreign' ? 'مدل‌ها و مشخصات خودروهای خارجی را بررسی کنید و برای خرید با ما تماس بگیرید.' : 'خودروی موردنظرتان را پیدا کنید و قیمت بازار و مشخصات آن را بررسی کنید.' }}</p>
     </div>
     <div class="hero-mark" aria-hidden="true">✦</div>
     <a *ngIf="category === 'domestic'" class="market-switch" routerLink="/carList" [queryParams]="{category:'foreign'}">خودروهای خارجی ←</a>
@@ -74,47 +74,9 @@
   </div>
 
   <section class="car-grid" *ngIf="!isLoading() && cars().length > 0">
-    <article class="car-card" *ngFor="let car of cars(); index as i; trackBy: trackByCar">
-      <a class="card-image" [routerLink]="['/carDetail', car.id]" [attr.aria-label]="'مشاهده جزئیات ' + car.name">
-        <img [src]="getImageUrl(car)" [alt]="car.name" (error)="recoverImage($event)" [attr.loading]="i < 2 ? 'eager' : 'lazy'" decoding="async">
-        <span class="brand-badge">{{ getCompany(car) }}</span>
-        <span class="detail-icon" aria-hidden="true">↗</span>
-      </a>
-
-      <div class="card-body">
-        <div class="card-title-row">
-          <div>
-            <h3>{{ car.name }}</h3>
-            <p>{{ getModel(car) }}</p>
-          </div>
-          <span class="tip-badge" *ngIf="car.tipName">{{ car.tipName }}</span>
-          <span class="tip-badge" *ngIf="car.startDate">سال ساخت: {{ car.startDate }}</span>
-        </div>
-
-        <p class="car-condition">وضعیت: <strong>{{ conditionLabel(car) }}</strong></p>
-        <p class="car-mileage" *ngIf="mileageLabel(car) as mileage">کارکرد گزارش‌شده: {{ mileage }}</p>
-        <p class="body-color" *ngIf="car.color">رنگ بدنه: <strong>{{ car.colorSource === 'MultipleColors' && car.availableColors?.length ? car.availableColors?.join('، ') : car.color }}</strong></p>
-
-        <div class="price-list">
-          <div class="price-line">
-            <span>قیمت بازار</span>
-            <strong *ngIf="getMarketPrice(car) > 0">{{ getMarketPrice(car) | thousandSeparator:'fa-IR' }} <small>تومان</small></strong>
-            <strong class="unavailable" *ngIf="getMarketPrice(car) <= 0">اعلام نشده</strong>
-          </div>
-          <div class="price-line factory">
-            <span>قیمت کارخانه</span>
-            <strong *ngIf="getFactoryPrice(car) > 0">{{ getFactoryPrice(car) | thousandSeparator:'fa-IR' }} <small>تومان</small></strong>
-            <strong class="unavailable" *ngIf="getFactoryPrice(car) <= 0">اعلام نشده</strong>
-          </div>
-        </div>
-
-        <a *ngIf="category === 'foreign' || showPurchaseContact(car)" class="details-link purchase-link" routerLink="/contact-us">تماس جهت خرید <span aria-hidden="true">☎</span></a>
-        <a class="details-link" [routerLink]="['/carDetail', car.id]">
-          مشاهده جزئیات کامل
-          <span aria-hidden="true">←</span>
-        </a>
-      </div>
-    </article>
+    <app-vehicle-card *ngFor="let car of cars(); index as i; trackBy: trackByCar"
+      [car]="car" [category]="category" [eager]="i < 2">
+    </app-vehicle-card>
   </section>
 
   <p *ngIf="error()" role="alert" class="list-error">{{ error() }} <button type="button" (click)="applyFilter()">تلاش مجدد</button></p>

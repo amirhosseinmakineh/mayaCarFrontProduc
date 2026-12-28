@@ -97,9 +97,7 @@
 }
 
 .filter-heading,
-.results-head,
-.card-title-row,
-.price-line {
+.results-head{
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -183,7 +181,6 @@
 }
 
 .apply-btn:hover,
-.details-link:hover,
 .reset-btn:hover {
   transform: translateY(-2px);
 }
@@ -222,160 +219,6 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
-}
-
-.car-card {
-  overflow: hidden;
-  background: #fff;
-  border: 1px solid rgba(201,160,61,.22);
-  border-radius: 23px;
-  box-shadow: 0 12px 30px rgba(201,160,61,.1);
-  transition: transform .25s ease, box-shadow .25s ease;
-}
-
-.car-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 22px 42px rgba(201,160,61,.18);
-}
-
-.card-image {
-  display: block;
-  height: 215px;
-  position: relative;
-  overflow: hidden;
-  background: #fff8df;
-}
-
-.card-image img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  transition: transform .35s ease;
-}
-
-.car-card:hover .card-image img {
-  transform: scale(1.05);
-}
-
-.brand-badge,
-.detail-icon,
-.tip-badge {
-  position: absolute;
-  z-index: 1;
-}
-
-.brand-badge {
-  top: 13px;
-  right: 13px;
-  padding: 6px 10px;
-  border-radius: 999px;
-  color: #fff;
-  background: rgba(95,71,20,.82);
-  backdrop-filter: blur(8px);
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.detail-icon {
-  left: 13px;
-  top: 13px;
-  width: 32px;
-  height: 32px;
-  display: grid;
-  place-items: center;
-  color: #8f6f1d;
-  background: rgba(255,255,255,.9);
-  border-radius: 50%;
-  font-size: 18px;
-}
-
-.card-body {
-  padding: 17px;
-}
-
-.card-title-row {
-  align-items: flex-start;
-  gap: 8px;
-  min-height: 58px;
-}
-
-.card-title-row h3 {
-  margin: 0;
-  color: #5f4714;
-  font-size: 17px;
-  font-weight: 900;
-  line-height: 1.6;
-}
-
-.card-title-row p {
-  margin: 3px 0 0;
-  color: #a18036;
-  font-size: 11px;
-}
-
-.tip-badge {
-  position: static;
-  flex: 0 0 auto;
-  max-width: 40%;
-  padding: 5px 8px;
-  color: #8f6f1d;
-  background: #fff8df;
-  border: 1px solid rgba(201,160,61,.24);
-  border-radius: 8px;
-  font-size: 10px;
-  line-height: 1.4;
-}
-
-.price-list {
-  margin-top: 12px;
-  padding: 10px 0;
-  border-top: 1px solid rgba(201,160,61,.16);
-  border-bottom: 1px solid rgba(201,160,61,.16);
-}
-
-.price-line {
-  gap: 8px;
-  padding: 6px 0;
-  color: #8a6d24;
-  font-size: 11px;
-}
-
-.price-line strong {
-  color: #5f4714;
-  font-size: 13px;
-  text-align: left;
-}
-
-.price-line small {
-  color: #a18036;
-  font-size: 9px;
-  font-weight: 500;
-}
-
-.price-line.factory strong {
-  color: #9a7727;
-}
-
-.price-line .unavailable {
-  color: #b7a57c;
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.details-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 15px;
-  padding: 11px 13px;
-  color: #fff;
-  background: linear-gradient(135deg, #d9b34f, #8f6f1d);
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 800;
-  text-decoration: none;
-  transition: .2s ease;
 }
 
 .loading-state,
@@ -474,64 +317,29 @@
     gap: 12px;
   }
 
-  .card-image { height: 145px; }
-  .card-body { padding: 11px; }
-  .card-title-row { min-height: 62px; }
-  .card-title-row h3 { font-size: 13px; }
-  .card-title-row p { font-size: 10px; }
-  .brand-badge { top: 8px; right: 8px; font-size: 9px; padding: 5px 7px; }
-  .detail-icon { left: 8px; top: 8px; width: 27px; height: 27px; font-size: 14px; }
-  .price-line { display: block; }
-  .price-line strong { display: block; margin-top: 3px; font-size: 11px; }
-  .details-link { min-height: 39px; padding: 8px 9px; font-size: 10px; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 }
 
 @media (max-width: 390px) {
   .cars-hero { padding: 21px 17px; }
   .hero-mark { display: none; }
   .car-grid { gap: 9px; }
-  .card-image { height: 125px; }
-  .card-body { padding: 9px; }
-  .card-title-row h3 { font-size: 12px; }
-  .price-line { font-size: 10px; }
-  .price-line strong { font-size: 10px; }
+  
+  
+  
+  
+  
 }
 
-/* Keep the title full-width; metadata must never squeeze it into a narrow column. */
-.car-card { display: flex; flex-direction: column; min-width: 0; }
-.card-body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-.card-title-row { display: flex; flex-wrap: wrap; justify-content: flex-start; align-content: flex-start; min-height: 0; }
-.card-title-row > div { flex: 0 0 100%; min-width: 0; }
-.card-title-row h3 { overflow-wrap: anywhere; word-break: normal; }
-.card-title-row .tip-badge { max-width: 100%; flex: 0 1 auto; overflow-wrap: anywhere; }
-.card-body > .details-link:last-child { margin-top: auto; }
-.price-list { margin-bottom: 12px; }
-.brand-badge { color: #fff !important; background: #5f4714; }
-@media (max-width: 760px) {
-  .car-card:hover { transform: none; }
-  .card-title-row h3 { font-size: 13px; }
-  .card-title-row .tip-badge { font-size: 10px; }
-}
-
-/* Task 08 — shared black and gold vehicle card treatment */
-.car-card { background:var(--maya-surface)!important; border:1px solid var(--maya-border)!important; border-radius:var(--maya-radius); box-shadow:0 8px 24px #0004!important; }
-.card-image { height:auto; aspect-ratio:1.65; background:var(--maya-bg); }
-.card-image img { object-fit:contain; }
-.brand-badge { background:var(--maya-bg); color:var(--maya-primary-light)!important; border:1px solid var(--maya-border); max-width:75%; overflow-wrap:anywhere; }
-.detail-icon { background:var(--maya-surface); color:var(--maya-primary-light); }
-.card-title-row h3 { color:var(--maya-text); }
-.card-title-row p { color:var(--maya-muted); }
-.tip-badge { background:var(--maya-surface-raised); color:var(--maya-primary-light); border-color:var(--maya-border); }
-.price-list { border-color:var(--maya-border); margin-top:auto; padding-top:12px; }
-.card-title-row { margin-bottom:14px; }
-.price-line { color:var(--maya-muted); flex-wrap:wrap; }
-.price-line strong { color:var(--maya-primary-light); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
-.price-line small,.price-line .unavailable { color:var(--maya-muted); }
-.price-line.factory strong { color:var(--maya-text); }
-.details-link { background:var(--maya-primary); color:var(--maya-bg); min-height:44px; }
-.purchase-link { background:var(--maya-surface-raised); color:var(--maya-primary-light); border:1px solid var(--maya-border); margin:0 0 8px; }
-.car-card:hover { border-color:var(--maya-primary-dark)!important; }
-@media(max-width:760px){.card-image{height:auto}.card-body{padding:10px}.price-line strong{font-size:12px}.details-link{font-size:11px;gap:4px}.card-title-row h3{line-height:1.7}}
 @media(max-width:360px){.car-grid{grid-template-columns:1fr}}
 
 /* Task 09 — domestic market page; shared filters refined in task 11. */
@@ -556,9 +364,6 @@
 
 /* Task 10 — international market */
 .foreign-market .cars-hero { background:radial-gradient(ellipse at 10% 15%,#343434,transparent 60%),var(--maya-bg); }
-.foreign-market .purchase-link { background:var(--maya-primary); color:var(--maya-bg)!important; border-color:var(--maya-primary); }
-.foreign-market .card-body > .details-link:last-child { background:var(--maya-surface-raised); color:var(--maya-primary-light)!important; border:1px solid var(--maya-border); }
-.foreign-market .price-list { margin-bottom:14px; }
 
 /* Task 11 — filters and pagination across all categories */
 .cars-page .filter-shell { background:var(--maya-surface); border:1px solid var(--maya-border); box-shadow:none; }
@@ -580,6 +385,3 @@
 @media(max-width:760px){.filter-toggle{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;font:inherit;font-size:12px}.cars-page .filter-grid:not(.mobile-open){display:none}.cars-page .filter-heading{margin-bottom:0}.cars-page .filter-grid.mobile-open{margin-top:16px}.pagination-bar{gap:6px;padding:10px}.pagination-bar button{padding:8px;font-size:11px}.page-indicator{font-size:11px}}
 @media(max-width:360px){.cars-page .filter-grid{grid-template-columns:1fr}}
 
-/* Body colors are sourced from the reference archive, separate from the technical trim. */
-.cars-page .body-color{margin:8px 0 12px;color:var(--maya-muted);font-size:12px;line-height:1.9;overflow-wrap:anywhere}
-.cars-page .body-color strong{color:var(--maya-text);font-weight:700}

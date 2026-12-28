@@ -22,16 +22,7 @@
 .market-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
 .market-heading h2,.market-about h2,.market-steps h2,#faq h2{font-size:clamp(19px,2.5vw,30px);font-weight:900;border-right:5px solid var(--gold);padding-right:10px;text-align:right;color:#171717!important;margin:0 0 8px}
 .market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.market-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px;min-width:0;display:flex;flex-direction:column;gap:5px;text-align:right}
-.market-card a{text-decoration:none}
-.market-card img{width:100%;height:auto;aspect-ratio:1.65;object-fit:contain}
-.market-card h3{font-size:clamp(12px,1.8vw,22px);font-weight:800;overflow-wrap:anywhere}
-.market-card p{font-size:clamp(10px,1.4vw,16px)}
-.market-card .market-price{color:#80601f;font-weight:800}
-.market-card .card-gearbox{display:inline-flex;align-self:flex-start;border-radius:20px;padding:3px 10px;border:1px solid #D4AF57;color:#80601f;font-weight:700;font-size:12px;margin:2px 0}
-.market-card .card-gearbox.unconfirmed{border-color:#b9b9b9;color:#737373}
-.detail-arrow{align-self:flex-end;font-size:22px;color:#A67C32!important}
-.purchase{margin-top:auto;font-size:clamp(10px,1.4vw,16px);padding:7px 3px}
+
 .market-skeleton{min-height:160px;background:#e9e9e9;border-radius:12px}
 .market-about{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
 .market-about p{line-height:1.9}
@@ -47,11 +38,11 @@
 #faq details{background:#fff;border:1px solid var(--border);border-radius:8px;margin:6px 0;padding:8px 12px}
 #faq summary{cursor:pointer;font-weight:700;font-size:14px}
 #faq details p{padding:10px 0;line-height:1.8}
-@media(max-width:600px){.home-wrap{padding:10px}.market-banners{grid-template-columns:1fr;gap:8px}.market-banner{min-height:112px;padding:10px 12px}.market-banner img{max-height:120px}.market-grid{gap:6px}.market-card{padding:6px;text-align:center}.market-card h3{font-size:12px}.market-card p{font-size:10px}.market-about{gap:10px}.market-about p{font-size:11px}.service-links a{font-size:10px}.about-photo{min-height:130px}.hero-copy{width:52%;padding:12px}.gold-action,.outline-action{padding:7px 10px;font-size:11px}.purchase{padding:6px 2px;font-size:10px}.market-heading h2{font-size:19px}}
+@media(max-width:600px){.home-wrap{padding:10px}.market-banners{grid-template-columns:1fr;gap:8px}.market-banner{min-height:112px;padding:10px 12px}.market-banner img{max-height:120px}.market-grid{gap:6px}.market-about{gap:10px}.market-about p{font-size:11px}.service-links a{font-size:10px}.about-photo{min-height:130px}.hero-copy{width:52%;padding:12px}.gold-action,.outline-action{padding:7px 10px;font-size:11px}.market-heading h2{font-size:19px}}
 
-.model-slider{margin:18px 0 26px;min-width:0}.model-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.model-heading h3{margin:0;font-size:clamp(17px,2vw,24px);font-weight:900}.model-heading span{font-size:12px;color:#666}.slider-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}.slider-actions button{border:1px solid #D4AF57;background:white;border-radius:8px;width:34px;height:34px;cursor:pointer}.model-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;padding:2px 0 10px}.model-track .market-card{flex:0 0 calc((100% - 36px)/4);scroll-snap-align:start;min-width:0}.model-track .market-card h3{overflow-wrap:break-word;word-break:normal;line-height:1.6}.model-track .market-card img{aspect-ratio:1.65;object-fit:contain}.model-track .detail-arrow{margin-top:auto}@media(max-width:900px){.model-track .market-card{flex-basis:calc((100% - 24px)/3)}}@media(max-width:600px){.model-track .market-card{flex-basis:46%;padding:10px;text-align:right}.model-track{gap:8px}.model-track .market-card h3{font-size:14px}.model-track .market-card p{font-size:12px}.slider-actions button{width:28px;height:28px}.model-heading{flex-wrap:wrap}}
+.model-slider{margin:18px 0 26px;min-width:0}.model-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.model-heading h3{margin:0;font-size:clamp(17px,2vw,24px);font-weight:900}.model-heading span{font-size:12px;color:#666}.slider-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}.slider-actions button{border:1px solid #D4AF57;background:white;border-radius:8px;width:34px;height:34px;cursor:pointer}.model-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;padding:2px 0 10px}@media(max-width:600px){.model-track{gap:8px}.slider-actions button{width:28px;height:28px}.model-heading{flex-wrap:wrap}}
 
-.model-slider{background:#fff;border:1px solid #e8e3d8;border-radius:20px;padding:18px;margin:18px 0;box-shadow:0 6px 24px #00000008;content-visibility:auto;contain-intrinsic-size:auto 380px}.model-track{scrollbar-width:thin;scrollbar-color:#d4af57 transparent}.model-track .market-card{border-radius:14px;background:#fafafa}.slider-actions button:disabled{opacity:.35;cursor:default}.model-heading h3{color:#171717}.market-banner.foreign h2{color:#f2d58a}.market-card img{border-radius:10px}@media(max-width:600px){.model-slider{padding:10px}.model-track .market-card{flex-basis:72%}}
+.model-slider{background:#fff;border:1px solid #e8e3d8;border-radius:20px;padding:18px;margin:18px 0;box-shadow:0 6px 24px #00000008;content-visibility:auto;contain-intrinsic-size:auto 380px}.model-track{scrollbar-width:thin;scrollbar-color:#d4af57 transparent}.slider-actions button:disabled{opacity:.35;cursor:default}.model-heading h3{color:#171717}.market-banner.foreign h2{color:#f2d58a}@media(max-width:600px){.model-slider{padding:10px}}
 
 /* Task 05: home page composition and shared dark surfaces.
    Dedicated banner, slider and vehicle card refinements follow in tasks 06–08. */
@@ -68,11 +59,11 @@
 .market-heading h2,.market-about h2,.market-steps h2,#faq h2 { color:var(--maya-text)!important; border-color:var(--maya-primary); }
 .market-section-new,.market-about,.market-steps,#faq { margin-top:clamp(28px,4vw,56px); }
 .market-heading { margin-bottom:18px; }
-.model-slider,.market-card,.model-track .market-card { background:var(--maya-surface)!important; border-color:var(--maya-border); }
+.model-slider{ background:var(--maya-surface)!important; border-color:var(--maya-border); }
 .model-heading h3 { color:var(--maya-text); }
 .model-heading span { color:var(--maya-muted); }
 .slider-actions button { background:var(--maya-surface-raised); color:var(--maya-primary-light); border-color:var(--maya-border); }
-.market-card .market-price,.detail-arrow { color:var(--maya-primary-light)!important; }
+
 .market-skeleton { background:var(--maya-surface-raised); }
 .market-about,.market-steps,#faq { background:var(--maya-surface); border:1px solid var(--maya-border); border-radius:var(--maya-radius); padding:clamp(16px,3vw,32px)!important; }
 .market-about p,#faq details p { color:var(--maya-muted); }
@@ -124,18 +115,14 @@
 .slider-actions button { width:42px; height:42px; min-height:42px; border:1px solid var(--maya-border); background:var(--maya-surface-raised); color:var(--maya-primary-light); border-radius:12px!important; }
 .slider-actions button:hover:not(:disabled) { background:var(--maya-primary); color:var(--maya-bg); }
 .model-track { gap:14px; padding:4px 2px 14px; scroll-padding-inline:2px; align-items:stretch; scrollbar-color:var(--maya-primary-dark) var(--maya-bg); }
-.model-track .market-card { flex-basis:calc((100% - 42px)/4); }
-@media(max-width:900px){.model-track .market-card{flex-basis:calc((100% - 28px)/3)}}
-@media(max-width:600px){.model-heading{align-items:flex-start}.slider-actions{width:100%;justify-content:flex-start}.slider-actions .outline-action{margin-inline-start:auto}.model-track{gap:10px}.model-track .market-card{flex-basis:76%}.slider-actions button{width:44px;min-height:44px}}
 
-/* Task 08 — vehicle cards */
-.model-track .market-card { background:var(--maya-surface-raised)!important; border:1px solid var(--maya-border); border-radius:var(--maya-radius); padding:14px; gap:10px; }
-.market-card > a:first-child { display:block; min-width:0; }
-.market-card img { background:var(--maya-bg); aspect-ratio:1.65; object-fit:contain; border-radius:12px; }
-.market-card h3 { color:var(--maya-text); font-size:clamp(14px,1.3vw,19px); line-height:1.7; margin-top:10px; overflow-wrap:anywhere; }
-.market-card .card-year { color:var(--maya-muted); font-size:12px; }
-.market-card .market-price { border-top:1px solid var(--maya-border); padding-top:10px; font-size:clamp(14px,1.5vw,19px); font-variant-numeric:tabular-nums; }
-.price-caption { display:block; color:var(--maya-muted); font-size:11px; font-weight:500; }
-.market-card .detail-arrow { align-self:stretch; display:flex; justify-content:center; align-items:center; min-height:44px; border:1px solid var(--maya-border); border-radius:10px; font-size:13px; }
-.market-card .purchase { min-height:44px; }
-.market-card:hover { border-color:var(--maya-primary-dark); }
+@media(max-width:600px){.model-heading{align-items:flex-start}.slider-actions{width:100%;justify-content:flex-start}.slider-actions .outline-action{margin-inline-start:auto}.model-track{gap:10px}.slider-actions button{width:44px;min-height:44px}}
+
+/* Card visuals are owned by the shared vehicle-card component; only carousel sizing lives here. */
+.model-track app-vehicle-card {
+  flex: 0 0 calc((100% - 42px) / 4);
+  scroll-snap-align: start;
+  min-width: 0;
+}
+@media (max-width: 900px) { .model-track app-vehicle-card { flex-basis: calc((100% - 28px) / 3); } }
+@media (max-width: 600px) { .model-track app-vehicle-card { flex-basis: 76%; } }

@@ -1,0 +1,84 @@
+:host {
+  display: flex;
+  min-width: 0;
+  color: var(--maya-text);
+  font-family: var(--maya-font);
+}
+:host * { box-sizing: border-box; }
+.market-card {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  text-align: right;
+  border: 1px solid var(--maya-border);
+  border-radius: var(--maya-radius);
+  background: var(--maya-surface-raised);
+  color: var(--maya-text);
+  transition: border-color var(--maya-transition);
+}
+.market-card:hover { border-color: var(--maya-primary-dark); }
+.market-card a { color: inherit; text-decoration: none; }
+.market-card > a:first-child { display: block; min-width: 0; }
+.market-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.65;
+  object-fit: contain;
+  background: var(--maya-bg);
+  border-radius: 12px;
+}
+.market-card h3 {
+  color: var(--maya-text);
+  font-size: clamp(14px, 1.3vw, 19px);
+  font-weight: 800;
+  line-height: 1.7;
+  margin: 10px 0 0;
+  overflow-wrap: anywhere;
+}
+.market-card p { margin: 0; font-size: clamp(10px, 1.4vw, 16px); overflow-wrap: anywhere; }
+.market-card .card-year { color: var(--maya-muted); font-size: 12px; }
+.market-card .card-gearbox, .market-card .card-color {
+  align-self: flex-start;
+  max-width: 100%;
+  border-radius: 20px;
+  padding: 3px 10px;
+  border: 1px solid var(--maya-primary);
+  color: var(--maya-primary-light);
+  font-weight: 700;
+  font-size: 12px;
+  margin: 2px 0;
+}
+.market-card .unconfirmed { border-color: var(--maya-border); color: var(--maya-muted); }
+.market-card .market-price {
+  margin-top: auto;
+  border-top: 1px solid var(--maya-border);
+  padding-top: 10px;
+  color: var(--maya-primary-light);
+  font-weight: 800;
+  font-size: clamp(14px, 1.5vw, 19px);
+  font-variant-numeric: tabular-nums;
+}
+.price-caption { display: block; color: var(--maya-muted); font-size: 11px; font-weight: 500; }
+.market-card .detail-arrow, .market-card .purchase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 44px;
+  border-radius: 10px;
+  padding: 7px 4px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.market-card .detail-arrow { border: 1px solid var(--maya-border); color: var(--maya-primary-light); }
+.market-card .purchase { color: var(--maya-bg); background: var(--maya-primary); }
+@media (max-width: 600px) {
+  .market-card { padding: 10px; }
+  .market-card h3 { font-size: 14px; }
+  .market-card p { font-size: 12px; }
+  .market-card .detail-arrow, .market-card .purchase { font-size: 12px; }
+}
