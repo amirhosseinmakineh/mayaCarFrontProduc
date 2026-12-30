@@ -664,3 +664,19 @@ input:not([type=checkbox]):not([type=radio]), select, textarea {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Tasks 34–37: shared states and responsive rendering */
+.maya-skeleton-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px;margin-block:16px}
+.maya-skeleton,.market-skeleton{min-height:180px;border-radius:var(--maya-radius);background:var(--maya-surface-raised)!important;border:1px solid var(--maya-border);animation:none!important}
+.maya-skeleton::after{content:"";display:block;height:12px;width:65%;margin:140px 16px 16px;border-radius:8px;background:var(--maya-border)}
+:where(.loading-state,.empty-state,.list-error,.loader,.empty){color:var(--maya-muted);background:var(--maya-surface);border:1px solid var(--maya-border);border-radius:var(--maya-radius);padding:16px;text-align:center;overflow-wrap:anywhere}
+:where(.list-error,[role=alert].loader){color:var(--maya-danger);border-color:var(--maya-danger)}
+.toast-container .ngx-toastr{background-color:var(--maya-surface);color:var(--maya-text);border:1px solid var(--maya-border);box-shadow:0 6px 20px #0006}
+.toast-container .toast-success{border-inline-start:4px solid var(--maya-success)}
+.toast-container .toast-error{border-inline-start:4px solid var(--maya-danger)}
+.toast-container .toast-warning{border-inline-start:4px solid var(--maya-primary)}
+img{max-width:100%}
+:where(.table-wrapper,.table-responsive,.table-wrap){min-width:0}
+@media(max-width:768px){.maya-skeleton-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.modal-container{max-height:calc(100dvh - 20px)!important}.modal-body{min-height:0}.table-container,.grid-wrapper{min-width:0}.custom-table:has(td[data-label]),.data-grid:has(td[data-label]){min-width:0!important}.modal-backdrop,.sidebar-overlay,.overlay{backdrop-filter:none!important}}
+@media(max-width:360px){.maya-skeleton-grid{grid-template-columns:1fr}}
+@media(hover:none){.car-card:hover,.feature-card:hover,.value-card:hover{transform:none!important}}
