@@ -11,12 +11,12 @@
       <p class="brand-name">{{companyName(car) || 'اعلام نشده'}}</p>
       <div class="price-box">
         <small>قیمت بازار</small>
-        <div class="price-val" *ngIf="(car.marketPrice ?? car.price ?? 0) > 0">{{ (car.marketPrice ?? car.price ?? 0) | thousandSeparator:'fa-IR' }} <span>تومان</span></div>
+        <a class="price-val" *ngIf="(car.marketPrice ?? car.price ?? 0) > 0" routerLink="/installment" [queryParams]="{price: car.marketPrice ?? car.price}" aria-label="محاسبه اقساط بر اساس قیمت بازار">{{ (car.marketPrice ?? car.price ?? 0) | thousandSeparator:'fa-IR' }} <span>تومان</span></a>
         <div class="price-val unavailable" *ngIf="(car.marketPrice ?? car.price ?? 0) <= 0">اعلام نشده</div>
       </div>
       <div class="price-box factory-price">
         <small>قیمت کارخانه</small>
-        <div *ngIf="(car.factoryPrice ?? 0) > 0">{{ (car.factoryPrice ?? 0) | thousandSeparator:'fa-IR' }} تومان</div>
+        <a *ngIf="(car.factoryPrice ?? 0) > 0" routerLink="/installment" [queryParams]="{price: car.factoryPrice}" aria-label="محاسبه اقساط بر اساس قیمت کارخانه">{{ (car.factoryPrice ?? 0) | thousandSeparator:'fa-IR' }} تومان</a>
         <div *ngIf="(car.factoryPrice ?? 0) <= 0">اعلام نشده</div>
       </div>
     </div>

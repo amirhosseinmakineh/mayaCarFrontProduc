@@ -6,7 +6,7 @@ import { RegisterDto } from "../../models/user/registerDto";
 import { AuthService } from "../../services/auth/auth-service";
 import { ToastrService } from 'ngx-toastr';
 import { CommonModule } from "@angular/common";
-import { Router } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 
 @Component({
   selector: 'app-register',
@@ -19,6 +19,7 @@ export class RegisterComponent implements OnInit {
   private toastr = inject(ToastrService);
   private api = inject(AuthService);
   private readonly router = inject(Router)
+  private readonly route = inject(ActivatedRoute);
   readonly errorMessage = signal('');
   readonly isSubmitting = signal(false);
   constructor(){}
@@ -92,7 +93,7 @@ public registerUser(): void {
         return;
       }
       this.toastr.success('ثبت‌نام با موفقیت انجام شد', 'موفقیت');
-      this.router.navigate(["/login"])
+      this.router.navigate(["/login"], { queryParams: { returnUrl: this.route.snapshot.queryParamMap.get('returnUrl') } })
     },
     error: (err) => {
       this.showError(authErrorMessage(err));
@@ -100,7 +101,7 @@ public registerUser(): void {
   });
 }
 onGoToLogin(){
-      this.router.navigate(['/login']);
+      this.router.navigate(['/login'], { queryParams: { returnUrl: this.route.snapshot.queryParamMap.get('returnUrl') } });
 }
 
 }

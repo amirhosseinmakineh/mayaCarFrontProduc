@@ -42,6 +42,7 @@
         <li><a routerLink="/" (click)="menuOpen=false">خانه</a></li>
         <li><a routerLink="/about-us" (click)="menuOpen=false">درباره ما</a></li>
         <li><button class="family-toggle" (click)="openFamilies('domestic')" [attr.aria-expanded]="familyMenu()==='domestic'">خودروهای ایرانی ▾</button></li><li><button class="family-toggle" (click)="openFamilies('foreign')" [attr.aria-expanded]="familyMenu()==='foreign'">خودروهای خارجی ▾</button></li>
+        <li><a routerLink="/live-price" (click)="menuOpen=false">استعلام لحظه‌ای قیمت</a></li>
         <li><a routerLink="/contact-us" (click)="menuOpen=false">تماس با ما</a></li>
 
         @if(!isLogin){

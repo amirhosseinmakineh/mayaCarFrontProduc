@@ -1,6 +1,7 @@
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 
 import { InstallmentService } from '../../services/instalMent/installMent.service';
 import { NumberFormatDirective } from '../../../directives/number-format.directive';
@@ -21,6 +22,14 @@ export class InstallmentComponent {
     prePayment: '',
     time: ''
   };
+
+  constructor() {
+    const price = inject(ActivatedRoute).snapshot.queryParamMap.get('price');
+    if (price && /^\d+(?:\.\d+)?$/.test(price)) {
+      const amount = Number(price);
+      if (Number.isSafeInteger(amount) && amount > 0) this.dto.carPrice = amount.toLocaleString('en-US');
+    }
+  }
 
   public finalPrice: number | null = null;
   public isCalculating = false;

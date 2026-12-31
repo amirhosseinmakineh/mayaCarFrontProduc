@@ -61,6 +61,7 @@ jobs:
           --include=src/app/services/car/car.service.spec.ts
           --include=src/app/pages/home/home.component.spec.ts
           --include=src/app/components/admin/telegramManagement/telegramManagement.component.spec.ts
+          --include=src/app/components/live-price/live-price.component.spec.ts
           --ts-config=tsconfig.catalog-upload.spec.json
 
   runflare-install:

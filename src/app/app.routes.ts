@@ -1,6 +1,12 @@
 import { Routes, CanActivateFn, Router } from "@angular/router";
 import { inject } from "@angular/core";
 import { AuthService } from "./services/auth/auth-service";
+import { LivePriceComponent } from './components/live-price/live-price.component';
+
+export const registeredUserGuard: CanActivateFn = (_route, state) => {
+  const auth = inject(AuthService);
+  return auth.getToken() ? true : inject(Router).createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
+};
 
 export const adminGuard: CanActivateFn = (_route, state) => {
   const auth = inject(AuthService);
@@ -59,6 +65,7 @@ export const routes: Routes = [
    {path : 'carList',component : CarListComponent},
     {path:'userPannel', component:UserPannelComponent},
     {path:'installment',component:InstallmentComponent},
+    {path:'live-price',component:LivePriceComponent,canActivate:[registeredUserGuard]},
   { path: 'carDetail/:carId', component: CardetailComponent },
 
 ];

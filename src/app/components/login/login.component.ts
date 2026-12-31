@@ -108,6 +108,6 @@ export class LoginComponent implements OnInit {
   }
 
   onGoToRegister() {
-    this.router.navigate(['/register']);
+    this.router.navigate(['/register'], { queryParams: { returnUrl: this.route.snapshot.queryParamMap.get('returnUrl') } });
   }
 }
