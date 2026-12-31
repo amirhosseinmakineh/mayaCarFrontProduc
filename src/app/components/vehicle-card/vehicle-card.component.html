@@ -16,7 +16,9 @@
   <p class="card-color">رنگ: {{ colorLabel(car) }}</p>
   <p class="market-price">
     <span class="price-caption">قیمت بازار</span>
-    {{ marketPrice > 0 ? (marketPrice | number:'1.0-0') + ' تومان' : 'قیمت اعلام نشده' }}
+    @if (marketPrice > 0) {
+      <a class="installment-price" routerLink="/installment" [queryParams]="{price: marketPrice}" aria-label="محاسبه اقساط بر اساس قیمت بازار">{{ marketPrice | number:'1.0-0' }} تومان</a>
+    } @else { قیمت اعلام نشده }
   </p>
   @if (needsPurchaseContact(car, category)) {
     <a class="purchase" routerLink="/contact-us">تماس برای خرید ☎</a>

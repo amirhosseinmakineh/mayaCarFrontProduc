@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 
 import {
-  ActivatedRoute
+  ActivatedRoute, RouterLink
 } from '@angular/router';
 
 import {
@@ -37,7 +37,7 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    ThousandSeparatorPipe
+    ThousandSeparatorPipe, RouterLink
   ]
 })
 export class CardetailComponent implements OnInit {
